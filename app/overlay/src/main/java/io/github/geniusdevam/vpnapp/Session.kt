@@ -232,6 +232,7 @@ object Session {
                     RunMode.BEST -> runBest(previous)
                     RunMode.WORLDWIDE -> runWorldwide(previous, resumeSearch)
                     RunMode.MANUAL -> runManual(manual!!, previous)
+                    RunMode.SWITCH -> Unit // automatic switches are started by startSwitch(), never through start()
                 }
             } catch (e: CancellationException) {
                 withContext(NonCancellable) {
