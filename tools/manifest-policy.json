@@ -1,5 +1,7 @@
 {
   "_comment": "Everything other apps can reach in the FINAL merged manifest, and every permission, must be listed here. A reachable component is acceptable only if the app needs it from outside AND (where a guard is named) the system-only permission that restricts it to the OS is present. Enforced by tools/manifest-exports.py in CI.",
+  "single_process": true,
+  "_single_process": "No component may declare android:process: the VPN engine runs in the app's process so the connection supervisor stays alive while the VPN is up (docs/STABILITY.md).",
   "reachable_components": [
     {
       "name": "io.github.geniusdevam.vpnapp.MainActivity",

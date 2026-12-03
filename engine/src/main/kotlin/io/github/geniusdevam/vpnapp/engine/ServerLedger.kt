@@ -54,6 +54,12 @@ data class ServerRecord(
     val totalSessionMs: Long = 0,
     val unexpectedDisconnects: Int = 0,
     val lastSessionMs: Long? = null,
+    /** Times a connected tunnel to this relay went down and had to reconnect (see [ServerLedger.tunnelDropped]). */
+    val drops: Int = 0,
+    val lastDropAt: Long? = null,
+    /** Drops weighted by age: +1 per drop, halving every [ServerLedger.DROP_HALF_LIFE_MS]; valid as of [dropScoreAt]. */
+    val dropScore: Double = 0.0,
+    val dropScoreAt: Long = 0,
     // reputation (blocking) state
     val consecutiveFailures: Int = 0,
     val blockedUntilMs: Long = 0,
@@ -204,7 +210,8 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
         val r = records[serverId] ?: return 0.0
         val rate = r.successRate ?: return 0.0
         val n = r.successCount + r.failureCount
-        return if (n >= 3 && rate >= 0.8 && (r.dropRate ?: 0.0) < 0.3) 10.0 * min(1.0, n / 10.0) else 0.0
+        val stable = (r.dropRate ?: 0.0) < 0.3 && decayedDrops(r, wall.nowMs()) < 0.5
+        return if (n >= 3 && rate >= 0.8 && stable) 10.0 * min(1.0, n / 10.0) else 0.0
     }
 
     @Synchronized override fun recordLatency(serverId: String, fingerprint: String, stats: LatencyStats) {
@@ -267,6 +274,28 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
         }
     }
 
+    /**
+     * A connected tunnel to [serverId] went down without being asked to (the engine restarted it, or it ended). Network
+     * changes on the phone's side are not the relay's fault and are not counted (see [DropReason.countsAgainstRelay]).
+     */
+    @Synchronized override fun tunnelDropped(serverId: String, fingerprint: String, reason: DropReason) {
+        if (!reason.countsAgainstRelay) return
+        val now = wall.nowMs()
+        upd(serverId) { r -> r.copy(drops = r.drops + 1, lastDropAt = now, dropScore = decayedDrops(r, now) + 1.0, dropScoreAt = now) }
+    }
+
+    private fun decayedDrops(r: ServerRecord, now: Long): Double {
+        if (r.dropScore <= 0.0) return 0.0
+        val age = (now - r.dropScoreAt).coerceAtLeast(0)
+        return r.dropScore * (0.5).pow(age.toDouble() / DROP_HALF_LIFE_MS)
+    }
+
+    /** Recent drops, age-weighted (a drop an hour ago counts almost 1, one a day ago 0.5). */
+    @Synchronized fun recentDrops(serverId: String): Double = records[serverId]?.let { decayedDrops(it, wall.nowMs()) } ?: 0.0
+
+    /** Ranking penalty (ms) for relays whose tunnels recently kept dropping: 25 ms per recent drop, at most [MAX_STABILITY_PENALTY_MS]. */
+    @Synchronized override fun stabilityPenaltyMs(serverId: String): Double = min(MAX_STABILITY_PENALTY_MS, 25.0 * recentDrops(serverId))
+
     @Synchronized fun noteTransport(serverId: String, transport: Transport) = upd(serverId) { it.copy(lastTransport = transport) }
 
     // ------------------------------------------------------------------ Reputation (temporary / long blocks)
@@ -309,5 +338,7 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
         const val MAX_NETWORKS = 8
         const val PRIOR_HALF_LIFE_MS = 3L * 24 * 3_600_000
         const val MIN_PRIOR_WEIGHT = 0.05
+        const val DROP_HALF_LIFE_MS = 24L * 3_600_000
+        const val MAX_STABILITY_PENALTY_MS = 100.0
     }
 }

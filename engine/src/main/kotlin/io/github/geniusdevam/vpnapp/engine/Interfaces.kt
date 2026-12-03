@@ -38,6 +38,8 @@ interface History {
     fun throughputBonusMs(serverId: String, fingerprint: String): Double
     /** Score bonus in ms (0..10) for servers with a good connection and stability record. */
     fun reliabilityBonusMs(serverId: String): Double = 0.0
+    /** Score penalty in ms (0..100) for servers whose tunnels recently kept dropping. */
+    fun stabilityPenaltyMs(serverId: String): Double = 0.0
     fun recordLatency(serverId: String, fingerprint: String, stats: LatencyStats)
     fun recordThroughput(serverId: String, fingerprint: String, stats: ThroughputStats)
 }
@@ -72,6 +74,23 @@ interface AttemptRecorder {
     fun connectFailed(serverId: String, fingerprint: String, kind: FailureKind, connectMs: Long)
     /** A connected session ended. [unexpected] is true when the user did not ask for it (network loss, relay dropped us). */
     fun sessionEnded(serverId: String, fingerprint: String, durationMs: Long, unexpected: Boolean)
+    /** A connected tunnel went down without being asked to and the engine is reconnecting (or gave up). */
+    fun tunnelDropped(serverId: String, fingerprint: String, reason: DropReason) {}
+}
+
+/** Why a connected tunnel went down, as far as the engine's log says. */
+enum class DropReason(val countsAgainstRelay: Boolean) {
+    /** Nothing arrived from the relay for the keepalive period. */
+    KEEPALIVE_TIMEOUT(true),
+    /** The relay closed or reset the connection (it restarted, or dropped us). */
+    CONNECTION_RESET(true),
+    /** TLS renegotiation or handshake failure on a running tunnel. */
+    TLS_ERROR(true),
+    /** The phone switched networks (Wi-Fi/mobile); a reconnect is unavoidable and not the relay's fault. */
+    NETWORK_CHANGE(false),
+    /** The phone had no network at all. */
+    NO_NETWORK(false),
+    OTHER(true),
 }
 
 object NoRecorder : AttemptRecorder {

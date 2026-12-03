@@ -76,6 +76,15 @@
             </intent-filter>
         </service>
 
+        <!-- One process for the whole app (upstream runs its engine in a separate ":openvpn" process). A process hosting an active
+             VPN service is kept alive by Android, so the app's own connection supervisor (automatic server switching, drop history)
+             keeps running with the screen off; in the old layout the app's process was frozen or killed in the background, which
+             also lost the connection details shown on screen (known issue C8). Upstream supports this layout (StatusListener's
+             "local service" path). Trade-off: a crash anywhere in the app now also ends the tunnel (Always-on VPN restarts it). -->
+        <service android:name="de.blinkt.openvpn.core.OpenVPNService" tools:remove="android:process" />
+        <service android:name="de.blinkt.openvpn.core.OpenVPNStatusService" tools:remove="android:process" />
+        <service android:name="de.blinkt.openvpn.core.keepVPNAlive" tools:remove="android:process" />
+
         <!-- Upstream components that other apps could reach (found in the built APK by tools/manifest-exports.py, finding B10).
              Removed: this app never uses upstream's external-control API (another app could ask it to connect, pause or disconnect),
              and does not start on boot. Enforced by tools/manifest-policy.json. -->

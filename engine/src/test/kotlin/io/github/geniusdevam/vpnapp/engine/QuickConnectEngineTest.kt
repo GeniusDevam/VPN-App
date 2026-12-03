@@ -127,4 +127,16 @@ class QuickConnectEngineTest {
             }
         }
     }
+
+    @Test fun failoverNeverPicksTheRelayItIsLeaving() = kotlinx.coroutines.test.runTest {
+        val servers = (1..4).map { srv("s$it", "JP") }
+        val tunnel = FakeTunnel()
+        val e = QuickConnectEngine(FakeCatalog(servers), FakeProber { if (it.id == "s1") 5.0 else 50.0 }, tunnel, clock = Clock { testScheduler.currentTime })
+        val out = e.run(Scope.Country("JP"), RunContext(avoid = setOf("s1")))
+        kotlin.test.assertIs<QuickOutcome.Connected>(out)
+        kotlin.test.assertTrue("s1" !in tunnel.connectLog)
+        val only = QuickConnectEngine(FakeCatalog(listOf(srv("s1", "JP"))), FakeProber { 5.0 }, FakeTunnel(), clock = Clock { testScheduler.currentTime })
+        val none = only.run(Scope.Country("JP"), RunContext(avoid = setOf("s1")))
+        kotlin.test.assertIs<QuickOutcome.Failed>(none)
+    }
 }

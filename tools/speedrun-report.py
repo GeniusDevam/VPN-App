@@ -51,7 +51,7 @@ print(f"| first launch (install, no data) | {num('first_launch_ms')} ms |")
 print(f"| cold start, median (all) | {num('cold_start_ms_median')} ms ({num('cold_start_ms_all')}) |")
 print(f"| warm start, median (all) | {num('warm_start_ms_median')} ms ({num('warm_start_ms_all')}) |")
 for k, label in (("mem_idle_app_pss_kb", "memory idle, app process (PSS)"), ("mem_connected_app_pss_kb", "memory connected, app process"),
-                 ("mem_connected_vpn_pss_kb", "memory connected, VPN engine process")):
+                 ("mem_connected_vpn_pss_kb", "memory connected, separate VPN engine process (none since the app became one process)")):
     v = kv.get(k, "")
     print(f"| {label} | {int(v) / 1024:.0f} MB |" if v.isdigit() else f"| {label} | ? |")
 

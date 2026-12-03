@@ -43,6 +43,8 @@ data class Settings(
     val worldwideDataMb: Int = 150,
     /** Worldwide search runs on mobile data / metered Wi-Fi only if this is on. */
     val worldwideAllowMetered: Boolean = false,
+    /** Move to another server (same country, or any country if that was the choice) when the connected one stops working or keeps dropping. */
+    val autoSwitch: Boolean = true,
 )
 
 /** A compact record of the last worldwide search, so an interrupted one can be reviewed or resumed. */
@@ -155,7 +157,7 @@ object Repo {
             .put("enc", s.encryption.name).put("opt", s.optimize.name).put("dns", s.dns.name)
             .put("maxc", s.maxCandidates).put("fav", JSONArray(s.favorites.toList()))
             .put("excl", JSONArray(s.excludedApps.toList())).put("ack", s.acknowledged)
-            .put("wwmb", s.worldwideDataMb).put("wwmet", s.worldwideAllowMetered)
+            .put("wwmb", s.worldwideDataMb).put("wwmet", s.worldwideAllowMetered).put("asw", s.autoSwitch)
     }
 
     private fun loadSettings(o: JSONObject) {
@@ -172,6 +174,7 @@ object Repo {
             acknowledged = o.optBoolean("ack", false),
             worldwideDataMb = o.optInt("wwmb", 150).coerceIn(30, 1000),
             worldwideAllowMetered = o.optBoolean("wwmet", false),
+            autoSwitch = o.optBoolean("asw", true),
         )
     }
 

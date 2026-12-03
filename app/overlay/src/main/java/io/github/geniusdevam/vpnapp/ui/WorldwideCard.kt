@@ -39,7 +39,7 @@ import io.github.geniusdevam.vpnapp.engine.SearchPhase
  * slow, uses data and battery, and only ever starts after the user reads and accepts the dialog below.
  */
 @Composable
-fun WorldwideCard(ui: SessionUi, now: Long, withVpnPermission: (() -> Unit) -> Unit) {
+fun WorldwideCard(ui: SessionUi, withVpnPermission: (() -> Unit) -> Unit) {
     val settings by Repo.settings.collectAsState()
     val saved by Repo.lastSearch.collectAsState()
     val run = ui.run
@@ -57,7 +57,7 @@ fun WorldwideCard(ui: SessionUi, now: Long, withVpnPermission: (() -> Unit) -> U
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (run?.mode == RunMode.WORLDWIDE) {
-                WorldwideProgress(run, now, settings.worldwideDataMb)
+                WorldwideProgress(run, settings.worldwideDataMb)
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     FilledTonalButton(onClick = { resume = false; confirm = true }, enabled = !busy) { Text("Start…") }
@@ -120,7 +120,8 @@ private fun WorldwideConsent(dataMb: Int, allowMetered: Boolean, resume: Boolean
 }
 
 @Composable
-private fun WorldwideProgress(run: RunUi, now: Long, budgetMb: Int) {
+private fun WorldwideProgress(run: RunUi, budgetMb: Int) {
+    val now by rememberNow(1_000)
     val p = run.search
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (p == null) {

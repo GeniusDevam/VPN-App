@@ -5,11 +5,14 @@ import io.github.geniusdevam.vpnapp.engine.ThroughputStats
 import io.github.geniusdevam.vpnapp.engine.ThroughputTester
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Collections
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.random.Random
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -37,9 +40,23 @@ class HttpThroughputTester(
     private val networkToken: (() -> Long?)? = null,
 ) : ThroughputTester {
 
+    /**
+     * Connections of the test in progress. Blocking socket I/O does not react to coroutine cancellation (an upload write on a
+     * stalled tunnel can block for many minutes), so cancelling the test closes them, which makes the blocked call fail at once.
+     */
+    private val inFlight: MutableSet<HttpURLConnection> = Collections.synchronizedSet(HashSet())
+
+    private fun closeAll() {
+        val all = synchronized(inFlight) { inFlight.toList().also { inFlight.clear() } }
+        all.forEach { runCatching { it.disconnect() } }
+    }
+
     override suspend fun run(server: io.github.geniusdevam.vpnapp.engine.Server, limits: TestLimits): ThroughputStats? =
         try {
-            coroutineScope { measure(limits) }
+            coroutineScope {
+                val closer = launch { try { awaitCancellation() } finally { closeAll() } }
+                try { measure(limits) } finally { closer.cancel() }
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -204,6 +221,7 @@ class HttpThroughputTester(
 
     private fun open(url: String): HttpURLConnection {
         val c = URL(url).openConnection() as HttpURLConnection
+        inFlight.add(c)
         io.github.geniusdevam.vpnapp.net.LegacyTls.apply(c)
         c.connectTimeout = 5_000
         c.readTimeout = 5_000

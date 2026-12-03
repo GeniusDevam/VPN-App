@@ -35,6 +35,7 @@ object Codec {
                 .put("ci", r.lastCipher ?: JSONObject.NULL).put("cv", r.lastCipherVerified)
                 .put("tr", r.lastTransport?.name ?: JSONObject.NULL)
                 .put("sc", r.sessionCount).put("st", r.totalSessionMs).put("ud", r.unexpectedDisconnects).put("sl", r.lastSessionMs ?: JSONObject.NULL)
+                .put("dr", r.drops).put("dra", r.lastDropAt ?: JSONObject.NULL).put("ds", r.dropScore).put("dsa", r.dropScoreAt)
                 .put("cf", r.consecutiveFailures).put("bu", r.blockedUntilMs).put("pf", r.penaltyFailures)
                 .put("net", nets))
         }
@@ -71,6 +72,8 @@ object Codec {
                 lastTransport = enumOrNull<Transport>(j.optStr("tr")),
                 sessionCount = j.optInt("sc"), totalSessionMs = j.optLong("st"), unexpectedDisconnects = j.optInt("ud"),
                 lastSessionMs = j.optLongOrNull("sl"),
+                drops = j.optInt("dr"), lastDropAt = j.optLongOrNull("dra"), dropScore = j.optDouble("ds", 0.0).takeIf { it.isFinite() && it >= 0 } ?: 0.0,
+                dropScoreAt = j.optLong("dsa"),
                 consecutiveFailures = j.optInt("cf"), blockedUntilMs = j.optLong("bu"), penaltyFailures = j.optInt("pf"),
                 networks = nets,
             ))

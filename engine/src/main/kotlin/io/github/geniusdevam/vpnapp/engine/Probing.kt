@@ -37,7 +37,8 @@ internal class ProbeBoard(
             val stats = Scoring.latencyStats(list, methods[id] ?: ProbeMethod.NONE) ?: return@mapNotNull null
             if (stats.loss > maxLoss) return@mapNotNull null
             val q = Scoring.quickScore(
-                server, stats, rep.penaltyMs(id), history.throughputBonusMs(id, fingerprint) + history.reliabilityBonusMs(id), scoring,
+                server, stats, rep.penaltyMs(id) + history.stabilityPenaltyMs(id),
+                history.throughputBonusMs(id, fingerprint) + history.reliabilityBonusMs(id), scoring,
             )
             Ranked(server, stats, q)
         }.sortedBy { it.q }

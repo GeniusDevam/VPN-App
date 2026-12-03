@@ -4,6 +4,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.provider.Settings as AndroidSettings
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -104,6 +105,28 @@ fun SettingsScreen() {
         }
         item {
             OutlinedButton(onClick = { Repo.update { it.copy(acknowledged = false) } }, modifier = Modifier.fillMaxWidth()) { Text("Show privacy notice again") }
+        }
+        item { Section("Stability") }
+        item {
+            Row(
+                Modifier.fillMaxWidth().clickable { Repo.update { it.copy(autoSwitch = !it.autoSwitch) } }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("Switch servers automatically", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        "If the connected server stops responding for 20 seconds, or drops the connection 3 times in 10 minutes, connect to " +
+                            "another server in the same country (or any country, if that is what you chose). Your traffic is not protected for " +
+                            "the few seconds the switch takes unless Android's “Block connections without VPN” is on.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                androidx.compose.material3.Switch(
+                    checked = st.autoSwitch,
+                    onCheckedChange = { v -> Repo.update { it.copy(autoSwitch = v) } },
+                    modifier = Modifier.testTag("auto_switch"),
+                )
+            }
         }
         item { Section("Kill switch and leaks") }
         item {

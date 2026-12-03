@@ -59,7 +59,8 @@ class QuickConnectEngine(
 
     private suspend fun attempt(scope: Scope, ctx: RunContext, start: Long, emit: (EngineEvent) -> Unit): QuickOutcome {
         emit(EngineEvent.Phase(PhaseId.LOADING_SERVERS))
-        val pool = when (val sel = PoolSelection.select(catalog.servers(cfg.cacheMaxAgeMs, cfg.fetchTimeoutMs), scope, cfg.mode, reputation)) {
+        val listed = catalog.servers(cfg.cacheMaxAgeMs, cfg.fetchTimeoutMs).let { all -> if (ctx.avoid.isEmpty()) all else all.filter { it.id !in ctx.avoid } }
+        val pool = when (val sel = PoolSelection.select(listed, scope, cfg.mode, reputation)) {
             is PoolResult.Ready -> sel.pool
             is PoolResult.Empty -> return QuickOutcome.Failed(sel.reason, ctx.previous)
         }

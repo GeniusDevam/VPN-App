@@ -123,6 +123,8 @@ data class RunContext(
     /** The server the user is connected to now; restored by the caller if the run fails. */
     val previous: Server? = null,
     val favorites: Set<String> = emptySet(),
+    /** Relays this run must not use (the one a failover is moving away from). */
+    val avoid: Set<String> = emptySet(),
 )
 
 enum class PhaseId { LOADING_SERVERS, SCANNING, SPEED_TESTING, CONFIRMING, CONNECTING }

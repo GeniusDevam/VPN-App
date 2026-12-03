@@ -20,6 +20,7 @@ import io.github.geniusdevam.vpnapp.data.Settings
 import io.github.geniusdevam.vpnapp.engine.CipherPolicy
 import io.github.geniusdevam.vpnapp.engine.ConfigSanitizer
 import io.github.geniusdevam.vpnapp.engine.ConnectResult
+import io.github.geniusdevam.vpnapp.engine.DropReason
 import io.github.geniusdevam.vpnapp.engine.FailureKind
 import io.github.geniusdevam.vpnapp.engine.SanitizeResult
 import io.github.geniusdevam.vpnapp.engine.Server
@@ -55,6 +56,22 @@ data class TunnelState(
 )
 
 /**
+ * Health of the current session's link, for the connection supervisor (Session). Times are elapsed-realtime milliseconds.
+ * [server] is non-null while a session exists (established once, possibly reconnecting now).
+ */
+data class LinkHealth(
+    val server: Server? = null,
+    /** When the tunnel last went down; null while it is up. */
+    val downSinceMs: Long? = null,
+    /** Why it went down, as far as the engine's log says. */
+    val lastDropReason: DropReason? = null,
+    /** Drops in this session (a reconnect after each). */
+    val drops: Int = 0,
+    /** The engine stopped altogether (not just reconnecting): nothing will bring this session back by itself. */
+    val engineStopped: Boolean = false,
+)
+
+/**
  * Drives the embedded OpenVPN engine (ics-openvpn). The engine itself runs in its own ":openvpn" process;
  * this class builds a profile from a sanitized config, starts it, and turns the engine's status callbacks
  * into suspend-friendly results.
@@ -81,6 +98,17 @@ class TunnelManager(
     @Volatile private var sessionServer: Server? = null
     @Volatile private var sessionStartedAt = 0L
 
+    private val _link = MutableStateFlow(LinkHealth())
+    /** See [LinkHealth]. Updated from the engine's callbacks. */
+    val link: StateFlow<LinkHealth> = _link
+
+    /** A relay started with [startPersistent]: the engine keeps retrying it; the session opens when it connects. */
+    private class Persistent(val server: Server, val uuid: String, val startedAt: Long) { @Volatile var cipher: String? = null }
+    @Volatile private var persistent: Persistent? = null
+
+    @Volatile private var lastReason: DropReason? = null
+    @Volatile private var lastReasonAt = 0L
+
     init {
         VpnStatus.addStateListener(this)
         VpnStatus.addLogListener(this)
@@ -99,12 +127,46 @@ class TunnelManager(
                 level == ConnectionStatus.LEVEL_AUTH_FAILED ->
                     p.deferred.complete(ConnectResult.failed(FailureKind.AUTH, "Authentication failed"))
             }
-        } else if (level == ConnectionStatus.LEVEL_NOTCONNECTED || level == ConnectionStatus.LEVEL_AUTH_FAILED) {
-            // The engine dropped a tunnel we did not ask to stop (network loss, relay went away).
-            endSession(unexpected = true)
-            clearConnected()
+            return
+        }
+        val now = SystemClock.elapsedRealtime()
+        when (level) {
+            ConnectionStatus.LEVEL_CONNECTED -> {
+                val pers = persistent
+                if (sessionServer == null && pers != null && VpnStatus.getLastConnectedVPNProfile() == pers.uuid) {
+                    openSession(pers.server, pers.cipher) // a relay started with startPersistent() came up
+                } else if (sessionServer != null) {
+                    _link.update { if (it.downSinceMs != null) it.copy(downSinceMs = null) else it } // recovered
+                }
+            }
+            ConnectionStatus.LEVEL_NOTCONNECTED, ConnectionStatus.LEVEL_AUTH_FAILED -> {
+                // A relay just restarted in the background: a "stopped" notice this early belongs to the engine it replaced.
+                val pers = persistent
+                if (sessionServer == null && pers != null && now - pers.startedAt < PERSISTENT_GRACE_MS) return
+                // The engine stopped a tunnel we did not ask to stop (relay refused us after a reconnect, process ended).
+                val had = sessionServer ?: pers?.server
+                val drops = _link.value.drops
+                endSession(unexpected = true)
+                clearConnected()
+                persistent = null
+                if (had != null) {
+                    val why = if (level == ConnectionStatus.LEVEL_AUTH_FAILED) DropReason.OTHER else recentReason(now) ?: DropReason.OTHER
+                    _link.value = LinkHealth(had, now, why, drops + 1, engineStopped = true)
+                }
+            }
+            ConnectionStatus.LEVEL_CONNECTING_NO_SERVER_REPLY_YET, ConnectionStatus.LEVEL_CONNECTING_SERVER_REPLIED,
+            ConnectionStatus.LEVEL_NONETWORK, ConnectionStatus.LEVEL_VPNPAUSED -> {
+                if (sessionServer != null) {
+                    val why = if (level == ConnectionStatus.LEVEL_NONETWORK) DropReason.NO_NETWORK else recentReason(now) ?: DropReason.OTHER
+                    _link.update { if (it.downSinceMs == null) it.copy(downSinceMs = now, lastDropReason = why, drops = it.drops + 1) else it }
+                }
+            }
+            else -> Unit
         }
     }
+
+    /** The reason classified from a log line in the last few seconds, if any. */
+    private fun recentReason(now: Long): DropReason? = lastReason?.takeIf { now - lastReasonAt < REASON_WINDOW_MS }
 
     override fun setConnectedVPN(uuid: String?) {}
 
@@ -113,11 +175,27 @@ class TunnelManager(
     }
 
     override fun newLog(logItem: LogItem) {
-        val p = pending ?: return
+        val p = pending
+        val pers = persistent
+        if (p == null && pers == null && sessionServer == null) return
         val msg = try { logItem.getString(app) } catch (_: Exception) { return } ?: return
         // Only a short allowlist of engine verdicts is ever logged, only when the debug tag is switched on (never in normal use),
         // and with addresses masked. No configs, no credentials, no traffic details.
         if (Log.isLoggable(TAG, Log.DEBUG) && ENGINE_LOG_ALLOW.containsMatchIn(msg)) Log.d(TAG, "engine: " + IPV4.replace(msg, "$1.$2.x.x"))
+        if (p == null) {
+            if (pers != null && pers.cipher == null) (DATA_CHANNEL_RE.find(msg) ?: OUTGOING_RE.find(msg))?.let { pers.cipher = it.groupValues[1].uppercase() }
+            classify(msg)?.let { why ->
+                val now = SystemClock.elapsedRealtime()
+                lastReason = why
+                lastReasonAt = now
+                // The state change can arrive just before the log line that explains it: refine a fresh, unexplained drop.
+                _link.update { l ->
+                    val d = l.downSinceMs
+                    if (d != null && now - d < REASON_WINDOW_MS && (l.lastDropReason == DropReason.OTHER || l.lastDropReason == null)) l.copy(lastDropReason = why) else l
+                }
+            }
+            return
+        }
         if (p.cipher == null) {
             (DATA_CHANNEL_RE.find(msg) ?: OUTGOING_RE.find(msg))?.let { p.cipher = it.groupValues[1].uppercase() }
         }
@@ -130,6 +208,26 @@ class TunnelManager(
                 dbg("certificate verification failed")
                 p.deferred.complete(ConnectResult.failed(FailureKind.CERTIFICATE, "Server certificate rejected"))
             }
+        }
+    }
+
+    /** Maps the engine's restart messages to a [DropReason]. */
+    private fun classify(msg: String): DropReason? {
+        SIGNAL_RE.find(msg)?.let { m ->
+            val r = m.groupValues[1]
+            return when {
+                r.startsWith("ping-restart") -> DropReason.KEEPALIVE_TIMEOUT
+                r.startsWith("connection-reset") -> DropReason.CONNECTION_RESET
+                r.startsWith("network-change") -> DropReason.NETWORK_CHANGE
+                r.startsWith("tls-error") -> DropReason.TLS_ERROR
+                else -> DropReason.OTHER
+            }
+        }
+        return when {
+            msg.startsWith("Inactivity timeout") -> DropReason.KEEPALIVE_TIMEOUT
+            msg.startsWith("Connection reset") -> DropReason.CONNECTION_RESET
+            msg.startsWith("TLS Error") -> DropReason.TLS_ERROR
+            else -> null
         }
     }
 
@@ -146,8 +244,19 @@ class TunnelManager(
     private fun endSession(unexpected: Boolean) {
         val s = sessionServer ?: return
         sessionServer = null
+        _link.value = LinkHealth()
         val dur = System.currentTimeMillis() - sessionStartedAt
         onSessionEnded?.invoke(s, dur, unexpected)
+    }
+
+    @Synchronized
+    private fun openSession(server: Server, cipher: String?) {
+        persistent = null
+        currentServerId = server.id
+        sessionServer = server
+        sessionStartedAt = System.currentTimeMillis()
+        _link.value = LinkHealth(server)
+        _state.update { it.copy(server = server, cipher = cipher, cipherVerified = cipher != null, connectedAtMs = sessionStartedAt) }
     }
 
     // ---- TunnelController ----
@@ -170,6 +279,7 @@ class TunnelManager(
         val p = Pending(vp.getUUIDString(), CompletableDeferred())
         pending?.deferred?.cancel()
         pending = p
+        persistent = null
         endSession(unexpected = false) // replacing a live tunnel is our own decision
         clearConnected()
         try {
@@ -202,10 +312,7 @@ class TunnelManager(
                 while (p.cipher == null && SystemClock.elapsedRealtime() < until) delay(50)
                 cipher = p.cipher
             }
-            currentServerId = server.id
-            sessionServer = server
-            sessionStartedAt = System.currentTimeMillis()
-            _state.update { it.copy(server = server, cipher = cipher, cipherVerified = cipher != null, connectedAtMs = sessionStartedAt) }
+            openSession(server, cipher)
             return ConnectResult.connected(cipher)
         } catch (e: kotlinx.coroutines.CancellationException) {
             withContext(NonCancellable) { stopEngine() }
@@ -213,6 +320,33 @@ class TunnelManager(
         } finally {
             if (pending === p) pending = null
         }
+    }
+
+    /**
+     * Starts [server] and returns at once, leaving the engine to keep (re)trying it for as long as it takes. Used only when a
+     * switch to another relay found nothing better: the VPN stays up in "reconnecting" (traffic blocked, nothing leaks
+     * around it) instead of being torn down. Returns false if the profile could not even be built.
+     */
+    fun startPersistent(server: Server): Boolean {
+        val s = settings()
+        val sanitized = ConfigSanitizer.sanitize(server.config, s.encryption, server.ip, authPolicy())
+        if (sanitized !is SanitizeResult.Ok) return false
+        val vp = try { buildProfile(sanitized.config, s, server) } catch (_: Exception) { return false }
+        if (vp.checkProfile(app) != de.blinkt.openvpn.R.string.no_error_found) return false
+        pending?.deferred?.cancel()
+        pending = null
+        endSession(unexpected = false)
+        clearConnected()
+        persistent = Persistent(server, vp.getUUIDString(), SystemClock.elapsedRealtime())
+        _link.value = LinkHealth(server, SystemClock.elapsedRealtime(), DropReason.OTHER, 0)
+        ProfileManager.setTemporaryProfile(app, vp)
+        VPNLaunchHelper.startOpenVpn(vp, app, "VPN App", true)
+        return true
+    }
+
+    /** The app has dealt with an engine that stopped by itself (and will not switch relays): forget that session. */
+    fun forgetStoppedSession() {
+        if (_link.value.engineStopped) _link.value = LinkHealth()
     }
 
     override suspend fun abort() {
@@ -226,7 +360,9 @@ class TunnelManager(
     override suspend fun disconnect() {
         pending?.deferred?.cancel()
         pending = null
+        persistent = null
         endSession(unexpected = false)
+        _link.value = LinkHealth()
         stopEngine()
         clearConnected()
     }
@@ -262,6 +398,15 @@ class TunnelManager(
         vp.mOverrideDNS = true // ignore DNS pushed by an unknown volunteer
         vp.mDNS1 = s.dns.primary
         vp.mDNS2 = s.dns.secondary
+        // Reconnect timing (measured in the stability lab, docs/STABILITY.md). VPN Gate's relays (SoftEther) push "ping 3,
+        // ping-restart 10" and delete a session that sends them nothing for 10 s, so after a stall longer than that the session is
+        // gone whatever the client does; what the client controls is how fast it comes back. The engine's defaults wait up to
+        // 300 s between attempts (doubling after the 5th failure) and up to 120 s for one TCP connect; here: at most 5 s between
+        // attempts and 10 s per connect, so the tunnel is back within seconds of the network or the relay returning, and a
+        // relay that is gone is noticed quickly (the app then switches relays, see ConnectionSupervisor).
+        vp.mConnectRetry = "1"
+        vp.mConnectRetryMaxTime = "5"
+        vp.mConnections?.forEach { it.mConnectTimeout = CONNECT_TIMEOUT_S }
         vp.mUseCustomConfig = true
         // VPN Gate's servers (SoftEther) cannot negotiate ciphers, so the client must be told the one cipher to use.
         // The engine then refuses anything outside --data-ciphers, which is built from the encryption policy and never
@@ -284,6 +429,8 @@ class TunnelManager(
         check("verify-x509-name ${policy.expectedName} name" in lines) { "profile lacks verify-x509-name" }
         check(lines.none { it.startsWith("comp-lzo") || it.startsWith("compress") }) { "profile enables compression" }
         check(lines.contains("remote ${server.ip} ${server.port}") || lines.any { it.startsWith("remote ${server.ip} ") }) { "profile does not dial the vetted address" }
+        check("connect-retry 1 5" in lines) { "profile lacks the fast reconnect setting" }
+        check(lines.any { it.replace(Regex("\\s+"), " ") == "connect-timeout $CONNECT_TIMEOUT_S" }) { "profile lacks the connect timeout" }
         return vp
     }
 
@@ -325,5 +472,10 @@ class TunnelManager(
         private const val BYTECOUNT_INTERVAL_S = 2L
         private const val SERVICE_BIND_TIMEOUT_MS = 3_000L
         private const val CIPHER_GRACE_MS = 1_500L
+        private const val REASON_WINDOW_MS = 5_000L
+        private const val CONNECT_TIMEOUT_S = 10
+        private const val PERSISTENT_GRACE_MS = 5_000L
+        /** OpenVPN's restart notice, e.g. "SIGUSR1[soft,ping-restart] received, process restarting". */
+        private val SIGNAL_RE = Regex("""SIGUSR1\[soft,([a-z_-]+)\]""")
     }
 }

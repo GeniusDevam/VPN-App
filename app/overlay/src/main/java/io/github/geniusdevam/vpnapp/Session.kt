@@ -20,7 +20,9 @@ import io.github.geniusdevam.vpnapp.engine.BestOutcome
 import io.github.geniusdevam.vpnapp.engine.BestReport
 import io.github.geniusdevam.vpnapp.engine.Clock
 import io.github.geniusdevam.vpnapp.engine.ConnectionGate
+import io.github.geniusdevam.vpnapp.engine.ConnectionSupervisor
 import io.github.geniusdevam.vpnapp.engine.Countries
+import io.github.geniusdevam.vpnapp.engine.DropReason
 import io.github.geniusdevam.vpnapp.engine.EngineEvent
 import io.github.geniusdevam.vpnapp.engine.FailReason
 import io.github.geniusdevam.vpnapp.engine.GateResult
@@ -40,8 +42,10 @@ import io.github.geniusdevam.vpnapp.engine.SearchOutcome
 import io.github.geniusdevam.vpnapp.engine.SearchProgress
 import io.github.geniusdevam.vpnapp.engine.Server
 import io.github.geniusdevam.vpnapp.engine.StopReason
+import io.github.geniusdevam.vpnapp.engine.SwitchReason
 import io.github.geniusdevam.vpnapp.net.Networks
 import io.github.geniusdevam.vpnapp.vpn.HttpThroughputTester
+import io.github.geniusdevam.vpnapp.vpn.LinkHealth
 import io.github.geniusdevam.vpnapp.vpn.TunnelManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -53,12 +57,17 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class RunMode { QUICK, BEST, WORLDWIDE, MANUAL }
+enum class RunMode {
+    QUICK, BEST, WORLDWIDE, MANUAL,
+    /** Automatic failover: the connected relay stopped working or kept dropping (see [ConnectionSupervisor]). */
+    SWITCH,
+}
 enum class ConnState { DISCONNECTED, CONNECTING, CONNECTED }
 
 data class RunUi(
@@ -86,12 +95,13 @@ data class VpnUi(
     val cipher: String? = null,
     val cipherVerified: Boolean = false,
     val connectedAtMs: Long? = null,
-    val rxRate: Long = 0,
-    val txRate: Long = 0,
     val stateName: String = "",
 )
 
 data class Banner(val text: String, val isError: Boolean)
+
+/** Current transfer rates in bytes per second, updated every 2 s while connected. Kept apart from [SessionUi] on purpose. */
+data class Rates(val rx: Long = 0, val tx: Long = 0)
 
 data class SessionUi(
     val vpn: VpnUi = VpnUi(),
@@ -107,6 +117,7 @@ data class SessionUi(
  */
 object Session {
     val ui = MutableStateFlow(SessionUi())
+    val rates = MutableStateFlow(Rates())
 
     private lateinit var app: Application
     lateinit var tunnel: TunnelManager
@@ -118,6 +129,13 @@ object Session {
     private var searchControl: SearchControl? = null
     @Volatile private var userPausedSearch = false
     private var inited = false
+
+    /** The scope the user asked for when the current connection was made; a failover stays inside it. Not persisted. */
+    @Volatile private var originScope: Scope? = null
+    private val supervisor = ConnectionSupervisor()
+    private var seenFor: String? = null
+    private var seenDrops = 0
+    private var recordedDrops = 0
 
     /** Elapsed-realtime clock: unlike the coroutine clock it keeps counting while the CPU sleeps, so time budgets are wall-clock budgets. */
     private val wallClock = Clock { SystemClock.elapsedRealtime() }
@@ -135,6 +153,18 @@ object Session {
             Repo.saveLearning()
         }
         coordinator = RunCoordinator(scope, tunnel)
+        // Connection supervision: records every drop against the relay, and switches relays when one stops working or keeps
+        // dropping. It reacts to each change of the link; a timer runs only while the tunnel is down (an up tunnel needs none,
+        // and a sleeping phone is never woken for it).
+        scope.launch {
+            tunnel.link.collectLatest {
+                superviseOnce()
+                while (isActive && tunnel.link.value.let { l -> l.server != null && (l.downSinceMs != null || l.engineStopped) }) {
+                    delay(1_000)
+                    superviseOnce()
+                }
+            }
+        }
         // Warm the server list so Quick Connect rarely has to wait for the download.
         scope.launch { runCatching { catalog.servers(30L * 60_000, 20_000) } }
         scope.launch {
@@ -145,8 +175,11 @@ object Session {
                         ConnectionStatus.LEVEL_NOTCONNECTED, ConnectionStatus.LEVEL_AUTH_FAILED, ConnectionStatus.UNKNOWN_LEVEL -> ConnState.DISCONNECTED
                         else -> ConnState.CONNECTING
                     }
-                    s.copy(vpn = VpnUi(status, t.server, t.cipher, t.cipherVerified, t.connectedAtMs, t.rxRate, t.txRate, t.stateName))
+                    val vpn = VpnUi(status, t.server, t.cipher, t.cipherVerified, t.connectedAtMs, t.stateName)
+                    // Byte counters tick every 2 s; they go to [rates] so the rest of the UI state (and screen) is untouched.
+                    if (vpn == s.vpn) s else s.copy(vpn = vpn)
                 }
+                rates.value = Rates(t.rxRate, t.txRate)
             }
         }
     }
@@ -180,6 +213,7 @@ object Session {
 
     /** Explicit disconnect. Whatever is running is stopped, and nothing it was doing can reconnect afterwards. */
     fun disconnect() {
+        originScope = null
         coordinator.disconnect { ui.update { it.copy(run = null, banner = Banner("Disconnected", false)) } }
     }
 
@@ -287,6 +321,7 @@ object Session {
         }
         when (outcome) {
             is QuickOutcome.Connected -> {
+                originScope = st.quickScope
                 val sel = outcome.selection
                 val how = "Picked the lowest-latency of ${sel.responded} servers that answered (${sel.probed} checked, ${sel.poolSize} available). " +
                     "This is a quick estimate, not a speed test." + if (sel.lowConfidence) " Some results only show the server is online, not that its VPN service is." else ""
@@ -313,6 +348,7 @@ object Session {
         val engine = BestConnectEngine(catalog, prober(), tunnel, tester(), Repo.ledger, Repo.ledger, clock = wallClock, cfg = cfg, recorder = Repo.ledger)
         when (val out = engine.run(st.bestScope, runContext(previous), control, ::onEvent)) {
             is BestOutcome.Connected -> ui.update {
+                originScope = st.bestScope
                 it.copy(
                     lastReport = out.report,
                     banner = Banner("Best server: ${Countries.flag(out.report.winner.countryCode)} ${out.report.winner.id}. ${out.report.reason}${cipherNote(out.cipher, out.cipherVerified)}", false),
@@ -410,6 +446,7 @@ object Session {
                 restore(out.restore)
             }
             else -> ui.update {
+                originScope = Scope.Any
                 it.copy(
                     lastReport = r,
                     banner = Banner("Best found: ${Countries.flag(r.winner.countryCode)} ${r.winner.id}. ${r.reason}${cipherNote(out.connected!!.cipher, out.connected!!.cipherVerified)}", false),
@@ -422,6 +459,7 @@ object Session {
         ui.update { it.copy(run = it.run?.copy(connectingTo = server, phase = PhaseId.CONNECTING)) }
         when (val g = gate(Networks.fingerprint(app)).connect(server, 30_000)) {
             is GateResult.Open -> ui.update {
+                originScope = Scope.Country(server.countryCode)
                 it.copy(banner = Banner("Connected to ${Countries.flag(server.countryCode)} ${server.id}.${cipherNote(g.admitted.cipher, g.admitted.cipherVerified)}", false))
             }
             is GateResult.Refused -> {
@@ -430,6 +468,126 @@ object Session {
             }
         }
     }
+
+    // ------------------------------------------------------------------ connection supervision and failover
+
+    private fun superviseOnce() {
+        val now = SystemClock.elapsedRealtime()
+        val l = tunnel.link.value
+        observe(l, now)
+        val from = l.server ?: return
+        if (coordinator.isRunning) return
+        if (!Repo.settings.value.autoSwitch) {
+            if (l.engineStopped) {
+                ui.update { it.copy(banner = Banner("The connection to ${from.id} ended unexpectedly. Automatic switching is off in Settings.", true)) }
+                tunnel.forgetStoppedSession()
+            }
+            return
+        }
+        val reason = supervisor.check(now, Networks.physicalNetwork(app) != null) ?: return
+        startSwitch(from, reason)
+    }
+
+    /** Feeds what the tunnel did into the supervisor and the ledger (each drop is recorded once, against its relay). */
+    @Synchronized
+    private fun observe(l: LinkHealth, now: Long) {
+        val srv = l.server
+        if (srv == null) {
+            // Between the attempts of a run the link is empty; the supervisor keeps its back-off state until the run is over.
+            if (!coordinator.isRunning) supervisor.ended()
+            seenFor = null; seenDrops = 0; recordedDrops = 0
+            return
+        }
+        if (seenFor != srv.id || l.drops < seenDrops) { // a new session (or the same relay restarted)
+            seenFor = srv.id; seenDrops = 0; recordedDrops = 0
+            supervisor.up(srv.id, now)
+        }
+        while (seenDrops < l.drops) {
+            seenDrops++
+            supervisor.down(l.lastDropReason ?: DropReason.OTHER, l.downSinceMs ?: now)
+            if (l.downSinceMs == null || seenDrops < l.drops) supervisor.up(srv.id, now) // that drop already recovered
+        }
+        when {
+            l.downSinceMs == null -> supervisor.up(srv.id, now)
+            l.drops == 0 -> supervisor.down(DropReason.OTHER, l.downSinceMs, count = false) // restarted in the background, not up yet
+        }
+        if (l.engineStopped) supervisor.engineStopped(now)
+        // Record drops once the engine had a moment to say why (the log line can trail the state change).
+        val settled = l.downSinceMs == null || l.engineStopped || now - l.downSinceMs >= 3_000
+        if (recordedDrops < l.drops && settled) {
+            val fp = Networks.fingerprint(app)
+            repeat(l.drops - recordedDrops) { Repo.ledger.tunnelDropped(srv.id, fp, l.lastDropReason ?: DropReason.OTHER) }
+            recordedDrops = l.drops
+            Repo.saveLearning()
+        }
+    }
+
+    /**
+     * Moves the connection from [from] to another relay in the same scope (the country the user chose, or any country if that
+     * is what they asked for). If none answers, [from] is restarted in the background so the VPN stays up (reconnecting, with
+     * traffic blocked) rather than being torn down. Goes through the coordinator like every other command, so an explicit
+     * disconnect always wins.
+     */
+    private fun startSwitch(from: Server, reason: SwitchReason) {
+        val target = originScope ?: Scope.Country(from.countryCode)
+        val why = when (reason) {
+            SwitchReason.NOT_RECOVERING -> "${from.id} stopped responding."
+            SwitchReason.KEEPS_DROPPING -> "${from.id} kept dropping the connection."
+        }
+        ui.update { it.copy(run = RunUi(RunMode.SWITCH, System.currentTimeMillis()), banner = Banner("$why Switching to another server in ${placeName(target)}…", false)) }
+        RunService.start(app)
+        val started = coordinator.start { h ->
+            var ok = false
+            try {
+                ok = runSwitch(from, target, why)
+            } catch (e: CancellationException) {
+                withContext(NonCancellable) {
+                    // A plain cancel keeps the VPN up on the old relay; an explicit disconnect (or a newer run) forbids it.
+                    if (h.mayRestore()) {
+                        tunnel.startPersistent(from)
+                        ui.update { it.copy(banner = Banner("Switch cancelled. Still trying to reconnect to ${from.id}.", false)) }
+                    }
+                }
+                throw e
+            } catch (e: Exception) {
+                if (h.mayRestore()) tunnel.startPersistent(from)
+                ui.update { it.copy(banner = Banner("Something went wrong while switching: ${e.javaClass.simpleName}", true)) }
+            } finally {
+                supervisor.switched(ok, SystemClock.elapsedRealtime())
+                ui.update { it.copy(run = null) }
+                Repo.saveLearning()
+            }
+        }
+        if (!started) ui.update { it.copy(run = null) }
+    }
+
+    private suspend fun runSwitch(from: Server, target: Scope, why: String): Boolean {
+        val st = Repo.settings.value
+        val engine = QuickConnectEngine(
+            catalog, prober(), tunnel, Repo.ledger, Repo.ledger,
+            clock = wallClock, cfg = QuickConfig(mode = st.encryption), recorder = Repo.ledger,
+        )
+        val ctx = runContext(previous = null).copy(avoid = setOf(from.id))
+        return when (val out = engine.run(target, ctx, ::onEvent)) {
+            is QuickOutcome.Connected -> {
+                ui.update { it.copy(banner = Banner("$why Switched to ${Countries.flag(out.server.countryCode)} ${out.server.id} in ${out.elapsedMs / 1000} s.${cipherNote(out.cipher, out.cipherVerified)}", false)) }
+                true
+            }
+            is QuickOutcome.Failed -> {
+                val kept = tunnel.startPersistent(from)
+                ui.update {
+                    it.copy(banner = Banner(
+                        "$why No other server in ${placeName(target)} answered" +
+                            if (kept) ", so the app keeps trying to reconnect to ${from.id} (your traffic is blocked meanwhile, not sent outside the VPN) and will look for another server again shortly." else ".",
+                        true,
+                    ))
+                }
+                false
+            }
+        }
+    }
+
+    private fun placeName(scope: Scope) = if (scope is Scope.Country) Countries.name(scope.iso) else "any country"
 
     /** Brings back [previous] through the same encryption gate as any other connection; never reconnects something the policy now forbids. */
     private suspend fun restore(previous: Server?) {

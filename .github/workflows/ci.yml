@@ -33,6 +33,9 @@ jobs:
       - name: The manifest audit tool still understands real aapt2 output
         run: |
           python3 -I tools/manifest-exports.py --policy tools/testdata/manifest-policy-test.json < tools/testdata/manifest-sample.txt && exit 1 || test $? -eq 1
+          # The single-process rule: a component with android:process fails, the same manifest without it passes.
+          python3 -I tools/manifest-exports.py --policy tools/testdata/manifest-process-policy.json < tools/testdata/manifest-process-sample.txt && exit 1 || test $? -eq 1
+          grep -v ':process' tools/testdata/manifest-process-sample.txt | python3 -I tools/manifest-exports.py --policy tools/testdata/manifest-process-policy.json
 
   # The release-key generator and uploader, with DISPOSABLE keys and a stand-in for the GitHub CLI, on every system the key
   # holder might use. On Windows this runs in Git Bash, the shell docs/RELEASE_SIGNING.md tells Windows users to use.
@@ -91,6 +94,21 @@ jobs:
       - name: Latency probe for tls-auth relays against real OpenVPN
         # Same invocation as the step above: that step runs Gradle as root, so engine/build is root-owned from here on.
         run: sudo -E env "PATH=$PATH" "JAVA_HOME=$JAVA_HOME" bash tools/probe-test.sh
+
+  # Report only (live volunteers vary): how the tunnel rides out a network blackout against live VPN Gate relays, with the app's
+  # reconnect settings and with the engine defaults. Confirms what relays push and whether a reconnect changes the VPN address.
+  # See docs/STABILITY.md.
+  stability:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - name: Install OpenVPN
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq openvpn && openvpn --version | head -1
+      - name: Blackouts against live relays, app settings vs engine defaults
+        run: N=4 python3 -I tools/stability-test.py
 
   # Secrets are not available to forks. This job only reports whether a release signing key is configured.
   # One build for every CPU architecture: a universal APK (what users install and what the emulators test) plus one smaller APK per

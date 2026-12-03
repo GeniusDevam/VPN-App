@@ -47,6 +47,8 @@ data class GlobalSearchConfig(
     /** Share of speed-test slots given to relays outside the latency top, so the shortlist cannot be a self-fulfilling prophecy. */
     val explorationShare: Double = 0.2,
     val connectTimeoutMs: Long = 15_000,
+    /** Hard limit for one speed test; a stuck test counts as failed (see [boundedSpeedTest]). */
+    val testDeadlineMs: Long = SPEED_TEST_DEADLINE_MS,
     val perCandidateBytes: Long = 30L shl 20,
     val runCapBytes: Long = 200L shl 20,
     val maxDurationMs: Long = 45L * 60_000,
@@ -154,7 +156,7 @@ class GlobalSearchEngine(
             ),
         )
         fun entries(): List<BestEntry> =
-            Composite.score(accs.values.filter { it.runs.isNotEmpty() }.map { Composite.Sample(it.server, it.latency, it.runs, it.cipher) }, cfg.optimize)
+            Composite.score(accs.values.filter { it.runs.isNotEmpty() }.map { Composite.Sample(it.server, it.latency, it.runs, it.cipher) }, cfg.optimize, history::stabilityPenaltyMs)
         fun timeUp() = elapsed() >= cfg.maxDurationMs
 
         progress(SearchPhase.LOADING)
@@ -230,7 +232,7 @@ class GlobalSearchEngine(
             }
             val budget = minOf(cfg.perCandidateBytes, cfg.runCapBytes - bytes)
             if (budget <= 0) return false
-            val t = tester.run(c.server, TestLimits(budget)) ?: return false
+            val t = boundedSpeedTest(tester, c.server, TestLimits(budget), cfg.testDeadlineMs) { control.finishNow } ?: return false
             bytes += t.bytesUsed
             val acc = accs.getOrPut(c.server.id) { Acc(c.server, c.latency, adm) }
             acc.admitted = adm

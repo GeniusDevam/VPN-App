@@ -60,6 +60,8 @@ enum class OptimizeFor(
 }
 
 object Composite {
+    const val MAX_STABILITY_CUT = 0.3
+
     class Sample(
         val server: Server,
         val latency: LatencyStats,
@@ -81,8 +83,12 @@ object Composite {
         )
     }
 
-    /** Scores every sample relative to the best in the set (higher is better). Samples without throughput score 0. */
-    fun score(samples: List<Sample>, profile: OptimizeFor): List<BestEntry> {
+    /**
+     * Scores every sample relative to the best in the set (higher is better). Samples without throughput score 0.
+     * [stabilityPenaltyMs] (0..100, see [History.stabilityPenaltyMs]) lowers the score of relays whose tunnels recently kept
+     * dropping by up to [MAX_STABILITY_CUT]: a fast relay that drops the connection every few minutes is not the best one.
+     */
+    fun score(samples: List<Sample>, profile: OptimizeFor, stabilityPenaltyMs: (String) -> Double = { 0.0 }): List<BestEntry> {
         val tp = samples.associateWith { average(it.runs) }
         val tested = tp.values.filterNotNull()
         val maxDown = max(1e-9, tested.maxOfOrNull { it.downMbps } ?: 0.0)
@@ -100,7 +106,7 @@ object Composite {
                     profile.jitter * ((minJit + 1) / (s.latency.jitterMs + 1)) -
                     profile.loss * s.latency.loss +
                     (if (CipherPolicy.isAead(s.cipher)) 0.03 else 0.0)
-            }
+            }.let { it * (1.0 - MAX_STABILITY_CUT * min(1.0, stabilityPenaltyMs(s.server.id).coerceAtLeast(0.0) / 100.0)) }
             BestEntry(s.server, s.latency, t, s.cipher, score)
         }.sortedByDescending { it.score }
     }

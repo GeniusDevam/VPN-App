@@ -1,0 +1,10 @@
+N: android=http://schemas.android.com/apk/res/android (line=2)
+  E: manifest (line=2)
+    E: application (line=10)
+      E: service (line=20)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="a.Engine" (Raw: "a.Engine")
+        A: http://schemas.android.com/apk/res/android:exported(0x01010010)=(type 0x12)0x0
+        A: http://schemas.android.com/apk/res/android:process(0x01010011)=":openvpn" (Raw: ":openvpn")
+      E: service (line=26)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="a.Ui" (Raw: "a.Ui")
+        A: http://schemas.android.com/apk/res/android:exported(0x01010010)=(type 0x12)0x0

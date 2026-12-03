@@ -93,6 +93,10 @@ class RunService : Service() {
             }
         } ?: "Worldwide search…"
         RunMode.MANUAL -> "Connecting to ${r.connectingTo?.id ?: "server"}…"
+        RunMode.SWITCH -> when (r.phase) {
+            PhaseId.CONNECTING -> "Switching to ${r.connectingTo?.id ?: "another server"}…"
+            else -> "Connection lost. Finding another server…"
+        }
     }
 
     private fun ensureChannel() {
@@ -126,7 +130,13 @@ class RunService : Service() {
         private const val ACTION_CANCEL = "io.github.geniusdevam.vpnapp.CANCEL"
 
         fun start(context: Context) {
-            ContextCompat.startForegroundService(context, Intent(context, RunService::class.java))
+            // From the background (an automatic server switch while the screen is off), Android 12+ may refuse to start a
+            // foreground service. The run itself does not need it; only its progress notification is skipped.
+            try {
+                ContextCompat.startForegroundService(context, Intent(context, RunService::class.java))
+            } catch (_: IllegalStateException) {
+            } catch (_: SecurityException) {
+            }
         }
     }
 }

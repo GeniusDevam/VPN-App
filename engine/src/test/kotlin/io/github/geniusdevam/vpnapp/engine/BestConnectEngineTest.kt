@@ -109,4 +109,56 @@ class BestConnectEngineTest {
         assertEquals("a", Composite.score(listOf(a, b), OptimizeFor.DOWNLOAD).first().server.id)
         assertEquals("b", Composite.score(listOf(a, b), OptimizeFor.LOW_LATENCY).first().server.id)
     }
+
+    /** A tester that never finishes for [stuck] (models an upload write blocked on a stalled tunnel). */
+    private class StuckTester(private val stuck: Set<String>, private val stats: (Server) -> ThroughputStats) : ThroughputTester {
+        val cancelled = ArrayList<String>()
+        override suspend fun run(server: Server, limits: TestLimits): ThroughputStats? {
+            if (server.id in stuck) {
+                try { kotlinx.coroutines.awaitCancellation() } finally { cancelled.add(server.id) }
+            }
+            kotlinx.coroutines.delay(5_000)
+            return stats(server)
+        }
+    }
+
+    @Test fun aStuckSpeedTestCannotHoldUpTheRun() = runTest {
+        val servers = (1..8).map { srv("s$it", "JP") }
+        val tester = StuckTester(setOf("s1", "s3")) { tp(50.0 + it.id.drop(1).toInt()) }
+        val e = BestConnectEngine(FakeCatalog(servers), FakeProber(rtt), FakeTunnel(), tester, clock = clock(), cfg = BestConfig(testDeadlineMs = 45_000))
+        val t0 = testScheduler.currentTime
+        val out = e.run(Scope.Any)
+        assertIs<BestOutcome.Connected>(out)
+        assertTrue(out.report.winner.id !in setOf("s1", "s3"))
+        assertEquals(listOf("s1", "s3"), tester.cancelled) // both stuck tests were abandoned, not waited for
+        assertTrue(testScheduler.currentTime - t0 < 10 * 60_000, "run took ${testScheduler.currentTime - t0} ms")
+    }
+
+    @Test fun finishNowInterruptsARunningSpeedTest() = runTest {
+        val servers = (1..8).map { srv("s$it", "JP") }
+        val tester = StuckTester(setOf("s2")) { tp(100.0) }
+        val control = BestControl()
+        val e = BestConnectEngine(FakeCatalog(servers), FakeProber(rtt), FakeTunnel(), tester, clock = clock(), cfg = BestConfig(testDeadlineMs = 600_000))
+        var out: BestOutcome? = null
+        val job = launch { out = e.run(Scope.Any, control = control) }
+        // run until the engine is stuck in s2's test, then ask for the leader
+        while (!tester.cancelled.contains("s2") && testScheduler.currentTime < 120_000 && out == null) {
+            advanceTimeBy(1_000)
+            if (testScheduler.currentTime > 30_000) control.finishNow()
+        }
+        job.join()
+        val o = out
+        assertIs<BestOutcome.Connected>(o)
+        assertEquals(BestClaim.EARLY_FINISH, o.report.claim)
+        assertTrue(testScheduler.currentTime < 120_000, "finish-now took until ${testScheduler.currentTime} ms")
+    }
+
+    @Test fun recentDropsLowerAServersBestConnectScore() {
+        val a = srv("a"); val b = srv("b")
+        val lat = LatencyStats(30.0, 1.0, 0.0, 4, ProbeMethod.OPENVPN_UDP_RESET)
+        val samples = listOf(Composite.Sample(a, lat, listOf(tp(100.0)), "AES-128-CBC"), Composite.Sample(b, lat, listOf(tp(90.0)), "AES-128-CBC"))
+        assertEquals("a", Composite.score(samples, OptimizeFor.BALANCED).first().server.id)
+        val flappy = Composite.score(samples, OptimizeFor.BALANCED) { id -> if (id == "a") 100.0 else 0.0 }
+        assertEquals("b", flappy.first().server.id)
+    }
 }

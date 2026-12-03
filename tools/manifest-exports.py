@@ -28,7 +28,7 @@ def parse(lines):
             indent, tag = len(m.group(1)), m.group(2)
             last = (tag, indent)
             if tag in COMPONENTS:
-                cur = dict(kind=tag, indent=indent, name="?", exported=None, perm=None, enabled=True, filter=False, actions=[])
+                cur = dict(kind=tag, indent=indent, name="?", exported=None, perm=None, enabled=True, filter=False, actions=[], process=None)
                 comps.append(cur)
             elif cur is not None and indent <= cur["indent"]:
                 cur = None
@@ -49,6 +49,7 @@ def parse(lines):
             elif key == "exported": cur["exported"] = val
             elif key == "permission": cur["perm"] = val
             elif key == "enabled": cur["enabled"] = val != "false"
+            elif key == "process": cur["process"] = val
         elif tag == "action" and cur is not None and key == "name":
             cur["actions"].append(val)
         elif tag == "uses-permission" and key == "name":
@@ -100,6 +101,10 @@ def main():
     for p in ok_perms - set(perms):
         if p in policy.get("required_permissions", []):
             bad.append(f"required permission missing: {p}")
+    if policy.get("single_process"):
+        for c in comps:
+            if c.get("process"):
+                bad.append(f"{c['name']} runs in a separate process ({c['process']}); the app must be one process (see the manifest overlay)")
     for k, v in policy.get("application", {}).items():
         got = app.get(k)
         if v is None:

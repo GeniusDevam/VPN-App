@@ -38,7 +38,7 @@ import io.github.geniusdevam.vpnapp.engine.Scope
 import kotlinx.coroutines.delay
 
 @Composable
-fun rememberNow(intervalMs: Long = 250) = produceState(System.currentTimeMillis()) {
+fun rememberNow(intervalMs: Long = 1_000) = produceState(System.currentTimeMillis()) {
     while (true) {
         value = System.currentTimeMillis()
         delay(intervalMs)

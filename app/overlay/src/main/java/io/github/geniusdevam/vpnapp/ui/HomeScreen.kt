@@ -51,7 +51,6 @@ fun HomeScreen(withVpnPermission: (() -> Unit) -> Unit) {
     val ui by Session.ui.collectAsState()
     val settings by Repo.settings.collectAsState()
     val servers by Repo.servers.collectAsState()
-    val now by rememberNow()
     var picker by rememberSaveable { mutableStateOf<RunMode?>(null) }
     var showReport by rememberSaveable { mutableStateOf(false) }
     val options = remember(servers) { servers.filter { !Repo.reputation.isBlocked(it.id) }.countryOptions() }
@@ -63,7 +62,7 @@ fun HomeScreen(withVpnPermission: (() -> Unit) -> Unit) {
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { StatusCard(ui, now) { Session.disconnect() } }
+        item { StatusCard(ui, settings.autoSwitch) { Session.disconnect() } }
         ui.banner?.let { b ->
             item {
                 Card(
@@ -90,7 +89,7 @@ fun HomeScreen(withVpnPermission: (() -> Unit) -> Unit) {
                 actionLabel = "Connect",
                 onPickCountry = { picker = RunMode.QUICK },
                 onStart = { withVpnPermission { Session.startQuick() } },
-            ) { run -> QuickProgress(run, now) }
+            ) { run -> QuickProgress(run) }
         }
         item {
             ModeCard(
@@ -104,13 +103,13 @@ fun HomeScreen(withVpnPermission: (() -> Unit) -> Unit) {
                 tonal = true,
                 onPickCountry = { picker = RunMode.BEST },
                 onStart = { withVpnPermission { Session.startBest() } },
-            ) { run -> BestProgress(run, now) }
+            ) { run -> BestProgress(run) }
         }
-        item { WorldwideCard(ui, now, withVpnPermission) }
+        item { WorldwideCard(ui, withVpnPermission) }
         ui.lastReport?.let { r ->
             item { TextButton(onClick = { showReport = true }) { Text("View last Best Connect results") } }
         }
-        item { DirectoryCard(now) }
+        item { DirectoryCard() }
     }
 
     picker?.let { mode ->
@@ -130,7 +129,7 @@ fun HomeScreen(withVpnPermission: (() -> Unit) -> Unit) {
 }
 
 @Composable
-private fun StatusCard(ui: SessionUi, now: Long, onDisconnect: () -> Unit) {
+private fun StatusCard(ui: SessionUi, autoSwitch: Boolean, onDisconnect: () -> Unit) {
     val v = ui.vpn
     val connected = v.status == ConnState.CONNECTED
     Card(
@@ -150,17 +149,18 @@ private fun StatusCard(ui: SessionUi, now: Long, onDisconnect: () -> Unit) {
             Text(headline, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.testTag("status_headline"))
             if (working) {
                 Text(
-                    if (ui.run?.mode == RunMode.BEST || ui.run?.mode == RunMode.WORLDWIDE) "Testing servers. The VPN reconnects to each candidate in turn, so your traffic may go outside the VPN, or through test servers, until it finishes."
-                    else "Finding the fastest server…",
+                    when (ui.run?.mode) {
+                        RunMode.BEST, RunMode.WORLDWIDE -> "Testing servers. The VPN reconnects to each candidate in turn, so your traffic may go outside the VPN, or through test servers, until it finishes."
+                        RunMode.SWITCH -> "The server stopped working. Switching to another one…"
+                        else -> "Finding the fastest server…"
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                if (ui.run?.mode == RunMode.SWITCH) OutlinedButton(onClick = { Session.cancel() }) { Text("Cancel switch") }
             } else if (connected) {
                 v.server?.let { Text(serverTitle(it) + " · " + Countries.name(it.countryCode, fallback = it.countryName), style = MaterialTheme.typography.titleMedium) }
-                Text(
-                    "Encryption: ${if (v.cipherVerified && v.cipher != null) "${v.cipher} (verified)" else "not verified"}  ·  Session " + duration(now - (v.connectedAtMs ?: now)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text("↓ ${rate(v.rxRate)}   ↑ ${rate(v.txRate)}", style = MaterialTheme.typography.bodyMedium)
+                SessionLine(v)
+                RatesLine()
                 // The action before the small print: at 200% font on a small phone the two notes below fill a whole screen.
                 OutlinedButton(onClick = onDisconnect, modifier = Modifier.testTag("disconnect")) { Text("Disconnect") }
                 Text(
@@ -176,6 +176,14 @@ private fun StatusCard(ui: SessionUi, now: Long, onDisconnect: () -> Unit) {
                     if (v.status == ConnState.CONNECTING) connectingText(v.stateName) else "Choose Quick Connect or Best Connect below.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
+                // While an established connection is reconnecting: say to which server, and what happens if it does not come back.
+                if (v.status == ConnState.CONNECTING && ui.run == null && v.server != null) {
+                    Text(
+                        serverTitle(v.server) + " · " + Countries.name(v.server.countryCode, fallback = v.server.countryName) +
+                            if (autoSwitch) ". If it is not back within 20 seconds, the app switches to another server." else ".",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
                 if (v.status == ConnState.CONNECTING && ui.run == null) OutlinedButton(onClick = onDisconnect) { Text("Stop") }
             }
         }
@@ -183,6 +191,26 @@ private fun StatusCard(ui: SessionUi, now: Long, onDisconnect: () -> Unit) {
 }
 
 @OptIn(ExperimentalLayoutApi::class)
+/**
+ * The line with the session clock. Only this line reads the clock, once a second, so the rest of the screen is not
+ * redrawn on a timer (the whole screen used to recompose four times a second, connected or not).
+ */
+/** Only this line observes the 2-second byte counters. */
+@Composable
+private fun RatesLine() {
+    val r by Session.rates.collectAsState()
+    Text("↓ ${rate(r.rx)}   ↑ ${rate(r.tx)}", style = MaterialTheme.typography.bodyMedium)
+}
+
+@Composable
+private fun SessionLine(v: io.github.geniusdevam.vpnapp.VpnUi) {
+    val now by rememberNow(1_000)
+    Text(
+        "Encryption: ${if (v.cipherVerified && v.cipher != null) "${v.cipher} (verified)" else "not verified"}  ·  Session " + duration(now - (v.connectedAtMs ?: now)),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
 @Composable
 private fun ModeCard(
     tag: String,
@@ -218,7 +246,8 @@ private fun ModeCard(
 }
 
 @Composable
-private fun QuickProgress(run: RunUi, now: Long) {
+private fun QuickProgress(run: RunUi) {
+    val now by rememberNow(250) // drives the progress ring; ticks only while Quick Connect runs
     val elapsed = (now - run.startedAtMs).coerceAtLeast(0)
     val frac = (elapsed / 35_000f).coerceIn(0f, 1f)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -244,7 +273,8 @@ private fun QuickProgress(run: RunUi, now: Long) {
 }
 
 @Composable
-private fun BestProgress(run: RunUi, now: Long) {
+private fun BestProgress(run: RunUi) {
+    val now by rememberNow(1_000)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val stage = when (run.phase) {
             PhaseId.SCANNING -> "1/4  Scanning ${run.total} servers (${run.done}/${run.total})"

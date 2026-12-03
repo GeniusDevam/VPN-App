@@ -31,6 +31,8 @@ data class BestConfig(
     val confirmTop: Int = 3,
     val maxConfirmExtraRounds: Int = 2,
     val finalConnectTimeoutMs: Long = 15_000,
+    /** Hard limit for one speed test; a stuck test counts as failed (see [boundedSpeedTest]). */
+    val testDeadlineMs: Long = SPEED_TEST_DEADLINE_MS,
     val mode: EncryptionMode = EncryptionMode.COMPATIBLE,
     val scoring: ScoringConfig = ScoringConfig(),
 )
@@ -139,7 +141,7 @@ class BestConnectEngine(
         val accs = LinkedHashMap<String, Acc>()
         var bytes = 0L
         fun entries(): List<BestEntry> =
-            Composite.score(accs.values.filter { it.runs.isNotEmpty() }.map { Composite.Sample(it.server, it.latency, it.runs, it.cipher) }, cfg.optimize)
+            Composite.score(accs.values.filter { it.runs.isNotEmpty() }.map { Composite.Sample(it.server, it.latency, it.runs, it.cipher) }, cfg.optimize, history::stabilityPenaltyMs)
 
         suspend fun test(c: Ranked): ThroughputStats? {
             val adm = when (val g = gate.connect(c.server, cfg.connectTimeoutMs)) {
@@ -148,7 +150,7 @@ class BestConnectEngine(
             }
             val budget = minOf(cfg.perCandidateBytes, cfg.runCapBytes - bytes)
             if (budget <= 0) return null
-            val t = tester.run(c.server, TestLimits(budget)) ?: return null
+            val t = boundedSpeedTest(tester, c.server, TestLimits(budget), cfg.testDeadlineMs) { control.finishNow } ?: return null
             bytes += t.bytesUsed
             val acc = accs.getOrPut(c.server.id) { Acc(c.server, c.latency, adm) }
             acc.admitted = adm

@@ -27,7 +27,8 @@ private val reasonText = mapOf(
 
 /** What the server directory really contains: counts of usable relays, not the service's advertised total. */
 @Composable
-fun DirectoryCard(now: Long) {
+fun DirectoryCard() {
+    val now by rememberNow(1_000)
     val d by Repo.directory.collectAsState()
     val ui by Session.ui.collectAsState()
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
