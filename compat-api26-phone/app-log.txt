@@ -1,0 +1,685 @@
+12-03 18:31:56.645  1605  4455 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-03 18:31:56.669  1605  2465 I ActivityManager: Start proc 4576:io.github.geniusdevam.vpnapp/u0a77 for activity io.github.geniusdevam.vpnapp/.MainActivity
+12-03 18:31:56.720  4576  4576 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.[data], /data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-03 18:31:56.721  4576  4576 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.[data], /data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-03 18:31:56.721  4576  4576 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.[data], /data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-03 18:31:57.567  1605  1674 I ActivityManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +907ms
+12-03 18:32:02.479  4576  4612 D ProfileInstaller: Installing profile for io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:33:01.532  1605  3371 I ActivityManager: Force stopping io.github.geniusdevam.vpnapp appid=10077 user=0: from pid 5268
+12-03 18:33:01.533  1605  3371 I ActivityManager: Killing 4576:io.github.geniusdevam.vpnapp/u0a77 (adj 0): stop io.github.geniusdevam.vpnapp
+12-03 18:33:01.537  1605  3371 W ActivityManager: Force removing ActivityRecord{e61024a u0 io.github.geniusdevam.vpnapp/.MainActivity t6}: app died, no saved state
+12-03 18:33:01.540  1605  3371 I WindowManager: Failed to capture screenshot of Token{[masked] ActivityRecord{e61024a u0 io.github.geniusdevam.vpnapp/.MainActivity t6 f}} appWin=Window{5c37c68 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity} drawState=4
+12-03 18:33:03.579  1605  1639 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-03 18:33:03.600  1605  2466 I ActivityManager: Start proc 5288:io.github.geniusdevam.vpnapp/u0a77 for activity io.github.geniusdevam.vpnapp/.MainActivity
+12-03 18:33:03.635  5288  5288 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.[data], /data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-03 18:33:03.636  5288  5288 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.[data], /data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-03 18:33:03.637  5288  5288 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.[data], /data/app/io.github.geniusdevam.vpnapp-hDuMUhWxsjqZ09DsVxiqWA==/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-03 18:33:04.660  1605  1674 I ActivityManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +1s69ms
+12-03 18:33:09.261  5288  5318 D ProfileInstaller: Skipping profile installation for io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:33:21.165  1605  4455 W AppOps  : Bad call: specified package io.github.geniusdevam.vpnapp under uid 10028 but it is really 10077
+12-03 18:33:27.097  1605  1639 I Vpn     : Switched from [Legacy VPN] to io.github.geniusdevam.vpnapp
+12-03 18:33:27.350  5288  5306 D VPNAPP  : phase LOADING_SERVERS 
+12-03 18:33:27.352  5288  5306 D VPNAPP  : phase SCANNING 44
+12-03 18:33:27.422  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:33:27.473  5288  5547 D VPNAPP  : probed 0/44
+12-03 18:33:27.496  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:33:27.988  5288  5516 D VPNAPP  : probed 0/44
+12-03 18:33:27.996  5288  5288 I zygote64: Deoptimizing void io.github.geniusdevam.vpnapp.ui.HomeScreenKt.QuickProgress(io.github.geniusdevam.vpnapp.RunUi, androidx.compose.runtime.Composer, int) due to JIT inline cache
+12-03 18:33:28.496  5288  5524 D VPNAPP  : probed 29/44
+12-03 18:33:28.500  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:33:28.905  5288  5519 D VPNAPP  : probed 29/44
+12-03 18:33:28.907  5288  5519 D VPNAPP  : phase CONNECTING 
+12-03 18:33:28.909  5288  5519 D VPNAPP  : connecting #1
+12-03 18:33:28.999  5288  5519 D VPNAPP  : connect vpn830143932 TCP
+12-03 18:33:29.025  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:29.052  1605  3934 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 9eb4b93e-9af5-4c6f-ad4f-a9458cb808f0
+12-03 18:33:29.164  5288  5555 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:33:29.164  5288  5555 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:33:29.032  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:30.139  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:33:30.148  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:30.595  5288  5555 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:33:30.596  5288  5555 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:33:30.596  5288  5555 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:33:30.597  5288  5555 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:33:30.597  5288  5555 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:33:30.600  5288  5555 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:33:30.600  5288  5555 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:33:30.465  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:30.731  5288  5555 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:33:31.857  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:32.011  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:32.205  1605  3934 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:33:32.209  5288  5555 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:33:32.210  5288  5555 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:33:32.210  5288  5555 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:33:32.217  5288  5522 D VPNAPP  : connect vpn830143932 -> up
+12-03 18:33:32.225  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:32.289  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:33.236  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:33:33.244  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:36.075  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:33:36.081  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:39.081  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:42.097  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:45.092  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:33:45.097  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:33:46.756  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:46.769  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:33:46.811  1812  1812 W StatusBar: removeNotification for unknown key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:34:22.423  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:34:22.567  5288  5533 D VPNAPP  : phase LOADING_SERVERS 
+12-03 18:34:26.942  5288  5510 D VPNAPP  : phase SCANNING 99
+12-03 18:34:27.103  5288  5519 D VPNAPP  : probed 0/99
+12-03 18:34:27.623  5288  6001 D VPNAPP  : probed 34/99
+12-03 18:34:28.132  5288  5546 D VPNAPP  : probed 47/99
+12-03 18:34:28.649  5288  5523 D VPNAPP  : probed 55/99
+12-03 18:34:29.159  5288  5530 D VPNAPP  : probed 58/99
+12-03 18:34:29.668  5288  6002 D VPNAPP  : probed 58/99
+12-03 18:34:30.178  5288  6000 D VPNAPP  : probed 59/99
+12-03 18:34:30.688  5288  5524 D VPNAPP  : probed 68/99
+12-03 18:34:31.199  5288  5512 D VPNAPP  : probed 91/99
+12-03 18:34:31.512  5288  5507 D VPNAPP  : probed 99/99
+12-03 18:34:31.514  5288  5507 D VPNAPP  : phase SCANNING refine 48
+12-03 18:34:31.643  5288  5510 D VPNAPP  : probed 0/48
+12-03 18:34:31.644  5288  5510 I zygote64: Deoptimizing java.lang.Object io.github.geniusdevam.vpnapp.engine.ProbeRunner$run$3.invokeSuspend(java.lang.Object) due to JIT inline cache
+12-03 18:34:32.161  5288  5527 D VPNAPP  : probed 0/48
+12-03 18:34:32.672  5288  5508 D VPNAPP  : probed 47/48
+12-03 18:34:32.778  5288  5508 D VPNAPP  : probed 48/48
+12-03 18:34:32.786  5288  5508 D VPNAPP  : phase SPEED_TESTING 
+12-03 18:34:32.802  5288  5508 D VPNAPP  : connect vpn338696984 TCP
+12-03 18:34:32.675  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:34:32.820  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:34:32.824  1605  3934 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 8ff19a33-1537-4281-8dc4-8630410c7293
+12-03 18:34:33.001  5288  6006 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:34:33.001  5288  6006 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:34:32.823  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:34:33.960  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:34:33.963  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:34:34.194  5288  6006 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:34:34.195  5288  6006 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:34:34.196  5288  6006 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:34:34.197  5288  6006 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:34:34.197  5288  6006 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:34:34.197  5288  6006 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:34:34.197  5288  6006 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:34:34.282  5288  6006 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-03 18:34:36.098  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:34:36.302  1605  2465 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:34:36.303  5288  6006 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:34:36.303  5288  6006 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:34:36.303  5288  6006 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:34:36.316  5288  5508 D VPNAPP  : connect vpn338696984 -> up
+12-03 18:34:36.338  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:34:36.399  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:34:38.035  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:34:38.042  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:34:40.031  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:34:50.074  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:34:52.132  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:34:52.140  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:34:54.069  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:08.275  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:10.006  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:12.008  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:14.014  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:14.017  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:16.483  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:16.491  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:18.836  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:19.028  5288  5519 D VPNAPP  : leaderboard tested=1/10
+12-03 18:35:19.043  5288  5288 I zygote64: Deoptimizing void io.github.geniusdevam.vpnapp.ui.HomeScreenKt.BestProgress(io.github.geniusdevam.vpnapp.RunUi, androidx.compose.runtime.Composer, int) due to JIT inline cache
+12-03 18:35:19.054  5288  5519 D VPNAPP  : connect vpn830143932 TCP
+12-03 18:35:18.846  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:19.083  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:35:19.127  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:19.151  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:19.152  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:19.159  1605  2511 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 4259be72-1efd-4509-8db6-dfd8dff061cb
+12-03 18:35:19.177  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:19.281  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:19.281  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:20.300  5288  6387 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:35:20.300  5288  6387 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:21.347  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:21.778  5288  6387 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:35:21.781  5288  6387 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:35:21.782  5288  6387 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:35:21.782  5288  6387 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:35:21.782  5288  6387 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:35:21.782  5288  6387 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:35:21.782  5288  6387 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:35:21.923  5288  6387 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-03 18:35:23.209  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:23.278  1605  4455 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:35:23.281  5288  6387 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:35:23.281  5288  6387 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:35:23.281  5288  6387 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:35:23.291  5288  5519 D VPNAPP  : connect vpn830143932 -> up
+12-03 18:35:23.292  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:23.310  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:25.054  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:25.061  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:27.010  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:29.017  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:31.003  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:31.011  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:33.012  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:33.040  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:35.002  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:36.202  5288  5535 D VPNAPP  : leaderboard tested=2/10
+12-03 18:35:36.208  5288  5535 D VPNAPP  : connect vpn958618537 UDP
+12-03 18:35:35.005  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:36.218  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:35:36.256  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:36.259  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:36.264  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:36.276  1605  4395 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut fc3568b4-1671-4908-a102-751b5ee5c413
+12-03 18:35:36.281  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:36.398  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:37.433  5288  6589 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:35:37.433  5288  6589 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:35:38.648  5288  6589 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:35:38.649  5288  6589 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:35:38.650  5288  6589 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:35:38.651  5288  6589 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:35:38.652  5288  6589 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:35:38.653  5288  6589 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:35:38.653  5288  6589 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:35:38.738  5288  6589 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-03 18:35:40.792  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:35:40.871  1605  1926 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:35:40.872  5288  6589 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:35:40.872  5288  6589 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:35:40.872  5288  6589 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:35:40.891  5288  5535 D VPNAPP  : connect vpn958618537 -> up
+12-03 18:35:40.907  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:40.945  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:41.405  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:35:47.019  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:49.474  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:49.478  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:35:51.815  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:01.124  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:03.966  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:15.213  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:17.676  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:19.119  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:21.371  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:23.275  5288  5544 D VPNAPP  : leaderboard tested=3/10
+12-03 18:36:23.180  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:23.278  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:36:23.304  5288  5544 D VPNAPP  : connect vpn450394742 TCP
+12-03 18:36:23.364  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:23.369  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:23.371  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:23.381  1605  1639 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut e00ee8b8-d37a-41c8-86f0-fe973b012775
+12-03 18:36:23.439  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:23.450  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:23.458  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:23.519  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:23.521  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:24.532  5288  6926 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:36:24.532  5288  6926 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:36:25.550  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:25.953  5288  6926 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:36:25.954  5288  6926 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:36:25.955  5288  6926 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:36:25.960  5288  6926 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:36:25.961  5288  6926 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:36:25.962  5288  6926 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:36:25.965  5288  6926 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:36:26.095  5288  6926 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:25.831  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:27.356  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:27.525  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:27.602  1605  2511 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:36:27.603  5288  6926 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:36:27.604  5288  6926 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:36:27.606  5288  6926 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:36:27.612  5288  5540 D VPNAPP  : connect vpn450394742 -> up
+12-03 18:36:27.616  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:27.622  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:28.140  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:28.145  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:30.012  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:32.008  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:34.036  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:36.025  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:38.003  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:38.010  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:39.802  5288  5508 D VPNAPP  : leaderboard tested=4/10
+12-03 18:36:39.816  5288  5508 D VPNAPP  : connect vpn508092890 TCP
+12-03 18:36:39.853  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:36:39.887  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:39.895  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:36:39.909  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:39.930  1605  3371 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 4621dc2a-2e0c-41fd-b912-776f7b61cde9
+12-03 18:36:39.940  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:39.955  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:40.007  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:40.018  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:40.065  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:41.060  5288  7131 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:36:41.063  5288  7131 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:36:42.107  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:42.270  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:42.276  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:52.754  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:54.830  5288  5509 D VPNAPP  : connect vpn508092890 -> timeout after 15000ms
+12-03 18:36:54.966  5288  5509 D VPNAPP  : connect public-vpn-138 TCP
+12-03 18:36:54.958  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:36:54.995  1605  1605 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077
+12-03 18:36:55.044  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:09.998  5288  5509 D VPNAPP  : connect public-vpn-138 -> timeout after 15000ms
+12-03 18:37:10.080  5288  5509 D VPNAPP  : connect public-vpn-261 TCP
+12-03 18:37:10.145  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:10.157  1605  4558 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 1c5a9b12-4618-43ba-89f0-d56214065945
+12-03 18:37:10.319  5288  7274 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:37:10.319  5288  7274 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:37:11.677  5288  7274 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:37:11.677  5288  7274 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:37:11.678  5288  7274 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:37:11.678  5288  7274 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:37:11.679  5288  7274 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:37:11.679  5288  7274 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:37:11.679  5288  7274 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:37:11.802  5288  7274 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:11.552  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:12.849  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:17.707  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:17.864  1605  3934 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:37:17.867  5288  7274 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:37:17.867  5288  7274 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:37:17.868  5288  7274 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:37:17.876  5288  5509 D VPNAPP  : connect public-vpn-261 -> up
+12-03 18:37:17.882  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:17.893  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:19.041  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:27.009  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:29.010  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:31.038  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:33.089  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:34.171  5288  5529 D VPNAPP  : leaderboard tested=5/10
+12-03 18:37:33.093  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:34.174  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:37:34.190  5288  5529 D VPNAPP  : connect vpn182009234 TCP
+12-03 18:37:34.196  5288  5508 I zygote64: Deoptimizing org.json.JSONObject io.github.geniusdevam.vpnapp.engine.Codec.ledgerToJson(io.github.geniusdevam.vpnapp.engine.LedgerSnapshot) due to JIT inline cache
+12-03 18:37:34.217  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:34.223  1605  1639 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 15e958c9-df81-49d2-a4e1-221d789f6b15
+12-03 18:37:34.217  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:34.247  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:34.255  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:34.308  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:34.320  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:35.355  5288  7510 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:37:35.355  5288  7510 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:37:36.359  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:36.800  5288  7510 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:37:36.801  5288  7510 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:37:36.801  5288  7510 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:37:36.802  5288  7510 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:37:36.802  5288  7510 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:37:36.802  5288  7510 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:37:36.802  5288  7510 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:37:36.936  5288  7510 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:36.678  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:38.179  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:38.363  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:38.450  1605  2465 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:37:38.452  5288  7510 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:37:38.453  5288  7510 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:37:38.457  5288  7510 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:37:38.463  5288  5529 D VPNAPP  : connect vpn182009234 -> up
+12-03 18:37:38.500  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:38.541  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:40.068  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:40.071  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:42.007  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:42.012  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:44.006  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:46.031  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:48.024  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:48.056  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:49.904  5288  5528 D VPNAPP  : leaderboard tested=6/10
+12-03 18:37:49.915  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:37:49.939  5288  5528 D VPNAPP  : connect vpn602286624 TCP
+12-03 18:37:49.969  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:49.972  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:49.976  1605  4373 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 840a6533-20a7-45c7-95a4-41e0a45945de
+12-03 18:37:49.998  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:49.998  1605  1605 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077
+12-03 18:37:50.006  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:50.007  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:50.079  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:50.117  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:50.120  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:51.128  5288  7701 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:37:51.128  5288  7701 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:37:52.172  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:52.583  5288  7701 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:37:52.584  5288  7701 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:37:52.584  5288  7701 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:37:52.584  5288  7701 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:37:52.585  5288  7701 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:37:52.586  5288  7701 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:37:52.586  5288  7701 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:37:52.720  5288  7701 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:37:53.786  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:53.918  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:53.959  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:37:54.102  1605  2403 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:37:54.105  5288  7701 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:37:54.105  5288  7701 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:37:54.105  5288  7701 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:37:54.113  5288  5528 D VPNAPP  : connect vpn602286624 -> up
+12-03 18:37:54.120  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:54.129  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:37:55.066  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:03.077  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:05.005  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:05.854  5288  5509 D VPNAPP  : leaderboard tested=7/10
+12-03 18:38:05.011  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:05.857  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:38:05.864  5288  5509 D VPNAPP  : connect public-vpn-204 TCP
+12-03 18:38:05.903  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:05.907  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:05.923  1605  3934 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut d5031825-1d31-457b-8100-8194533ed3d4
+12-03 18:38:05.925  1605  1605 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077
+12-03 18:38:05.936  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:05.936  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:06.056  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:07.077  5288  7839 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:38:07.077  5288  7839 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:38:08.452  5288  7839 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:38:08.452  5288  7839 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:38:08.453  5288  7839 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:38:08.453  5288  7839 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:38:08.454  5288  7839 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:38:08.454  5288  7839 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:38:08.454  5288  7839 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:38:08.588  5288  7839 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:09.769  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:11.092  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:11.123  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:11.207  1605  2403 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:38:11.208  5288  7839 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:38:11.218  5288  7839 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:38:11.218  5288  7839 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:38:11.220  5288  5540 D VPNAPP  : connect public-vpn-204 -> up
+12-03 18:38:11.228  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:11.241  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:13.124  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:21.016  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:23.072  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:24.363  5288  5529 D VPNAPP  : leaderboard tested=8/10
+12-03 18:38:24.363  5288  5529 D VPNAPP  : phase CONFIRMING 
+12-03 18:38:23.077  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:24.366  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:38:24.374  5288  5529 D VPNAPP  : connect vpn450394742 TCP
+12-03 18:38:24.396  5288  5288 I chatty  : uid=10077(u0_a77) io.github.geniusdevam.vpnapp identical 2 lines
+12-03 18:38:24.462  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:24.482  1605  1639 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 6ed83b00-98a6-4093-9a05-00b20e6ff560
+12-03 18:38:24.467  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:24.493  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:24.528  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:24.579  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:24.625  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:25.626  5288  8012 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:38:25.626  5288  8012 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:38:26.641  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:27.031  5288  8012 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:38:27.031  5288  8012 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:38:27.032  5288  8012 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:38:27.033  5288  8012 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:38:27.033  5288  8012 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:38:27.034  5288  8012 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:38:27.034  5288  8012 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:38:27.162  5288  8012 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-03 18:38:28.429  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:28.580  1605  4558 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:38:28.586  5288  8012 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:38:28.594  5288  5540 D VPNAPP  : connect vpn450394742 -> up
+12-03 18:38:28.599  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:28.611  5288  8012 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:38:28.612  5288  8012 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:38:28.618  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:29.142  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:37.022  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:38.650  5288  5509 D VPNAPP  : connect vpn182009234 TCP
+12-03 18:38:38.677  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:38.695  1605  4455 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 178e272d-54db-434a-8c2c-7ca32e9bbde6
+12-03 18:38:38.706  1605  1605 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077
+12-03 18:38:38.711  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:38.737  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:38.737  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:38.816  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:39.754  5288  8141 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:38:39.754  5288  8141 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:38.816  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:40.773  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:41.211  5288  8141 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:38:41.211  5288  8141 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:38:41.211  5288  8141 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:38:41.212  5288  8141 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:38:41.212  5288  8141 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:38:41.215  5288  8141 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:38:41.216  5288  8141 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:38:41.362  5288  8141 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-03 18:38:42.662  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:42.746  1605  4558 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:38:42.750  5288  8141 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:38:42.750  5288  8141 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:38:42.750  5288  8141 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:38:42.757  5288  5541 D VPNAPP  : connect vpn182009234 -> up
+12-03 18:38:42.761  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:42.773  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:43.296  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:43.301  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:45.142  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:47.011  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:49.002  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:49.011  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:51.005  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:51.031  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:53.003  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:53.012  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:54.022  5288  5509 D VPNAPP  : connect public-vpn-204 TCP
+12-03 18:38:54.107  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:54.130  1605  4558 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 71d38d49-edef-42fb-ae09-b06851a594ed
+12-03 18:38:54.114  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:38:54.136  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:54.163  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:54.167  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:54.167  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:54.215  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:54.263  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:55.263  5288  8360 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:38:55.263  5288  8360 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:54.263  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:56.266  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:38:56.666  5288  8360 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:38:56.666  5288  8360 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:38:56.667  5288  8360 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:38:56.667  5288  8360 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:38:56.667  5288  8360 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:38:56.667  5288  8360 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:38:56.667  5288  8360 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:38:56.791  5288  8360 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:38:57.827  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:39:03.944  5288  5509 D VPNAPP  : connect public-vpn-204 -> AUTH
+12-03 18:39:03.945  5288  5509 D VPNAPP  : leaderboard tested=8/10
+12-03 18:39:03.945  5288  5509 D VPNAPP  : phase CONNECTING 
+12-03 18:39:03.945  5288  5509 D VPNAPP  : connecting #1
+12-03 18:39:03.946  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:39:03.950  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|4242|null|10077,booleanState
+12-03 18:39:03.951  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:39:03.970  5288  5509 D VPNAPP  : connect vpn450394742 TCP
+12-03 18:39:03.995  1605  1805 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 83ac1c10-7213-4bd3-8727-6161c01de16d
+12-03 18:39:04.057  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:39:05.114  5288  8444 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec  3 2026
+12-03 18:39:05.114  5288  8444 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-03 18:39:06.139  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:39:06.537  5288  8444 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-03 18:39:06.537  5288  8444 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-03 18:39:06.538  5288  8444 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-03 18:39:06.538  5288  8444 D VPNAPP  : engine: VERIFY KU OK
+12-03 18:39:06.539  5288  8444 D VPNAPP  : engine: VERIFY EKU OK
+12-03 18:39:06.539  5288  8444 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-03 18:39:06.540  5288  8444 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-03 18:39:06.665  5288  8444 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-03 18:39:08.035  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1623130911|null|10077,booleanState
+12-03 18:39:08.183  1605  2001 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-03 18:39:08.186  5288  8444 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-03 18:39:08.187  5288  8444 D VPNAPP  : engine: Initialization Sequence Completed
+12-03 18:39:08.187  5288  8444 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-03 18:39:08.198  5288  5509 D VPNAPP  : connect vpn450394742 -> up
+12-03 18:39:08.227  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:39:08.229  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:39:09.528  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:39:17.022  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:39:19.101  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-03 18:39:19.103  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState
+12-03 18:39:21.113  1605  1605 D ZenLog  : disable_effects: 0|io.github.geniusdevam.vpnapp|1346787898|null|10077,booleanState

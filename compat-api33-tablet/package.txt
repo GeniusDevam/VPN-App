@@ -1,0 +1,2 @@
+    versionCode=1056 minSdk=23 targetSdk=37
+    versionName=1.0.1056-o2

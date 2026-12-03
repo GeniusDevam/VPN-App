@@ -1,0 +1,27 @@
+started=2026-12-03T18:32:40Z
+device=Android 10 (API 29), x86_64, 480x800 px = 320x533 dp, font scale 2.0
+cold_start_ms=679
+quick_scope=🇧🇾 Belarus
+quick=failed-infra
+quick_seconds=35
+quick_any=connected
+quick_any_seconds=24
+mem_app_pss_kb=68879
+mem_vpn_pss_kb=
+best=done
+best_seconds=317
+status=INCONCLUSIVE
+passed:
+home screen shows both modes
+app picker lists 17 apps without QUERY_ALL_PACKAGES
+Quick country picker opens
+picker reports a loaded server list
+choosing a country changed Quick only; Best stayed on its own choice
+country choice persisted across process death (encrypted settings readable)
+failure message names the chosen country
+Quick Connect connected with Any country in 24s (the chosen country had no working relay)
+explicit disconnect stayed disconnected for 20 s
+Best Connect finished with a named winner
+inconclusive:
+Quick Connect failed honestly: No server in Belarus accepted the connection. Try again, pick another country, or run Best Connect.
+failed:
