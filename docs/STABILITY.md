@@ -55,6 +55,13 @@ the connection" as INCONCLUSIVE. It never reached a release. Fixed: the app writ
 check is an app fault (never a strike against the relay); and the emulator test now reports FAIL when every attempt fails instantly,
 before any network round trip.
 
+**A crash caught on the way.** In CI run 54, the Android 13 tablet crashed during Best Connect with Android's "startForegroundService()
+did not then call startForeground()". When one test connection timed out, the engine's VPN service stopped (leaving the foreground),
+and the next was started at once. Upstream skips going foreground whenever the app already shows any notification, and the app's own
+progress notification was showing, so Android killed the app. This is a timing race in upstream code. It may have become more likely
+now that the service shares the app's process, but the flaw is upstream's shortcut. Fixed by a guarded patch in `tools/prepare.sh`
+(the service always goes foreground on start); the build fails if upstream changes that line.
+
 ## 3. Lab results
 
 Stock OpenVPN server with SoftEther's timings, real OpenVPN client, network namespaces, iptables blackouts and random loss.

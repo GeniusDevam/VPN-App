@@ -49,4 +49,19 @@ annotate OpenVPNService.java "    private void installRoutesExcluded(Builder bui
   "    @RequiresApi(Build.VERSION_CODES.TIRAMISU) // vpnapp: both callers are inside SDK_INT >= TIRAMISU"
 annotate StatusListener.java "    private void logExitNotification(ApplicationExitInfo aei, String s) {" \
   "    @RequiresApi(Build.VERSION_CODES.R) // vpnapp: only called from the @RequiresApi(R) method above"
+# 5. Upstream's VPN service skips startForeground() when the app already shows any notification ("assume all our notifications are
+#    foreground"). This app shows its own progress notification during Quick/Best Connect, so when a test connection is stopped and
+#    the next one started at once, the service was started with startForegroundService(), never went foreground, was stopped, and
+#    Android killed the app (RemoteServiceException, CI run 54, Android 13 tablet during Best Connect). Always going foreground on
+#    start is what upstream's own comment intends; showNotification() just re-posts the same notification when it already is.
+replace_line() { # file, exact line, replacement
+  local f="$BUILD/main/src/main/java/de/blinkt/openvpn/core/$1"
+  if ! grep -qF -- "$3" "$f"; then
+    grep -qxF -- "$2" "$f" || { echo "prepare.sh: upstream changed, '$2' not found in $1" >&2; exit 1; }
+    python3 -I -c 'import sys; f,a,b=sys.argv[1:]; s=open(f).read(); open(f,"w").write(s.replace(a+"\n", b+"\n", 1))' "$f" "$2" "$3"
+  fi
+}
+replace_line OpenVPNService.java \
+  "        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.M  || (!foregroundNotificationVisible())) {" \
+  "        if (true) { // vpnapp: always go foreground on start (see tools/prepare.sh, step 5)"
 echo "build tree ready: $BUILD @ $REF"
