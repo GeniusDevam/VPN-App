@@ -90,6 +90,8 @@ enum class DropReason(val countsAgainstRelay: Boolean) {
     NETWORK_CHANGE(false),
     /** The phone had no network at all. */
     NO_NETWORK(false),
+    /** The relay refused the reconnection (AUTH_FAILED); the engine retries it. */
+    REFUSED(true),
     OTHER(true),
 }
 

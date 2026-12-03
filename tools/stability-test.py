@@ -20,11 +20,8 @@ AFTER = int(os.environ.get("AFTER", "60"))  # seconds observed after the stall
 
 # Timing-relevant options, exactly as TunnelManager.buildProfile produces them, and the engine defaults they replace.
 VARIANTS = {
-    "app": ["--connect-retry", "1", "5", "--connect-timeout", "10"],
+    "app": ["--connect-retry", "1", "5", "--connect-timeout", "10", "--auth-retry", "nointeract"],
     "defaults": ["--connect-retry", "2", "300"],
-    # the two halves of "app", to tell which one matters when the two differ
-    "retry-only": ["--connect-retry", "1", "5"],
-    "timeout-only": ["--connect-retry", "2", "300", "--connect-timeout", "10"],
 }
 PAUSE = int(os.environ.get("PAUSE", "20"))  # seconds between two runs on the same relay, so one run's attempts do not affect the next
 INTERESTING = re.compile(r"SIGUSR1|Restart pause|Attempting to establish|TCP connection established|TCP: connect|Connection reset|"
@@ -107,6 +104,7 @@ def run(idx, s, variant):
         restart_reasons=",".join(sorted(set(re.findall(r"SIGUSR1\[soft,([^\]]+)\]", t)))) or "-",
         recovered_s=back if back is not None else f">{AFTER}",
         attempts=len(re.findall(r"Attempting to establish|UDP link remote", t)),
+        auth_failed=t.count("AUTH_FAILED"),
         same_ip_after=("yes" if len(set(ips)) == 1 else "no") if len(ips) >= 2 else "n/a (no reconnect)",
         result="ok",
     )
@@ -142,7 +140,7 @@ def per_relay(i_s):
 with cf.ThreadPoolExecutor(len(pick) or 1) as ex:
     results = [r for rs in ex.map(per_relay, enumerate(pick)) for r in rs]
 
-cols = ["relay", "proto", "variant", "result", "connect_s", "pushed_keepalive", "hold_restarts", "restart_reasons", "recovered_s", "attempts", "same_ip_after"]
+cols = ["relay", "proto", "variant", "result", "connect_s", "pushed_keepalive", "hold_restarts", "restart_reasons", "recovered_s", "attempts", "auth_failed", "same_ip_after"]
 lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
 for r in results:
     lines.append("| " + " | ".join(str(r.get(c, "")) for c in cols) + " |")

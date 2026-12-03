@@ -162,6 +162,22 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
 
     @Synchronized fun restore(s: LedgerSnapshot) {
         records.clear(); s.records.forEach { records[it.id] = it }; lastObservationAt = s.lastObservationAt
+        releaseAuthBlocks()
+    }
+
+    /**
+     * Versions up to 1.0.0 treated AUTH_FAILED as a security failure and set the relay aside for 7 days. It is a transient refusal on
+     * VPN Gate (see [FailureKind.AUTH]), so such long blocks are lifted. A block the user asked for ("Report & avoid") is kept: it is
+     * not recorded with an AUTH failure.
+     */
+    private fun releaseAuthBlocks() {
+        val now = wall.nowMs()
+        for (e in records.entries) {
+            val r = e.value
+            if (r.lastFailure == FailureKind.AUTH && r.blockedUntilMs - now > SOFT_BLOCK_MS) {
+                e.setValue(r.copy(blockedUntilMs = 0, consecutiveFailures = 0))
+            }
+        }
     }
 
     /** "Clear history": removes measurements and counters but keeps the absence bookkeeping so retention keeps working. */

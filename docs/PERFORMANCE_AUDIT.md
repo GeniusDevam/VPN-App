@@ -21,6 +21,7 @@ review. Each finding says which.
 | P10 | TCP relays | Most relays are TCP; an outage beyond about 8-10 s always ends the session | Lab; SoftEther source | **Proposal**: survey UDP on TCP-listed relays and prefer UDP (`docs/STABILITY.md` section 6) |
 | P11 | Cold start | Settings, server history and the server pool are decrypted and parsed on the main thread at start-up | Code review (`Session.init` → `Repo.init` from `MainActivity.onCreate`); benchmark below | **Proposal**: load off the main thread behind a short loading state. Today 0.8-2.3 s cold start on emulators; the history parse adds an estimated 0.1-0.2 s on a phone after weeks of use |
 | P12 | APK size | 38.5 MB universal APK; about 8 MB is unshrunk code because upstream turns R8 off | `docs/PERFORMANCE.md` | **Proposal**: R8 for the app with upstream's keep rules (JNI, AIDL, serialized profiles), as its own change tested on the full device matrix |
+| P14 | Reconnects ending in a disconnect | Live relays answer `AUTH_FAILED` intermittently; the engine exited on it, and the app blocked the relay for 7 days | CI job `stability` runs 51-52 (engine logs) | **Fixed**: `auth-retry nointeract`, soft failure (30 min after 2 in a row), old 7-day blocks of this kind lifted |
 | P13 | Best Connect cost | 2.5-8 min and 60-300 MB per run (it speed-tests real tunnels) | CI matrix | Unchanged by design; data caps apply (60 MB on metered networks). P5 bounds the worst case |
 
 ## Engine CPU and memory (JVM benchmarks, `gradle benchCli --args="1500 5"`, median of 5)

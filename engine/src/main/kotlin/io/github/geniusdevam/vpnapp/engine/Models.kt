@@ -67,8 +67,12 @@ data class ThroughputStats(
 
 /** Why a connection attempt failed. Drives reputation (hard kinds earn a long block) and the history log. */
 enum class FailureKind(val hard: Boolean) {
-    /** The relay refused our credentials. */
-    AUTH(true),
+    /**
+     * The relay answered AUTH_FAILED. Every VPN Gate relay uses the public login vpn/vpn, so this is never a wrong password: live
+     * relays send it intermittently (a lingering previous session, a per-address limit) and accept the same login seconds later
+     * (docs/STABILITY.md). Soft: two in a row set the relay aside for 30 minutes, not 7 days.
+     */
+    AUTH(false),
     /** TLS/certificate verification failed: possible impersonation or a misconfigured relay. */
     CERTIFICATE(true),
     /** The connection worked but violated the encryption policy. */

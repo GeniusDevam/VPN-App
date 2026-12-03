@@ -12,6 +12,8 @@ wider audit is in [docs/PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md). In short:
 * automatic switch to another server when one dies or keeps dropping;
 * the app is now one process, so supervision works with the screen off and issue C8 is fixed;
 * relays that drop are remembered and ranked down;
+* a relay's intermittent `AUTH_FAILED` is retried instead of ending the tunnel, and it no longer blocks the relay for 7 days (found
+  against live relays);
 * Best Connect can no longer hang in a speed test;
 * less UI work.
 

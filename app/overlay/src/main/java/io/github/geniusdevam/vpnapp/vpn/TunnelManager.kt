@@ -139,7 +139,7 @@ class TunnelManager(
                     _link.update { if (it.downSinceMs != null) it.copy(downSinceMs = null) else it } // recovered
                 }
             }
-            ConnectionStatus.LEVEL_NOTCONNECTED, ConnectionStatus.LEVEL_AUTH_FAILED -> {
+            ConnectionStatus.LEVEL_NOTCONNECTED -> {
                 // A relay just restarted in the background: a "stopped" notice this early belongs to the engine it replaced.
                 val pers = persistent
                 if (sessionServer == null && pers != null && now - pers.startedAt < PERSISTENT_GRACE_MS) return
@@ -150,14 +150,19 @@ class TunnelManager(
                 clearConnected()
                 persistent = null
                 if (had != null) {
-                    val why = if (level == ConnectionStatus.LEVEL_AUTH_FAILED) DropReason.OTHER else recentReason(now) ?: DropReason.OTHER
+                    val why = recentReason(now) ?: DropReason.OTHER
                     _link.value = LinkHealth(had, now, why, drops + 1, engineStopped = true)
                 }
             }
+            // AUTH_FAILED on a reconnect: the relay refused for now; with auth-retry nointeract the engine tries again by itself.
             ConnectionStatus.LEVEL_CONNECTING_NO_SERVER_REPLY_YET, ConnectionStatus.LEVEL_CONNECTING_SERVER_REPLIED,
-            ConnectionStatus.LEVEL_NONETWORK, ConnectionStatus.LEVEL_VPNPAUSED -> {
+            ConnectionStatus.LEVEL_NONETWORK, ConnectionStatus.LEVEL_VPNPAUSED, ConnectionStatus.LEVEL_AUTH_FAILED -> {
                 if (sessionServer != null) {
-                    val why = if (level == ConnectionStatus.LEVEL_NONETWORK) DropReason.NO_NETWORK else recentReason(now) ?: DropReason.OTHER
+                    val why = when (level) {
+                        ConnectionStatus.LEVEL_NONETWORK -> DropReason.NO_NETWORK
+                        ConnectionStatus.LEVEL_AUTH_FAILED -> DropReason.REFUSED
+                        else -> recentReason(now) ?: DropReason.OTHER
+                    }
                     _link.update { if (it.downSinceMs == null) it.copy(downSinceMs = now, lastDropReason = why, drops = it.drops + 1) else it }
                 }
             }
@@ -220,6 +225,7 @@ class TunnelManager(
                 r.startsWith("connection-reset") -> DropReason.CONNECTION_RESET
                 r.startsWith("network-change") -> DropReason.NETWORK_CHANGE
                 r.startsWith("tls-error") -> DropReason.TLS_ERROR
+                r.startsWith("auth-failure") -> DropReason.REFUSED
                 else -> DropReason.OTHER
             }
         }
@@ -406,6 +412,9 @@ class TunnelManager(
         // relay that is gone is noticed quickly (the app then switches relays, see ConnectionSupervisor).
         vp.mConnectRetry = "1"
         vp.mConnectRetryMaxTime = "5"
+        // Live relays answer AUTH_FAILED now and then to the public vpn/vpn login (CI job `stability`) and accept it again
+        // seconds later. By default the engine then exits for good; with nointeract it retries with the same login.
+        vp.mAuthRetry = VpnProfile.AUTH_RETRY_NOINTERACT
         vp.mConnections?.forEach { it.mConnectTimeout = CONNECT_TIMEOUT_S }
         vp.mUseCustomConfig = true
         // VPN Gate's servers (SoftEther) cannot negotiate ciphers, so the client must be told the one cipher to use.
@@ -430,6 +439,7 @@ class TunnelManager(
         check(lines.none { it.startsWith("comp-lzo") || it.startsWith("compress") }) { "profile enables compression" }
         check(lines.contains("remote ${server.ip} ${server.port}") || lines.any { it.startsWith("remote ${server.ip} ") }) { "profile does not dial the vetted address" }
         check("connect-retry 1 5" in lines) { "profile lacks the fast reconnect setting" }
+        check("auth-retry nointeract" in lines) { "profile lacks auth-retry nointeract" }
         check(lines.any { it.replace(Regex("\\s+"), " ") == "connect-timeout $CONNECT_TIMEOUT_S" }) { "profile lacks the connect timeout" }
         return vp
     }

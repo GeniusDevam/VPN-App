@@ -106,4 +106,21 @@ class ConnectionSupervisorTest {
         assertNull(s.check(60_000, true)) // back-off after the failed switch
         assertEquals(SwitchReason.NOT_RECOVERING, s.check(66_000, true))
     }
+
+    @Test fun `seven-day blocks from AUTH_FAILED are lifted on load, user blocks are kept`() {
+        val now = 10L * 24 * 3_600_000
+        val l = ServerLedger { now }
+        l.connectFailed("refused", "fp", FailureKind.AUTH, 5)
+        l.blockLong("refused") // what 1.0.0 did for AUTH_FAILED
+        l.blockLong("reported") // the user's "Report & avoid"
+        val back = ServerLedger { now }.also { it.restore(Codec.ledgerFromJson(Codec.ledgerToJson(l.snapshot()))) }
+        kotlin.test.assertFalse(back.isBlocked("refused"))
+        kotlin.test.assertTrue(back.isBlocked("reported"))
+        // from now on an AUTH failure is soft: one does not block, two in a row block for 30 minutes only
+        back.recordFailure("refused", FailureKind.AUTH.hard)
+        kotlin.test.assertFalse(back.isBlocked("refused"))
+        back.recordFailure("refused", FailureKind.AUTH.hard)
+        kotlin.test.assertTrue(back.isBlocked("refused"))
+        kotlin.test.assertTrue(back.record("refused")!!.blockedUntilMs - now <= ServerLedger.SOFT_BLOCK_MS)
+    }
 }

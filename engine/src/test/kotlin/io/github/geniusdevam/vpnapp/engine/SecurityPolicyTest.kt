@@ -182,10 +182,12 @@ class SecurityPolicyTest {
     // ---------- C1: ConnectResult ----------
 
     @Test fun failureTextNeverLandsInTheCipherField() {
-        val r = ConnectResult.failed(FailureKind.AUTH, "Authentication failed")
+        val r = ConnectResult.failed(FailureKind.CERTIFICATE, "Server certificate rejected")
         assertNull(r.cipher)
-        assertEquals("Authentication failed", r.error)
+        assertEquals("Server certificate rejected", r.error)
         assertTrue(r.hard)
+        // AUTH_FAILED is a transient refusal on VPN Gate (public login), never a security verdict
+        assertFalse(ConnectResult.failed(FailureKind.AUTH, "Authentication failed").hard)
         assertFalse(r.cipherVerified)
         assertFalse(ConnectResult.failed(FailureKind.TIMEOUT, "t").hard)
         assertFalse(ConnectResult.failed(FailureKind.CANCELLED, "c").hard)

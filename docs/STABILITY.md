@@ -28,12 +28,20 @@ reconnecting". **No physical phone was used in this investigation.** The evidenc
    relay holds a connection.
 5. **Best Connect could hang** for many minutes in one speed test (seen in CI run 48 on Android TV; `docs/CI.md` section 3). That made
    Best Connect itself look broken.
+6. **Relays sometimes refuse a reconnect, and the engine then gave up for good.** Found against live relays (CI job `stability`, runs
+   51-52). After the TLS handshake, the relay answered `AUTH_FAILED` about 7 s later. This happened on reconnects and on fresh
+   connections, intermittently, on several relays; the same relay accepted the same public login (`vpn`/`vpn`) 20 s later. With the
+   engine's default `auth-retry none`, OpenVPN **exits** on `AUTH_FAILED` (`SIGTERM[soft,auth-failure]`). On top of that, the app
+   treated `AUTH_FAILED` as a security failure and set the relay aside for **7 days**, which shrank the usable pool over time. A
+   reconnect that ends in a refusal therefore became a full disconnect, and the relay vanished from the lists for a week.
 
 ## 2. What changed
 
 | Change | Where | Evidence |
 |---|---|---|
 | **Faster reconnects:** at most 5 s between attempts (`connect-retry 1 5`) and 10 s per connect (`connect-timeout 10`) | `TunnelManager.buildProfile`; the final profile text is checked for both lines before every connect | Lab, section 3 |
+| **A refused reconnect is retried, not fatal:** `auth-retry nointeract`; a refusal during a session counts as a drop (so a relay that keeps refusing is switched away from after 20 s) | `TunnelManager` | Live relays, section 5 |
+| **`AUTH_FAILED` is no longer a security verdict:** two in a row set a relay aside for 30 minutes instead of 7 days, and 7-day blocks that 1.0.0 set for this reason are lifted when the history loads (a user's own "Report & avoid" is kept) | `FailureKind.AUTH`, `ServerLedger.restore` | Unit test |
 | **Automatic switch to another server** when the tunnel is not back within 20 s while the phone has a network, or on the 3rd drop within 10 minutes. It stays in the same country, or any country if that was the choice. A working tunnel is never interrupted on purpose: it switches only while the tunnel is already down. If no other server answers, the old one keeps being retried in the background, with traffic blocked rather than sent outside the VPN, and the next attempt backs off (1, 2, 4 … 10 min). "Disconnect" always wins. On by default: Settings > Stability. | `engine/…/ConnectionSupervisor.kt` (decision rules, 9 unit tests), `Session.kt` (switch run through the same command coordinator as every other run) | Unit tests; QA test C12 |
 | **One process for the whole app.** The engine used to run in a separate `:openvpn` process; the app's own process was frozen or killed in the background, so nothing could supervise the tunnel with the screen off. A process hosting an active VPN is kept alive by Android. This also fixes known issue C8 (connection details lost after the UI process was killed). | Manifest overlay; enforced in CI by `tools/manifest-policy.json` (`single_process`) | QA tests C10, C12 |
 | **The app learns which relays drop.** Every drop is recorded against its relay; network switches on the phone's side are not counted. Recent drops (half-life 24 h) add up to 100 ms to a relay's Quick Connect score and cut its Best Connect score by up to 30%. | `ServerLedger.tunnelDropped`, `Scoring`, `Composite.score` | Unit tests |
@@ -85,8 +93,20 @@ Each branch push runs `tools/stability-test.py` against 4 live relays (3 TCP, 1 
 5. measures recovery, and whether the VPN address changed;
 6. repeats with the engine defaults.
 
-It is a report, not a gate, because live volunteers differ on every run. The table is in the job summary. The first results are
-recorded in `docs/STATUS.md` once a run has completed.
+When recovery fails it prints the engine's log, with addresses masked. It is a report, not a gate, because live volunteers differ
+on every run; the table is in the job summary.
+
+First results (runs 50-52, 3 December 2026, 11 relays):
+* **Every relay pushed `ping 3, ping-restart 10`**, as the source code says.
+* **Every reconnect got a different VPN address.**
+* **No restarts during the 45 s holds on TCP.** The CI network is clean. The UDP relays restarted twice during holds.
+* **The relay often refused the session.** Recovery after the 12 s blackout, when the relay accepted the reconnect, took 3.5-9.5 s with
+  either setting: the 12 s case is decided by the relay deleting the session, as in the lab. Every failed recovery, and every
+  "no initial connection", was an `AUTH_FAILED` from the relay; the old and new timing were equally affected, since both exited.
+  Part of the refusals is probably caused by the test itself: up to 4 parallel sessions from one runner address to VPN Gate's
+  `public-vpn-*` relays, which share a network. A phone normally has one session; its reconnect can still meet the relay's
+  previous session. The app now retries refusals (section 2). The next runs measure that with the same table (column
+  `auth_failed`).
 
 ## 6. What remains (honest limits)
 
@@ -102,5 +122,6 @@ recorded in `docs/STATUS.md` once a run has completed.
   crashes on every build.
 * **Battery:** relays ping every 3 s in both directions, which keeps the radio awake while connected. That is VPN Gate's server
   setting; the app adds no timers while the tunnel is up (the supervisor's 1-second check runs only while it is down).
+* **Relays refuse sessions intermittently** (`AUTH_FAILED`). The app retries and, after 20 s, switches; it cannot stop relays refusing.
 * **Not yet confirmed on a phone:** QA tests C7, C10, C12 and R1-R3 in `docs/MANUAL_QA.md`. The number that matters is
   interruptions per hour on Wi-Fi and on mobile data, before and after this change.
