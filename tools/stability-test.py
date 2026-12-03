@@ -22,7 +22,15 @@ AFTER = int(os.environ.get("AFTER", "60"))  # seconds observed after the stall
 VARIANTS = {
     "app": ["--connect-retry", "1", "5", "--connect-timeout", "10"],
     "defaults": ["--connect-retry", "2", "300"],
+    # the two halves of "app", to tell which one matters when the two differ
+    "retry-only": ["--connect-retry", "1", "5"],
+    "timeout-only": ["--connect-retry", "2", "300", "--connect-timeout", "10"],
 }
+PAUSE = int(os.environ.get("PAUSE", "20"))  # seconds between two runs on the same relay, so one run's attempts do not affect the next
+INTERESTING = re.compile(r"SIGUSR1|Restart pause|Attempting to establish|TCP connection established|TCP: connect|Connection reset|"
+                         r"server_poll|Server poll|TLS Error|TLS handshake|AUTH|Initialization Sequence|Peer Connection|"
+                         r"Inactivity|error|refused|timed out|Network is unreachable", re.I)
+IPV4 = re.compile(r"\b(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}\b")
 
 raw = urllib.request.urlopen("https://www.vpngate.net/api/iphone/", timeout=60).read().decode("utf-8", "replace")
 rows = [r for r in csv.reader(l for l in raw.splitlines() if l and l[0] not in "*#") if len(r) >= 15]
@@ -69,6 +77,7 @@ def run(idx, s, variant):
     if "Initialization Sequence Completed" not in text():
         subprocess.run(["sudo", "kill", str(p.pid)]); p.wait()
         out["result"] = "no initial connection"
+        out["log_tail"] = tail(text(), 0)
         return out
     out["connect_s"] = round(time.time() - t0, 1)
     time.sleep(HOLD)
@@ -97,26 +106,52 @@ def run(idx, s, variant):
         hold_restarts=hold_restarts,
         restart_reasons=",".join(sorted(set(re.findall(r"SIGUSR1\[soft,([^\]]+)\]", t)))) or "-",
         recovered_s=back if back is not None else f">{AFTER}",
+        attempts=len(re.findall(r"Attempting to establish|UDP link remote", t)),
         same_ip_after=("yes" if len(set(ips)) == 1 else "no") if len(ips) >= 2 else "n/a (no reconnect)",
         result="ok",
     )
+    if back is None:
+        out["log_tail"] = tail(t, stall_end - 2)
     return out
+
+
+def tail(t, since):
+    """Engine log lines from [since] on (OpenVPN's own timestamps), only the interesting ones, addresses masked."""
+    lines = []
+    for line in t.splitlines():
+        m = re.match(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)", line)
+        if m and time.mktime(time.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")) < since:
+            continue
+        if INTERESTING.search(line):
+            lines.append(IPV4.sub(r"\1.\2.x.x", line[:200]))
+    return lines[-40:]
 
 
 # The two variants of one relay run one after the other (same relay, same blackout rules); relays run in parallel.
 def per_relay(i_s):
     i, s = i_s
-    return [run(i * 2 + k, s, v) for k, v in enumerate(VARIANTS)]
+    names = list(VARIANTS)
+    order = names[i % len(names):] + names[: i % len(names)]  # rotate, so no variant always runs first on a fresh relay
+    res = []
+    for k, v in enumerate(order):
+        if k:
+            time.sleep(PAUSE)
+        res.append(run(i * len(names) + k, s, v))
+    return res
 
 with cf.ThreadPoolExecutor(len(pick) or 1) as ex:
     results = [r for rs in ex.map(per_relay, enumerate(pick)) for r in rs]
 
-cols = ["relay", "proto", "variant", "result", "connect_s", "pushed_keepalive", "hold_restarts", "restart_reasons", "recovered_s", "same_ip_after"]
+cols = ["relay", "proto", "variant", "result", "connect_s", "pushed_keepalive", "hold_restarts", "restart_reasons", "recovered_s", "attempts", "same_ip_after"]
 lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
 for r in results:
     lines.append("| " + " | ".join(str(r.get(c, "")) for c in cols) + " |")
 report = f"### Tunnel stability against live relays (hold {HOLD} s, blackout {STALL} s, observe {AFTER} s)\n\n" + "\n".join(lines) + "\n"
 print(report)
+for r in results:
+    if r.get("log_tail"):
+        print(f"--- {r['relay']} ({r['proto']}), variant {r['variant']}: {r['result']}, recovered {r.get('recovered_s', '-')}")
+        print("\n".join(r["log_tail"]))
 if os.environ.get("GITHUB_STEP_SUMMARY"):
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
         fh.write(report)
