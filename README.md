@@ -73,7 +73,7 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 - **Privacy is limited by the servers**, not by the app (see above).
 - **Speed tests** use Cloudflare's public speed-test endpoints and use data (about 30 MB per server tested on Wi-Fi; far less on mobile data; figures are estimates). Their availability and terms can change.
 - **Not included yet:** home-screen widget, app shortcuts, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.
-- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 146 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
+- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 147 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
 
 ## Device support
 

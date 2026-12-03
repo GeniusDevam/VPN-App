@@ -17,8 +17,14 @@ wider audit is in [docs/PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md). In short:
 * Best Connect can no longer hang in a speed test;
 * less UI work.
 
-Verified in a local lab (SoftEther's timings, real OpenVPN), by engine unit tests, and by CI. **Not yet on a phone:** QA tests C7,
-C10, C12 and R1-R3. Users only get this with a new release (v1.0.1), which the maintainer cuts (`docs/RELEASE_SIGNING.md`).
+Verified in a local lab (SoftEther's timings, real OpenVPN), by engine unit tests, against live relays (CI job `stability`), and by
+CI run [#55](https://github.com/GeniusDevam/VPN-App/actions/runs/47144817802) on commit `ccc7d73`. That run is fully green:
+* Quick Connect and Best Connect worked on 6 emulators, and on the 200%-font small phone with "Any country";
+* the tablet was INCONCLUSIVE because the CI network could not resolve VPN Gate;
+* there were no crashes on any device.
+
+Two regressions were found and fixed on the way (`docs/STABILITY.md`, "caught on the way"). **Not yet on a phone:** QA tests C7, C10,
+C12 and R1-R3. Users only get this with a new release (v1.0.1), which the maintainer cuts (`docs/RELEASE_SIGNING.md`).
 
 **Released:** [v1.0.0](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.0), the first release signed with the permanent key,
 built from commit `f95296a` on `main` (CI run [#48](https://github.com/GeniusDevam/VPN-App/actions/runs/45664646878), deployment
