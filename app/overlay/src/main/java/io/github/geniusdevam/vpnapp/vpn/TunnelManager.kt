@@ -273,6 +273,10 @@ class TunnelManager(
         if (sanitized is SanitizeResult.Rejected) return ConnectResult.failed(FailureKind.CONFIG_REJECTED, sanitized.reason)
         val vp = try {
             buildProfile((sanitized as SanitizeResult.Ok).config, s, server)
+        } catch (e: IllegalStateException) {
+            // One of the app's own final checks on the generated profile failed: an app fault, not the relay's. Never a hard
+            // strike against the server (a regression here once made every relay look broken).
+            return ConnectResult.failed(FailureKind.OTHER, "Internal profile check failed: ${e.message}")
         } catch (e: Exception) {
             return ConnectResult.failed(FailureKind.CONFIG_REJECTED, "Config error: ${e.message}")
         }
@@ -412,8 +416,9 @@ class TunnelManager(
         // relay that is gone is noticed quickly (the app then switches relays, see ConnectionSupervisor).
         vp.mConnectRetry = "1"
         vp.mConnectRetryMaxTime = "5"
-        // Live relays answer AUTH_FAILED now and then to the public vpn/vpn login (CI job `stability`) and accept it again
-        // seconds later. By default the engine then exits for good; with nointeract it retries with the same login.
+        // Live relays answer AUTH_FAILED now and then (CI job `stability`) and accept the same client seconds later. By default the
+        // engine then exits for good; with nointeract it retries. The engine itself writes this line only for username/password
+        // profiles, and VPN Gate's profiles authenticate with a certificate, so it is added below for every profile.
         vp.mAuthRetry = VpnProfile.AUTH_RETRY_NOINTERACT
         vp.mConnections?.forEach { it.mConnectTimeout = CONNECT_TIMEOUT_S }
         vp.mUseCustomConfig = true
@@ -424,6 +429,7 @@ class TunnelManager(
         vp.mDataCiphers = CipherPolicy.dataCiphers(s.encryption, cipher)
         vp.mCustomConfigOptions = buildString {
             append("tls-version-min 1.2\n")
+            append("auth-retry nointeract\n")
             append("allow-compression no\n")
             if (cipher != null) append("cipher ").append(cipher).append("\n").append("data-ciphers-fallback ").append(cipher).append("\n")
         }

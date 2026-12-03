@@ -48,6 +48,13 @@ reconnecting". **No physical phone was used in this investigation.** The evidenc
 | **Best Connect cannot hang:** each speed test has a hard 45 s limit; when a test is cancelled or times out, its connections are closed, which unblocks a write stuck on a stalled tunnel. "Connect to leader now" is checked every 0.25 s, even mid-test. | `SpeedTests.kt`, `HttpThroughputTester` | Unit tests (a speed test that never ends; finish-now mid-test) |
 | **Honest status while reconnecting:** the status card names the server and says what happens next ("If it is not back within 20 seconds, the app switches to another server"). | `HomeScreen.kt` | |
 
+**A regression caught on the way.** The first version of the `AUTH_FAILED` change (commit `654b31d`, CI run 53) let the engine write
+`auth-retry nointeract` itself. The engine writes that line only for username/password profiles, but VPN Gate profiles authenticate
+with a certificate, so the app's own profile check rejected every relay. All 8 emulators then reported "No server in Japan accepted
+the connection" as INCONCLUSIVE. It never reached a release. Fixed: the app writes the line for every profile; a failing internal
+check is an app fault (never a strike against the relay); and the emulator test now reports FAIL when every attempt fails instantly,
+before any network round trip.
+
 ## 3. Lab results
 
 Stock OpenVPN server with SoftEther's timings, real OpenVPN client, network namespaces, iptables blackouts and random loss.
@@ -105,8 +112,15 @@ First results (runs 50-52, 3 December 2026, 11 relays):
   "no initial connection", was an `AUTH_FAILED` from the relay; the old and new timing were equally affected, since both exited.
   Part of the refusals is probably caused by the test itself: up to 4 parallel sessions from one runner address to VPN Gate's
   `public-vpn-*` relays, which share a network. A phone normally has one session; its reconnect can still meet the relay's
-  previous session. The app now retries refusals (section 2). The next runs measure that with the same table (column
-  `auth_failed`).
+  previous session.
+
+With refusals retried (run 53, `auth-retry nointeract` in the app variant):
+* **On 2 of 3 TCP relays the old defaults never recovered.** The reconnect got `AUTH_FAILED` and OpenVPN exited.
+* **The new settings recovered the same two relays in 11.0 s and 10.5 s.** No refusal occurred on those runs.
+* **One relay refused every attempt during the test window.** The new settings kept retrying, about every 17 s (7 s until the refusal,
+  then a 10 s pause), instead of exiting. In the app, that is a drop that does not recover, so after 20 s the app switches to another
+  relay.
+* **The UDP relay did not answer at all** that time, with either setting.
 
 ## 6. What remains (honest limits)
 

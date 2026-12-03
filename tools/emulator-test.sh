@@ -53,6 +53,20 @@ hard()  { log "FAIL: $*";           HARD="$HARD
 $*"; }
 infra() { log "INCONCLUSIVE: $*";   INFRA="$INFRA
 $*"; }
+
+# The app logs "connecting #N" before each attempt and "connect <server> <transport>" once a profile has been built. If the latest
+# run's attempts all came within 1.5 s of each other and no profile was ever built, the app refused every profile itself before
+# any network round trip: an app regression, never a volunteer problem (it once rejected every relay after a profile-check change).
+instant_rejects() {
+  adb logcat -d -v epoch -s VPNAPP:D 2>/dev/null | tr -d '\r' | python3 -I -c '
+import sys, re
+lines = sys.stdin.read().splitlines()
+start = max([i for i, l in enumerate(lines) if "phase CONNECTING" in l] or [0])
+group = lines[start:]
+t = [float(m.group(1)) for l in group for m in [re.match(r"\s*(\d+\.\d+).*connecting #\d+", l)] if m]
+built = any(re.search(r"VPNAPP\s*:\s*connect \S+ (TCP|UDP)", l) for l in group)
+print("yes" if len(t) >= 2 and t[-1] - t[0] < 1.5 and not built else "no")'
+}
 ok()    { log "PASS: $*";           PASSED="$PASSED
 $*"; }
 
@@ -362,7 +376,11 @@ case "$result" in
   hung)       hard "Quick Connect never reached a connected or failed state within 150 s: the bounded-attempt promise is broken" ;;
   failed-infra)
     text_nth "could not be loaded|no usable servers|No server in|Could not connect|none fit your settings" 1 > "$OUT/quick-failure-text.txt"
-    infra "Quick Connect failed honestly: $(cat "$OUT/quick-failure-text.txt" | cut -c1-120)"
+    if [ "$(instant_rejects)" = yes ]; then
+      hard "every connection attempt failed instantly, before any network round trip: the app rejected the profiles itself"
+    else
+      infra "Quick Connect failed honestly: $(cat "$OUT/quick-failure-text.txt" | cut -c1-120)"
+    fi
     # an honest country failure must name the chosen country, never silently use another one
     if [ -n "$CHOSEN" ] && has_text "No server in|no usable servers"; then
       name=$(echo "$CHOSEN" | sed -E 's/^[^ ]+ //'); has_text "$name" && ok "failure message names the chosen country" || hard "failure message does not name the chosen country '$name'"
