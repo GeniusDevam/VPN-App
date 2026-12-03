@@ -51,9 +51,10 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | Notification during runs, with Cancel | Implemented | Foreground service while Quick / Best / worldwide runs |
 | Quick Settings tile | Implemented (Android 7.0+) | Opens the app and starts Quick Connect |
 | Kill switch | **Not provided by the app** | Relies on Android's Always-on VPN + "Block connections without VPN"; the app says so |
-| Reconnect after a drop | Partial | OpenVPN reconnects to the **same** server; no switch to another server |
+| Reconnect after a drop | Implemented | OpenVPN reconnects to the same server within seconds (retry every 1-5 s, 10 s connect limit) |
+| Automatic switch to another server (failover) | Implemented (new, emulator/lab-tested only) | When the server does not come back within 20 s, or drops 3 times in 10 min; same country (or any, if that was the choice); Settings > Stability; works while the app's process is alive |
 | Connection details after the app process is killed | Partial (known issue C8) | UI may show "Connected" without server and cipher |
-| Automatic failover to another server while connected, home-screen widget, app shortcuts, Always-on shortcut action, Tor, VPN Gate mirrors, in-app licence screen | **Not implemented** | Not tested here |
+| Home-screen widget, app shortcuts, Always-on shortcut action, Tor, VPN Gate mirrors, in-app licence screen | **Not implemented** | Not tested here |
 
 ---
 
@@ -201,12 +202,12 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 * **Pass if:** no other country appears in the results.
 * **Evidence:** results dialog screenshot.
 
-### C7. Best Connect does not stall on one server (suspected issue, see `docs/CI.md` section 3)
+### C7. Best Connect does not stall on one server (fixed in code, needs device confirmation; see `docs/STABILITY.md`)
 * **Procedure:** During C5 and C6 runs, watch the progress: note the time each server's test starts (leaderboard count increases).
-  If any single server takes more than 2 minutes, tap "Connect to leader now", wait 1 minute, then "Cancel", wait 1 minute.
-* **Expected (after a fix):** no single server test exceeds about a minute. **Currently suspected:** a test can hang for many minutes when a
-  server stalls mid-upload, and the buttons may not take effect until it ends.
-* **Pass if:** no stall seen in all Best Connect runs. A stall is a FAIL: record how long, and whether either button worked.
+  Once per run, tap "Connect to leader now" in the middle of a server's speed test and time how long until it connects.
+* **Expected:** no single server's test takes more than about 45 seconds plus its connection time (each test now has a hard 45 s limit,
+  and a stuck transfer is cut); "Connect to leader now" takes effect within about a second, even mid-test.
+* **Pass if:** no test exceeds about 1 minute and the button reacts within a few seconds. Anything longer is a FAIL: record how long.
 * **Evidence:** screen recording with the clock visible; adb log if available.
 
 ### C8. Worldwide search (Implemented)
@@ -227,14 +228,29 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 * **Pass if:** all as described.
 * **Evidence:** screenshots.
 
-### C10. Stability over an hour (Partial: reconnects to the same server; no failover)
-* **Procedure:** Connect; stream video or browse for 60 minutes on Wi-Fi; note every interruption and whether the app shows "Connection to
-  the server was lost. Reconnecting…". Repeat on mobile data.
-* **Expected:** stays connected, or recovers to the same server. If the volunteer server disappears, the app keeps trying that server; it
-  does **not** move to another one (not implemented). Note how long until you intervened.
-* **Pass if:** no crash and no silent loss of protection (the status always reflects reality). Drops caused by volunteers are findings,
-  not failures, but report them.
-* **Evidence:** notes with times; screenshots of any reconnecting state.
+### C10. Stability over an hour (Implemented: fast reconnect, then automatic switch)
+* **Procedure:** Connect with Best Connect; stream video or browse for 60 minutes on Wi-Fi, then 60 minutes on mobile data, with the
+  screen on for part of the time and off for the rest. Note the time of every interruption, what the status card says ("Connection to the
+  server was lost. Reconnecting…", the server name under it), how long until pages load again, and every "Switched to …" banner.
+* **Expected:** most hiccups recover to the same server within about 5-15 s of the network coming back. A server that does not come back
+  within 20 s, or drops 3 times within 10 minutes, is replaced by another server in the same country (banner "… Switched to …").
+  Every reconnect gives the phone a new VPN address (VPN Gate's servers do that), so open video calls and downloads restart; that is
+  expected, but how often it happens is the number that matters.
+* **Pass if:** no crash, no silent loss of protection (the status always reflects reality), and no single outage longer than about 60 s
+  while the phone's own network works. Report the count of interruptions per hour on each network: that is the stability figure.
+* **Evidence:** notes with times; screenshots of reconnecting states and banners; if possible `adb logcat -s VPNAPP` with
+  `adb shell setprop log.tag.VPNAPP DEBUG` set beforehand (addresses are masked).
+
+### C12. Automatic switch when the server disappears (Implemented, new)
+* **Procedure:** Connect to a country with several servers (Japan). Make the server unreachable while your own network keeps working:
+  the simplest way is a Wi-Fi router or hotspot firewall rule blocking the server's IP (shown in the Servers tab); if that is not
+  possible, wait for a natural drop during C10. Repeat once with Settings > Stability > "Switch servers automatically" turned off.
+* **Expected:** on: "Reconnecting…" with "If it is not back within 20 seconds, the app switches to another server", then within about
+  20-60 s a banner "<server> stopped responding. Switched to <other server> in N s", in the same country. If no other server answers, a
+  banner says so and the VPN keeps trying the old server (traffic blocked, not sent outside the VPN). Off: it keeps reconnecting to the
+  same server and never switches. "Disconnect" at any moment stops everything and nothing reconnects afterwards.
+* **Pass if:** all as described; the new server is in the chosen country; Disconnect always wins.
+* **Evidence:** screen recording with the clock visible; screenshots of the banners.
 
 ### C11. Speed and latency (Implemented, measurement only)
 * **Procedure:** Without the VPN: run a speed test (for example speed.cloudflare.com or fast.com) 3 times. Connect with Quick Connect
@@ -247,10 +263,11 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 
 ## P2: robustness, background and resources
 
-### R1. Wi-Fi to mobile data and back while connected (Partial)
+### R1. Wi-Fi to mobile data and back while connected (Implemented)
 * **Procedure:** Connected on Wi-Fi, walk out of range or turn Wi-Fi off; wait 60 s; turn Wi-Fi on again. Reload a page after each change.
-* **Expected:** traffic continues after a short pause (OpenVPN reconnects); the status card shows reconnecting, then Connected; no crash.
-* **Pass if:** recovers within about 60 s each time or shows a clear state.
+* **Expected:** traffic continues after a short pause (OpenVPN reconnects on the new network); the status card shows reconnecting, then
+  Connected; no crash. A network switch is not counted against the server.
+* **Pass if:** recovers within about 15 s of the new network being up, or switches server after 20 s; or shows a clear state.
 * **Evidence:** screen recording; times.
 
 ### R2. Airplane mode toggle while connected (Partial)
@@ -403,6 +420,7 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | C8 | Worldwide search | | | | NOT RUN | |
 | C9 | Manual connection | | | | NOT RUN | |
 | C10 | Stability, 1 hour | | | | NOT RUN | |
+| C12 | Automatic switch | | | | NOT RUN | |
 | C11 | Speed and latency | | | | NOT RUN | |
 | R1 | Wi-Fi / mobile switch | | | | NOT RUN | |
 | R2 | Airplane toggle | | | | NOT RUN | |

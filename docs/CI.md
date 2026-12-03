@@ -71,7 +71,10 @@ block until the operating system abandons the TCP connection, which commonly tak
 "finish now" only between servers, and blocking I/O does not react to coroutine cancellation, so "Connect to leader now" and possibly
 "Cancel" may not take effect until the write returns.
 
-**Proposed fix (needs approval, then a new release):** give each speed test a deadline (for example 60 s) enforced by a watchdog that
+**Fixed on `main` (3 December 2026, part of the stability work in `docs/STABILITY.md`):** each speed test now has a 45 s deadline, a
+cancelled or timed-out test closes its connections (which unblocks the stuck write), and "Connect to leader now" is checked every 0.25 s.
+Unit tests cover a test that never ends and finish-now mid-test. It reaches users with the next release; manual test C7 confirms it.
+**Originally proposed:** give each speed test a deadline (for example 60 s) enforced by a watchdog that
 closes the connection, which unblocks a stuck write; treat a timed-out test as a failed candidate; add an engine unit test with a
 tester that blocks. Until then: physical-device test C7 in `docs/MANUAL_QA.md` checks for this.
 

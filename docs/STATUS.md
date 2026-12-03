@@ -3,7 +3,20 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (25 November 2026), read this first
+## Current state (3 December 2026), read this first
+
+**Since v1.0.0 (on `main`, not yet released):** the maintainer reported an unstable connection ("keeps disconnecting and
+reconnecting, even on Best Connect servers"). Root causes, changes and measurements are in [docs/STABILITY.md](STABILITY.md); the
+wider audit is in [docs/PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md). In short:
+* faster reconnects;
+* automatic switch to another server when one dies or keeps dropping;
+* the app is now one process, so supervision works with the screen off and issue C8 is fixed;
+* relays that drop are remembered and ranked down;
+* Best Connect can no longer hang in a speed test;
+* less UI work.
+
+Verified in a local lab (SoftEther's timings, real OpenVPN), by engine unit tests, and by CI. **Not yet on a phone:** QA tests C7,
+C10, C12 and R1-R3. Users only get this with a new release (v1.0.1), which the maintainer cuts (`docs/RELEASE_SIGNING.md`).
 
 **Released:** [v1.0.0](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.0), the first release signed with the permanent key,
 built from commit `f95296a` on `main` (CI run [#48](https://github.com/GeniusDevam/VPN-App/actions/runs/45664646878), deployment
@@ -24,12 +37,15 @@ small phone at 200% font and Android TV, key tools on Linux, macOS and Windows. 
 phone yet.** Do not describe the app as production-ready before that is done.
 
 **Open issues (details in [docs/CI.md](CI.md)):**
-1. Suspected Best Connect stall: one speed test has no time limit, and a stalled upload can block for many minutes (Android TV run in
-   #48, INCONCLUSIVE). Fix proposed, not implemented (needs approval and a new release). Manual test C7 checks it.
+1. Best Connect stall (Android TV run in #48): **fixed on `main`** (45 s limit per speed test, stuck transfers are cut; unit tests).
+   Needs a release, then manual test C7.
 2. Build #48 shows "failure" only because the macOS `keygen` job never got a runner within its 15-minute limit; the release path does
    not depend on it. Workflow options proposed, not implemented.
 3. GitHub release immutability is off (`immutable: false`); recommended to enable in repository settings.
-4. C8 (below): after the app process is killed while the VPN stays up, the UI may show "Connected" without server and cipher.
+4. C8 (below): **fixed on `main`** by making the app one process (the VPN and the screen can no longer be separated). Needs device
+   confirmation.
+6. Connection stability on real networks: see [docs/STABILITY.md](STABILITY.md) section 6 for what cannot be fixed on the client
+   (relays end a TCP session after about 10 s of silence; every reconnect changes the VPN address).
 5. The old branch `ccr-49f3cc12-faye7c` (pre-cleanup history) still exists; deleting it is the maintainer's decision.
 
 **Document map:** `README.md` (users: install, verify, risks), `docs/RELEASE_SIGNING.md` (signing design, release procedure, recovery),
@@ -44,7 +60,9 @@ replaced by a single redacted commit on every run, so the old unredacted commits
 
 Remaining:
 1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results.
-2. Decide on the proposals in [docs/CI.md](CI.md): the Best Connect stall fix, release-gate hardening, CI speed-ups.
+2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall fix was made as part
+   of the stability work.)
+5. When the CI run of the stability commit is green, tag `v1.0.1` to ship it (`docs/RELEASE_SIGNING.md`, "Cutting a release").
 3. Enable release immutability (*Settings > General > Releases*).
 4. Decide whether to delete the branch `ccr-49f3cc12-faye7c`.
 
@@ -98,7 +116,7 @@ Legend: **Fixed** = changed and tested; **Mitigated** = reduced, not eliminated;
 | C5 honest 35 s | **Partly verified** | Engine proof in virtual time; watchdog on elapsed-realtime. Emulator: a country-bound success took 25-26 s from the tap (runs 22-23, includes the VPN consent dialog and a cold list), and a country-bound failure ended honestly at 32 s (run 21). Earlier any-country runs connected in 8-10 s. Wall-clock on a real phone and network: not measured. |
 | C6 reputation | **Fixed** (unit-tested) | |
 | C7 atomicity / ordering | **Fixed** | `PersistenceTest`: crash between temp write and commit keeps old file; 30 rounds x 400 racing saves always end on the newest. The old design reordered writes in 30/30 rounds. Keystore failure / power loss **NOT TESTED**. |
-| C8 lifecycle | **Partly** | Tile and service logic reviewed. **Open:** after the app process is killed while the VPN stays up, the UI may show "Connected" without the server/cipher (not reconstructed). Not tested on a device. |
+| C8 lifecycle | **Fixed on `main`, not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. The app is now one process (manifest overlay, enforced in CI), so that split cannot happen. Not tested on a device (QA C10). |
 | C9 UX truthfulness | **Improved** | Three distinct failure reasons; picker states (loading / unavailable / stale / empty); chosen-but-empty country stays visible; screen-reader selectable rows. No TalkBack run. |
 | C10 documentation | **Updated** | README, docs/. |
 

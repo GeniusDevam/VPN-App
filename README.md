@@ -69,10 +69,11 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 - **Relay identity.** Servers must present a certificate for `opengw.net` from a trusted public CA. This stops impersonation by third parties and tampered lists; it does not make an individual volunteer trustworthy. Relays that don't meet it are skipped and counted in the Server list card.
 - **The server list is partial by VPN Gate's design.** The app shows how many usable servers it has, not how many exist. Measured on 2026-11-05: one download holds about 96 OpenVPN servers (90 TCP, 6 UDP), almost all in Japan (53) and South Korea (31); most other countries have one. "Fastest in a country" is therefore only meaningful for a few countries.
 - **Free servers are unreliable.** VPN Gate relays are volunteers' home PCs: they come and go hourly, many are slow, and some countries have few or none at a given moment. Quick Connect fails over to the next server automatically; if a country has no working server the app says so instead of silently picking another country.
+- **Connections drop more often than on a paid VPN.** The relays end a session after 10 seconds without traffic, and give the phone a new VPN address on every reconnect, so a weak signal or a network switch restarts open downloads and calls. From v1.0.1 (on `main`, not yet released) the app reconnects within seconds, switches to another server in the same country if one stops working or keeps dropping (Settings > Stability), and ranks servers that drop lower. Details and measurements: [docs/STABILITY.md](docs/STABILITY.md).
 - **Privacy is limited by the servers**, not by the app (see above).
 - **Speed tests** use Cloudflare's public speed-test endpoints and use data (about 30 MB per server tested on Wi-Fi; far less on mobile data; figures are estimates). Their availability and terms can change.
-- **Not included yet:** home-screen widget, app shortcuts, automatic failover while connected, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.
-- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 129 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe. A build is only meaningful if its Actions run is green.
+- **Not included yet:** home-screen widget, app shortcuts, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.
+- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 146 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
 
 ## Device support
 
@@ -114,7 +115,7 @@ released APK is the one that was built and tested in the same run, re-signed; th
 pinned one above. Design, limits and recovery procedures: [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md).
 
 ## More documentation
-[docs/STATUS.md](docs/STATUS.md) (project status and handoff: what is done, verified and pending), [docs/MANUAL_QA.md](docs/MANUAL_QA.md) (physical-device test plan), [docs/CI.md](docs/CI.md) (CI behaviour and optimisation proposals), [docs/FUTURE.md](docs/FUTURE.md) (future platform ideas, not planned work), [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (speed, memory and size measurements), [docs/SECURITY.md](docs/SECURITY.md) (what is enforced and what is not, per finding), [docs/DIRECTORY.md](docs/DIRECTORY.md) (server list coverage, history and the 7-day rule, selection, measurement), [docs/AUDIT.md](docs/AUDIT.md) (dependencies and licences).
+[docs/STATUS.md](docs/STATUS.md) (project status and handoff: what is done, verified and pending), [docs/MANUAL_QA.md](docs/MANUAL_QA.md) (physical-device test plan), [docs/STABILITY.md](docs/STABILITY.md) (why connections dropped, what changed, measurements), [docs/PERFORMANCE_AUDIT.md](docs/PERFORMANCE_AUDIT.md) (performance audit), [docs/CI.md](docs/CI.md) (CI behaviour and optimisation proposals), [docs/FUTURE.md](docs/FUTURE.md) (future platform ideas, not planned work), [docs/PERFORMANCE.md](docs/PERFORMANCE.md) (speed, memory and size measurements), [docs/SECURITY.md](docs/SECURITY.md) (what is enforced and what is not, per finding), [docs/DIRECTORY.md](docs/DIRECTORY.md) (server list coverage, history and the 7-day rule, selection, measurement), [docs/AUDIT.md](docs/AUDIT.md) (dependencies and licences).
 
 ## License
 
