@@ -46,9 +46,12 @@ fun SettingsScreen() {
     val ctx = LocalContext.current
     var showApps by remember { mutableStateOf(false) }
     var showTips by remember { mutableStateOf(false) }
+    var showLicences by remember { mutableStateOf(false) }
 
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         item { Text("Settings", style = MaterialTheme.typography.headlineSmall) }
+        item { Section("App") }
+        item { UpdateSection() }
         item { Section("Encryption") }
         item {
             Choice("Compatible (recommended)", "Uses the strongest cipher each server supports. VPN Gate servers currently use AES-128-CBC with SHA-1 authentication, which is sound; weak or broken ciphers are always refused.", st.encryption == EncryptionMode.COMPATIBLE) {
@@ -150,7 +153,8 @@ fun SettingsScreen() {
                 "Stored on this phone, encrypted: your settings, the server list, and a history of how each server worked for you " +
                     "(successes, failures, speed, stability). History for a server is deleted after it has been missing from VPN Gate's list for 7 days of successful refreshes; " +
                     "it is never deleted just for being old. Nothing is uploaded and there is no analytics.\n\n" +
-                    "Network contacts: vpngate.net (server list, HTTPS only), the VPN servers themselves, and Cloudflare's public speed-test servers during Best Connect and the worldwide search. " +
+                    "Network contacts: vpngate.net (server list, HTTPS only), the VPN servers themselves, Cloudflare's public speed-test servers during Best Connect and the worldwide search, " +
+                    "and GitHub (api.github.com and its download servers) only when you tap Check for updates. " +
                     "Every server you probe or connect to sees your IP address.",
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -165,7 +169,17 @@ fun SettingsScreen() {
                 style = MaterialTheme.typography.bodySmall,
             )
         }
+        item {
+            OutlinedButton(onClick = { showLicences = true }, modifier = Modifier.fillMaxWidth().testTag("licences")) { Text("Open-source licences") }
+        }
     }
+
+    if (showLicences) AlertDialog(
+        onDismissRequest = { showLicences = false },
+        confirmButton = { TextButton(onClick = { showLicences = false }) { Text("Close") } },
+        title = { Text("Open-source licences") },
+        text = { androidx.compose.foundation.lazy.LazyColumn { item { LicencesText() } } },
+    )
 
     if (showApps) AppPickerDialog(st.excludedApps, onDone = { sel -> Repo.update { it.copy(excludedApps = sel) }; showApps = false }, onDismiss = { showApps = false })
 }

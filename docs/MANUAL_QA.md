@@ -383,6 +383,17 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 * **Pass if:** both succeed without "App not installed". (b) stays NOT RUN until the next release exists.
 * **Evidence:** screenshots; certificate check output for the new APK.
 
+### U7. Check for updates (Implemented from v1.0.2; the download-and-install path needs a release newer than the installed one)
+* **Procedure:** (a) On v1.0.2: Settings > App > Check for updates. (b) When v1.0.3 or later exists, on v1.0.2: tap it again, follow
+  Android's prompts ("Allow from this source" the first time on Android 8.0+, then Install), and reopen the app. (c) Turn on airplane
+  mode and tap it. (d) Settings > About > Open-source licences.
+* **Expected:** (a) "You have the latest version (v1.0.2)." (b) a progress bar while it downloads, "Verifying…", then Android's install
+  screen; after installing, Settings shows the new version and your settings and history are kept; the VPN must be reconnected unless
+  Always-on VPN is on. On Android 12+, a later update may install without the confirmation. (c) a clear "Could not reach GitHub"
+  message, no crash. (d) the licence list.
+* **Pass if:** all as described; nothing is installed without Android's own screen the first time.
+* **Evidence:** screen recording of (b); screenshots of (a), (c), (d).
+
 ### U6. Seven-day history eviction (Implemented; unit-tested; long-running on device)
 * **Procedure:** Use the app normally for at least 9 days, refreshing the list at least daily. Track 2-3 servers in the Servers tab that
   stop appearing in the list (note the day each disappears).
@@ -441,3 +452,4 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | U4 | Android TV remote | | | | NOT RUN | |
 | U5 | Reinstall and updates | | | | NOT RUN | |
 | U6 | 7-day eviction | | | | NOT RUN | |
+| U7 | Check for updates | | | | NOT RUN | |

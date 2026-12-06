@@ -118,6 +118,12 @@ deployment of environment `release` when GitHub asks, and check the release note
   default branch (review changes to those files; they are small), and the one unpinned action `actions/attest-build-provenance@v2`
   (GitHub-owned, used in `publish`, which holds no signing secrets; pin it once its commit has been verified).
 
+## What a release contains
+Every APK (universal and one per processor type), `SHA256SUMS`, `VPN-App.apk.sha256`, a build-provenance attestation, and from
+v1.0.2 on `update.json` (tag, version code, checksums), which the app's "Check for updates" reads. The app verifies every download
+against `SHA256SUMS`, GitHub's asset digest and `update.json` (all must agree) and against the pinned signing certificate before
+Android's installer sees it. From v1.0.2 on, a release is named after its tag ("1.0.2") and keeps an increasing build number.
+
 ## Cutting a release
 1. Merge to `main` and wait for its CI run to be green (all jobs; see `docs/CI.md` about the macOS job).
 2. Tag that commit with an annotated tag `vMAJOR.MINOR.PATCH` and push the tag (only the key holder can create `v*` tags).
@@ -132,6 +138,9 @@ deployment of environment `release` when GitHub asks, and check the release note
 * **Compromised** (the files or the password may have been seen by someone else): do the same, and additionally add the leaked
   certificate to the `sign` job's refusal list next to the old key, and warn users in the README and release notes.
 * Never reuse the old key from `tools/release.jks`; the `sign` job refuses it.
+* The app's "Check for updates" installs only files signed with the key pinned in `engine/.../Updates.kt`
+  (`RELEASE_CERT_SHA256`). After a key change it refuses the new releases, which is correct: Android would refuse them too, and
+  users have to reinstall. Update that constant together with the README.
 
 ## Migrating existing installs
 Android binds an app's identity to its signing certificate. A different key cannot update an install signed with the old one

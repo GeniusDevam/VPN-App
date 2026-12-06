@@ -302,6 +302,23 @@ if [ -n "$found" ]; then
 else
   shot 02a-app-picker-missing; hard "could not find the app-picker button on the Settings screen"
 fi
+# ---- in-app update check (Settings > App > Check for updates) -----------------------------------------------------------------
+# A CI build has a higher build number than any published release and is signed with a throw-away key, so the only correct answer
+# is "newer than the latest release". This exercises the GitHub request, the parsing and the screen on every Android version tested.
+log "check for updates"
+if tap_scrolling id check_updates; then
+  upd=""
+  for i in $(seq 1 25); do sleep 2; dump; upd=$(text_id update_status); case "$upd" in *Checking*|"") ;; *) break ;; esac; done
+  shot 02d-update-check
+  echo "update_check=$upd" >> "$OUT/result.txt"
+  case "$upd" in
+    *"newer than the latest release"*) ok "Check for updates: ${upd:0:100}" ;;
+    *"Could not reach GitHub"*|*"limiting requests"*) infra "Check for updates could not reach GitHub: ${upd:0:120}" ;;
+    *) hard "Check for updates gave an unexpected answer: '${upd:0:160}'" ;;
+  esac
+else
+  shot 02d-update-missing; hard "could not find the Check for updates button in Settings"
+fi
 # Whatever happened above, go back to Home so one failed check cannot make every later check fail too.
 tap_text "Home" || true; sleep 2; dump
 has_text "Quick Connect" || { adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; }

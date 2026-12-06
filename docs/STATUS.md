@@ -5,6 +5,16 @@ Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested beha
 
 ## Current state (3 December 2026), read this first
 
+**On `main`, for v1.0.2 (6 December 2026):**
+* an in-app **Check for updates** (Settings > App). It downloads the release APK for the device and verifies it: checksums, version,
+  and the pinned release signing key. It then hands it to Android's installer. Logic in `engine/.../Updates.kt` (7 unit tests), app side in
+  `update/Updater.kt`.
+* an **Open-source licences** screen (Settings > About), the GPL notice for the bundled engine.
+* releases named after their tag, plus an `update.json` asset.
+
+Every emulator build taps the button. A CI build is newer than the latest release, so the expected answer is "newer than the latest
+release". The download-and-install path can first be exercised on a device from v1.0.2 to v1.0.3 (QA test U7).
+
 **v1.0.1 released (3 December 2026,
 [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.1), verified as described in `docs/RELEASE_SIGNING.md`).** It
 contains the connection-stability work below. Before it, the maintainer reported an unstable connection ("keeps disconnecting and

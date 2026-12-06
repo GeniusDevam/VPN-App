@@ -155,9 +155,15 @@ jobs:
 
       - name: Build signed APKs (OpenVPN 2.x, all architectures)
         working-directory: build-tree
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
+          # A release (tag vX.Y.Z) is named after its tag; every build keeps its own increasing build number as versionCode.
+          NAME=""
+          if [ "$REF_TYPE" = tag ] && printf '%s' "$REF_NAME" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then NAME="-PvpnappVersionName=${REF_NAME#v}"; fi
           ./gradlew --no-daemon --stacktrace :main:assembleSkeletonOvpn2Release \
-            -PvpnappVersionCode=$((1000 + GITHUB_RUN_NUMBER))
+            -PvpnappVersionCode=$((1000 + GITHUB_RUN_NUMBER)) $NAME
 
       - name: Collect APKs
         run: |
@@ -316,6 +322,7 @@ jobs:
     outputs:
       cert: ${{ steps.sign.outputs.cert }}
       version: ${{ steps.sign.outputs.version }}
+      code: ${{ steps.sign.outputs.code }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { persist-credentials: false }
@@ -358,8 +365,10 @@ jobs:
           [ "$CERT" = "$EXPECT" ] || { echo "::error::signing certificate $CERT does not match RELEASE_CERT_SHA256"; exit 1; }
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           VERSION=$("$BT/aapt2" dump badging out/VPN-App.apk | sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p")
+          CODE=$("$BT/aapt2" dump badging out/VPN-App.apk | sed -n "s/^package:.* versionCode='\([0-9]*\)'.*/\1/p")
+          [ -n "$CODE" ] || { echo "::error::could not read the versionCode"; exit 1; }
           (cd out && sha256sum *.apk > SHA256SUMS && sha256sum VPN-App.apk > VPN-App.apk.sha256)
-          { echo "cert=$CERT"; echo "version=$VERSION"; } >> "$GITHUB_OUTPUT"
+          { echo "cert=$CERT"; echo "version=$VERSION"; echo "code=$CODE"; } >> "$GITHUB_OUTPUT"
           echo "signed by certificate $CERT (matches the pinned RELEASE_CERT_SHA256), version $VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Make sure no key material is left on the runner
         if: always()
@@ -402,6 +411,7 @@ jobs:
           COMMIT: ${{ github.sha }}
           CERT: ${{ needs.sign.outputs.cert }}
           VERSION: ${{ needs.sign.outputs.version }}
+          CODE: ${{ needs.sign.outputs.code }}
           EMULATOR_VERDICT: ${{ needs.emulator.outputs.verdict }}
         run: |
           set -eu
@@ -412,12 +422,20 @@ jobs:
           - Smaller downloads for one processor type: \`VPN-App-arm64-v8a.apk\` (almost every phone and tablet since about 2017), \`VPN-App-armeabi-v7a.apk\` (older and budget 32-bit phones, many TVs), \`VPN-App-x86_64.apk\` (Intel/AMD Chromebooks), \`VPN-App-x86.apk\` (rare 32-bit Intel devices). If unsure, use VPN-App.apk.
 
           - Live emulator check on x86_64 Android 16: **${EMULATOR_VERDICT}** (PASS = Quick Connect really connected inside the chosen country and every assertion held; INCONCLUSIVE = live volunteer servers or the server list were unreachable in that run, so connection success is NOT shown for this build; a FAIL would have blocked this release). The emulator is not a phone: real-device behaviour is untested.
-          - App version $VERSION, built from commit \`${COMMIT}\` with OpenVPN for Android at \`$(tr -d '[:space:]' < tools/ICS_OPENVPN_REF)\`. The released APK is the one that was built and tested in this run, re-signed (code unchanged).
+          - App version $VERSION (build $CODE), built from commit \`${COMMIT}\` with OpenVPN for Android at \`$(tr -d '[:space:]' < tools/ICS_OPENVPN_REF)\`. The released APK is the one that was built and tested in this run, re-signed (code unchanged).
           - SHA-256 of every file: see \`SHA256SUMS\` (VPN-App.apk: \`$SHA\`)
           - Signing certificate SHA-256: \`$CERT\` (must match the value published in the README; a different value means do not install)
           - Verify the build origin: \`gh attestation verify VPN-App.apk -R $REPO\`
           NOTES
-          gh release create "$TAG" out/*.apk out/SHA256SUMS out/VPN-App.apk.sha256 --repo "$REPO" \
+          # Read by the app's "Check for updates" (engine Updates.kt). The app trusts only SHA256SUMS and the signing key; this adds
+          # the version code and repeats the checksums, which must agree.
+          python3 -I - "$TAG" "$CODE" "$VERSION" "$CERT" out/SHA256SUMS > out/update.json <<'PY'
+          import json, sys
+          tag, code, name, cert, sums = sys.argv[1:]
+          files = {l.split()[1].lstrip("*"): l.split()[0] for l in open(sums) if l.strip()}
+          print(json.dumps({"tag": tag, "versionCode": int(code), "versionName": name, "certSha256": cert, "files": files}, indent=1))
+          PY
+          gh release create "$TAG" out/*.apk out/SHA256SUMS out/VPN-App.apk.sha256 out/update.json --repo "$REPO" \
             --title "VPN App $TAG" --notes-file notes.md --verify-tag --latest
           # The old mutable "latest" release carried an APK signed with the key that was published in this repository.
           # Remove it only now that a replacement exists.

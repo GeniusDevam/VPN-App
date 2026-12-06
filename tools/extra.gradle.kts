@@ -16,7 +16,9 @@ android {
         applicationId = "io.github.geniusdevam.vpnapp"
         val code = (project.findProperty("vpnappVersionCode") as String?)?.toIntOrNull() ?: 1
         versionCode = code
-        versionName = "1.0.$code"
+        // Release builds (tags) are named after the tag, e.g. "1.0.2"; other builds after their build number.
+        val tagName = (project.findProperty("vpnappVersionName") as String?)?.takeIf { Regex("^[0-9]+\\.[0-9]+\\.[0-9]+$").matches(it) }
+        versionName = tagName ?: "1.0.$code"
         ndk {
             abiFilters.clear()
             if (vpnappSingleAbi != null) abiFilters.add(vpnappSingleAbi)

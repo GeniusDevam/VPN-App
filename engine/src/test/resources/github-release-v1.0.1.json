@@ -1,0 +1,49 @@
+{
+ "tag_name": "v1.0.1",
+ "html_url": "https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.1",
+ "body": "Install: open this page on your phone, tablet, Chromebook or TV, tap **VPN-App.apk**, then tap Open/Install. It works on Android 6.0 and later and on every processor type.\n\n- Smaller downloads for one processor type: `VPN-App-arm64-v8a.apk` (almost every phone and tablet since about 2017), `VPN-App-armeabi-v7a.apk` (older and budget 32-bit phones, many TVs), `VPN-App-x86_64.apk` (Intel/AMD Chromebooks), `VPN-App-x86.apk` (rare 32-bit Intel devices). If unsure, use VPN-App.apk.\n\n- Live emulator check on x86_64 Android 16: **PASS** (PASS = Quick Connect really connected inside the chosen country and every assertion held; INCONCLUSIVE = live volunteer servers or the server list were unreachable in that run, so connection success is NOT shown for this build; a FAIL would have blocked this release). The emulator is not a phone: real-device behaviour is untested.\n- App version 1.0.1056-o2, built from commit `ccc7d730bee8696b2966e0c5f43102c55ead84f3` with OpenVPN for Android at `660901ce320539aec476bd04bd1999c396d5e778`. The released APK is the one that was built and tested in this run, re-signed (code unchanged).\n- SHA-256 of every file: see `SHA256SUMS` (VPN-App.apk: `fb9f8a6e827270ece07efe3be3d1ef5727fcf58907c2713b47aa7ea856908afd`)\n- Signing certificate SHA-256: `0838262d4e4d35da8527a5555c90552221b07db3804d17966e273f2fe1e5998a` (must match the value published in the README; a different value means do not install)\n- Verify the build origin: `gh attestation verify VPN-App.apk -R GeniusDevam/VPN-App`\n",
+ "assets": [
+  {
+   "name": "SHA256SUMS",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/SHA256SUMS",
+   "size": 423,
+   "digest": "sha256:f9cd143290e55db5b075571035a6dac42f9f097f38e058874a91f53abd0e0532"
+  },
+  {
+   "name": "VPN-App-arm64-v8a.apk",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App-arm64-v8a.apk",
+   "size": 17196281,
+   "digest": "sha256:9d36873679b6a76e9677883f698a5001b60e3e97dd0fefa10d7cd531aa799743"
+  },
+  {
+   "name": "VPN-App-armeabi-v7a.apk",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App-armeabi-v7a.apk",
+   "size": 16327943,
+   "digest": "sha256:ed3429852c39ac44a335b3b7722e597a684ac2577ee5cbdefb17579d94de78ff"
+  },
+  {
+   "name": "VPN-App-x86.apk",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App-x86.apk",
+   "size": 17392847,
+   "digest": "sha256:d0864aeabb11f06fe645e4ef0a971dd699a872ebdb55e4f84f797ec0fb5cd1a7"
+  },
+  {
+   "name": "VPN-App-x86_64.apk",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App-x86_64.apk",
+   "size": 17913060,
+   "digest": "sha256:70fccbbcf3d808b44138d09542d86c2ae92e91fb04def6a82be8c70ef440e797"
+  },
+  {
+   "name": "VPN-App.apk",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App.apk",
+   "size": 40381191,
+   "digest": "sha256:fb9f8a6e827270ece07efe3be3d1ef5727fcf58907c2713b47aa7ea856908afd"
+  },
+  {
+   "name": "VPN-App.apk.sha256",
+   "browser_download_url": "https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App.apk.sha256",
+   "size": 78,
+   "digest": "sha256:2d62f0e0a7dee3d0bda981acae189d6fb96dc41927a9b1677c7bf10623593d77"
+  }
+ ]
+}

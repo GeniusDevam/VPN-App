@@ -21,8 +21,10 @@ Signed with the project's permanent signing key, like v1.0.0.
 3. If Android asks, allow your browser to **install unknown apps** (one-time switch), go back, and tap **Install**.
 4. Open **VPN App**, read the short privacy notice, and tap **Quick Connect**. Android shows a one-time "Connection request" for VPN access: tap **OK**.
 
-Updates: open the same link again and install over the top. Your settings are kept, because every release from v1.0.0 on is signed
-with the same key.
+Updates: from v1.0.2 on, open **Settings > Check for updates**. The app downloads the new version for your phone's processor type,
+checks it against the release's checksums and the project's signing key, and opens Android's install screen (Android always asks you
+to confirm the first time). On older versions, open the download link again and install over the top. Your settings are kept,
+because every release from v1.0.0 on is signed with the same key.
 
 > **Installed a build from before v1.0.0? Uninstall it first.** Earlier builds (including the former `latest` release, build #17, now
 > deleted) were signed with a key that was published in this repository, so anyone could have made a look-alike. Android will not
@@ -78,7 +80,7 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 - **Privacy is limited by the servers**, not by the app (see above).
 - **Speed tests** use Cloudflare's public speed-test endpoints and use data (about 30 MB per server tested on Wi-Fi; far less on mobile data; figures are estimates). Their availability and terms can change.
 - **Not included yet:** home-screen widget, app shortcuts, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.
-- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 147 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
+- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 154 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
 
 ## Device support
 

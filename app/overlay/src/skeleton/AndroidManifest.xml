@@ -15,6 +15,10 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" tools:node="remove" />
+    <!-- In-app updates (Settings > Check for updates, update/Updater.kt): hand a verified release APK to Android's installer, which
+         always shows its own confirmation the first time. Android 12+: later self-updates may proceed without it. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Runs on phones, tablets, foldables, Chromebooks and Android TV: none of these hardware features is required.
          (A touchscreen is optional so Chromebooks without one and TVs can install it; leanback is optional so phones can.) -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -63,6 +67,11 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="vpn_server_selection" />
         </service>
+
+        <!-- Result of an in-app update from Android's installer. Not exported: reached only through the PendingIntent the app gives it. -->
+        <receiver
+            android:name="io.github.geniusdevam.vpnapp.update.InstallStatusReceiver"
+            android:exported="false" />
 
         <service
             android:name="io.github.geniusdevam.vpnapp.QuickTileService"
