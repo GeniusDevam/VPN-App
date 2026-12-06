@@ -5,7 +5,9 @@ Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested beha
 
 ## Current state (3 December 2026), read this first
 
-**Since v1.0.0 (on `main`, not yet released):** the maintainer reported an unstable connection ("keeps disconnecting and
+**v1.0.1 released (3 December 2026,
+[release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.1), verified as described in `docs/RELEASE_SIGNING.md`).** It
+contains the connection-stability work below. Before it, the maintainer reported an unstable connection ("keeps disconnecting and
 reconnecting, even on Best Connect servers"). Root causes, changes and measurements are in [docs/STABILITY.md](STABILITY.md); the
 wider audit is in [docs/PERFORMANCE_AUDIT.md](PERFORMANCE_AUDIT.md). In short:
 * faster reconnects;
@@ -24,7 +26,7 @@ CI run [#55](https://github.com/GeniusDevam/VPN-App/actions/runs/47144817802) on
 * there were no crashes on any device.
 
 Two regressions were found and fixed on the way (`docs/STABILITY.md`, "caught on the way"). **Not yet on a phone:** QA tests C7, C10,
-C12 and R1-R3. Users only get this with a new release (v1.0.1), which the maintainer cuts (`docs/RELEASE_SIGNING.md`).
+C12 and R1-R3.
 
 **Released:** [v1.0.0](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.0), the first release signed with the permanent key,
 built from commit `f95296a` on `main` (CI run [#48](https://github.com/GeniusDevam/VPN-App/actions/runs/45664646878), deployment
@@ -49,7 +51,7 @@ phone yet.** Do not describe the app as production-ready before that is done.
    Needs a release, then manual test C7.
 2. Build #48 shows "failure" only because the macOS `keygen` job never got a runner within its 15-minute limit; the release path does
    not depend on it. Workflow options proposed, not implemented.
-3. GitHub release immutability is off (`immutable: false`); recommended to enable in repository settings.
+3. GitHub release immutability: **enabled** (v1.0.1 is immutable; v1.0.0, published earlier, is not).
 4. C8 (below): **fixed on `main`** by making the app one process (the VPN and the screen can no longer be separated). Needs device
    confirmation.
 6. Connection stability on real networks: see [docs/STABILITY.md](STABILITY.md) section 6 for what cannot be fixed on the client
@@ -70,8 +72,8 @@ Remaining:
 1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results.
 2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall fix was made as part
    of the stability work.)
-5. When the CI run of the stability commit is green, tag `v1.0.1` to ship it (`docs/RELEASE_SIGNING.md`, "Cutting a release").
-3. Enable release immutability (*Settings > General > Releases*).
+5. ~~Tag `v1.0.1`~~ (done 3 December 2026; published and verified).
+3. ~~Enable release immutability~~ (done; v1.0.1 is immutable).
 4. Decide whether to delete the branch `ccr-49f3cc12-faye7c`.
 
 ## 1. Problems found during testing

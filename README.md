@@ -10,11 +10,13 @@ Servers are the free, volunteer-run relays of the [VPN Gate](https://www.vpngate
 
 ## Install on your phone
 
-**Current release: [v1.0.0](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.0)** (25 November 2026), the first release signed
-with the project's permanent signing key.
+**Current release: [v1.0.1](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.1)** (3 December 2026): connection stability
+(faster reconnects, automatic switch to another server, servers that drop are avoided; [docs/STABILITY.md](docs/STABILITY.md)).
+Signed with the project's permanent signing key, like v1.0.0.
 
 1. On your Android phone, open this link: **[Download VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/latest/download/VPN-App.apk)**
-   (always the newest release; this exact version: [v1.0.0/VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.0/VPN-App.apk)).
+   (always the newest release; this exact version: [v1.0.1/VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.1/VPN-App.apk)).
+   Already have v1.0.0? Install this over it; nothing to uninstall.
 2. When the download finishes, tap **Open**.
 3. If Android asks, allow your browser to **install unknown apps** (one-time switch), go back, and tap **Install**.
 4. Open **VPN App**, read the short privacy notice, and tap **Quick Connect**. Android shows a one-time "Connection request" for VPN access: tap **OK**.
@@ -35,13 +37,16 @@ to download: it contains all four processor types. Each release also lists four 
 
 ## Verify the download (recommended)
 
-| File (v1.0.0) | SHA-256 |
+| File (v1.0.1) | SHA-256 |
 |---|---|
-| `VPN-App.apk` | `57c68ef88de49d793033da7ecf037dec85e5c7de1d5858a33aab801087ee2649` |
-| `VPN-App-arm64-v8a.apk` | `ecbc197e88be1f0b7524f241aa8faf37e0fed6a38a097cb2961183affb57d770` |
-| `VPN-App-armeabi-v7a.apk` | `af003044a864f68dc902116fcbb9c2278f2f1dbd375aba882c0427c3d5daff2e` |
-| `VPN-App-x86.apk` | `d5464526faf5c9d7db8689f253b134ebdfb075ead996e14303508b8bf8e448f6` |
-| `VPN-App-x86_64.apk` | `75043559bff377eccacb80fcbd0ce36f6a83393bbb49bad5d60025323a8c25a1` |
+| `VPN-App.apk` | `fb9f8a6e827270ece07efe3be3d1ef5727fcf58907c2713b47aa7ea856908afd` |
+| `VPN-App-arm64-v8a.apk` | `9d36873679b6a76e9677883f698a5001b60e3e97dd0fefa10d7cd531aa799743` |
+| `VPN-App-armeabi-v7a.apk` | `ed3429852c39ac44a335b3b7722e597a684ac2577ee5cbdefb17579d94de78ff` |
+| `VPN-App-x86.apk` | `d0864aeabb11f06fe645e4ef0a971dd699a872ebdb55e4f84f797ec0fb5cd1a7` |
+| `VPN-App-x86_64.apk` | `70fccbbcf3d808b44138d09542d86c2ae92e91fb04def6a82be8c70ef440e797` |
+
+v1.0.1 is an immutable release: GitHub does not allow its files to be changed after publication. (Checksums of v1.0.0 are in its
+release notes.)
 
 Every release also lists these in `SHA256SUMS` and in its release notes. Three independent checks, on a computer:
 
@@ -69,7 +74,7 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 - **Relay identity.** Servers must present a certificate for `opengw.net` from a trusted public CA. This stops impersonation by third parties and tampered lists; it does not make an individual volunteer trustworthy. Relays that don't meet it are skipped and counted in the Server list card.
 - **The server list is partial by VPN Gate's design.** The app shows how many usable servers it has, not how many exist. Measured on 2026-11-05: one download holds about 96 OpenVPN servers (90 TCP, 6 UDP), almost all in Japan (53) and South Korea (31); most other countries have one. "Fastest in a country" is therefore only meaningful for a few countries.
 - **Free servers are unreliable.** VPN Gate relays are volunteers' home PCs: they come and go hourly, many are slow, and some countries have few or none at a given moment. Quick Connect fails over to the next server automatically; if a country has no working server the app says so instead of silently picking another country.
-- **Connections drop more often than on a paid VPN.** The relays end a session after 10 seconds without traffic, and give the phone a new VPN address on every reconnect, so a weak signal or a network switch restarts open downloads and calls. From v1.0.1 (on `main`, not yet released) the app reconnects within seconds, switches to another server in the same country if one stops working or keeps dropping (Settings > Stability), and ranks servers that drop lower. Details and measurements: [docs/STABILITY.md](docs/STABILITY.md).
+- **Connections drop more often than on a paid VPN.** The relays end a session after 10 seconds without traffic, and give the phone a new VPN address on every reconnect, so a weak signal or a network switch restarts open downloads and calls. Since v1.0.1 the app reconnects within seconds, switches to another server in the same country if one stops working or keeps dropping (Settings > Stability), and ranks servers that drop lower. Details and measurements: [docs/STABILITY.md](docs/STABILITY.md).
 - **Privacy is limited by the servers**, not by the app (see above).
 - **Speed tests** use Cloudflare's public speed-test endpoints and use data (about 30 MB per server tested on Wi-Fi; far less on mobile data; figures are estimates). Their availability and terms can change.
 - **Not included yet:** home-screen widget, app shortcuts, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.

@@ -10,9 +10,13 @@
   environment variable (checked by the `sign` job, which logged "matches the pinned RELEASE_CERT_SHA256"), the release notes, the
   README, and the published `VPN-App.apk` itself (downloaded and read back with `keytool -printcert -jarfile`; `jarsigner -verify`:
   "jar verified"; one signer). The published APK's SHA-256 equals both the release notes and GitHub's own asset digest.
-* **Open:** GitHub "release immutability" is not enabled for this repository (the release API reports `immutable: false`), so a
-  user with write access could still replace release assets. Recommended: *Settings > General > Releases > Enable release
-  immutability* (applies to releases published after it is turned on). Not changed here: it is a repository setting.
+* **Second release: [v1.0.1](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.1)** (3 December 2026), tag on commit
+  `ccc7d73` (its `main` run #55 was fully green), release run [#56](https://github.com/GeniusDevam/VPN-App/actions/runs/47172508484),
+  deployment approved by the key holder, app version 1.0.1056. Checked independently after publication: all five APKs match
+  `SHA256SUMS`, the release notes and GitHub's asset digests; each has exactly one signer, certificate `0838262d...998a`; v1 signatures
+  verify (`jarsigner`). Run #56 shows "cancelled" only because one non-gating device job (Android 7.0) stalled while installing.
+* **Release immutability is on** since v1.0.1 (the release API reports `immutable: true`); v1.0.0, published before it was enabled,
+  stays mutable.
 
 ## What happened
 `tools/release.jks` and its passwords were committed to this public repository, and CI used them. **That signing identity is

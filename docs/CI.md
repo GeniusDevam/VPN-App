@@ -84,6 +84,7 @@ The release API reports `"immutable": false` for v1.0.0. Earlier documentation c
 wrong and has been corrected. With immutability off, an account with write access could replace release assets after publication
 (the published checksums and the attestation would then no longer match, which users can detect, but only if they check).
 Recommended: *Settings > General > Releases > Enable release immutability*. It applies to releases published after it is enabled.
+**Resolved:** the maintainer enabled it; v1.0.1 (3 December 2026) reports `immutable: true`.
 
 ## 5. Optimisation proposals (not implemented)
 
