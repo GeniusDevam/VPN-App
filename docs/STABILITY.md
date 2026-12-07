@@ -60,7 +60,10 @@ did not then call startForeground()". When one test connection timed out, the en
 and the next was started at once. Upstream skips going foreground whenever the app already shows any notification, and the app's own
 progress notification was showing, so Android killed the app. This is a timing race in upstream code. It may have become more likely
 now that the service shares the app's process, but the flaw is upstream's shortcut. Fixed by a guarded patch in `tools/prepare.sh`
-(the service always goes foreground on start); the build fails if upstream changes that line.
+(the service always goes foreground on start); the build fails if upstream changes that line. The same crash came back once on the
+foldable (run 57). That was a second race: upstream reports "no process" and then calls stopSelf() on the old engine thread. A new
+connection started in between was stopped with it. The app now waits, at most about 4 s, until the stopped engine has really exited
+before it starts the next connection.
 
 ## 3. Lab results
 

@@ -106,6 +106,9 @@ class TunnelManager(
     private class Persistent(val server: Server, val uuid: String, val startedAt: Long) { @Volatile var cipher: String? = null }
     @Volatile private var persistent: Persistent? = null
 
+    /** Completed when the engine reports that its process ended (state NOPROCESS); see [stopEngine]. */
+    @Volatile private var engineExited: CompletableDeferred<Unit>? = null
+
     @Volatile private var lastReason: DropReason? = null
     @Volatile private var lastReasonAt = 0L
 
@@ -118,6 +121,7 @@ class TunnelManager(
     // ---- engine callbacks (arbitrary threads) ----
 
     override fun updateState(state: String, logmessage: String?, resid: Int, level: ConnectionStatus, intent: Intent?) {
+        if (level == ConnectionStatus.LEVEL_NOTCONNECTED) engineExited?.complete(Unit)
         val p = pending
         _state.update { it.copy(level = level, stateName = state, message = logmessage) }
         if (p != null) {
@@ -450,10 +454,19 @@ class TunnelManager(
         return vp
     }
 
-    /** Asks the engine service to stop. Never waits longer than [SERVICE_BIND_TIMEOUT_MS], so cleanup cannot stall a time-boxed run. */
+    /**
+     * Asks the engine service to stop and waits (at most [SERVICE_BIND_TIMEOUT_MS] + [STOP_WAIT_MS] + [STOP_GRACE_MS]) until it has.
+     * The wait matters: upstream reports "no process" and then, on the same thread, calls stopSelf(). A new connection started
+     * before that stopSelf() is killed with it, and Android then crashes the app ("startForegroundService() did not then call
+     * startForeground()": CI runs 54 and 57, when Best Connect moved from a timed-out server to the next).
+     */
     private suspend fun stopEngine() {
         if (!VpnStatus.isVPNActive()) return
+        val exited = CompletableDeferred<Unit>().also { engineExited = it }
         withService { it.stopVPN(false) }
+        withTimeoutOrNull(STOP_WAIT_MS) { exited.await() }
+        delay(STOP_GRACE_MS)
+        if (engineExited === exited) engineExited = null
     }
 
     private suspend fun withService(block: (IOpenVPNServiceInternal) -> Unit) {
@@ -491,6 +504,8 @@ class TunnelManager(
         private const val REASON_WINDOW_MS = 5_000L
         private const val CONNECT_TIMEOUT_S = 10
         private const val PERSISTENT_GRACE_MS = 5_000L
+        private const val STOP_WAIT_MS = 4_000L
+        private const val STOP_GRACE_MS = 400L
         /** OpenVPN's restart notice, e.g. "SIGUSR1[soft,ping-restart] received, process restarting". */
         private val SIGNAL_RE = Regex("""SIGUSR1\[soft,([a-z_-]+)\]""")
     }

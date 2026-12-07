@@ -175,7 +175,18 @@ PY
 # ---- screen-size aware helpers (phones from 320 dp, tablets, foldables, TVs; any font scale) -------------------------------
 W=1080; H=2400
 swipe_up()   { adb shell input swipe $((W/2)) $((H*7/10)) $((W/2)) $((H*3/10)) 250; sleep 1; }   # reveals content further down
-scroll_top() { for _ in 1 2 3 4; do adb shell input swipe $((W/2)) $((H*3/10)) $((W/2)) $((H*8/10)) 120; done; sleep 1; }
+# Flings back up until the screen stops changing (at most 15): at 200% font on a small phone, a long screen needs far more than a few.
+scroll_top() {
+  local prev="" cur
+  for _ in $(seq 1 15); do
+    adb shell input swipe $((W/2)) $((H*3/10)) $((W/2)) $((H*8/10)) 120
+    sleep 0.5; dump
+    cur=$(md5sum < "$OUT/ui.xml" 2>/dev/null | cut -c1-32)
+    [ -n "$cur" ] && [ "$cur" = "$prev" ] && break
+    prev=$cur
+  done
+  sleep 1
+}
 # "x y" of the node whose resource-id is $1 (Compose test tags are exposed as resource ids)
 find_id() {
   python3 - "$1" "$OUT/ui.xml" <<'PY'
