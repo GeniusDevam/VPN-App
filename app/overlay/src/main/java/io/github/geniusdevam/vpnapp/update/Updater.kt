@@ -78,7 +78,11 @@ object Updater {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: IOException) {
-                _state.value = UpdateState.Failed("Could not reach GitHub to check for updates (${e.javaClass.simpleName}). Check your connection and try again.")
+                val limited = e.message?.startsWith("GitHub is limiting") == true
+                _state.value = UpdateState.Failed(
+                    if (limited) "GitHub is limiting update checks from this network right now. Try again in an hour."
+                    else "Could not reach GitHub to check for updates (${e.javaClass.simpleName}). Check your connection and try again.",
+                )
             } catch (e: Exception) {
                 _state.value = UpdateState.Failed("Could not check for updates: ${e.javaClass.simpleName}.", Updates.RELEASES_PAGE)
             }

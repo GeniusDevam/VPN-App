@@ -324,7 +324,7 @@ if tap_scrolling id check_updates; then
   echo "update_check=$upd" >> "$OUT/result.txt"
   case "$upd" in
     *"newer than the latest release"*) ok "Check for updates: ${upd:0:100}" ;;
-    *"Could not reach GitHub"*|*"limiting requests"*) infra "Check for updates could not reach GitHub: ${upd:0:120}" ;;
+    *"Could not reach GitHub"*|*"limiting"*) infra "Check for updates could not reach GitHub: ${upd:0:120}" ;;
     *) hard "Check for updates gave an unexpected answer: '${upd:0:160}'" ;;
   esac
 else
@@ -385,8 +385,8 @@ fi
 
 # ---- Quick Connect (country-bound when a country was chosen) --------------------------------------------------------
 log "Quick Connect (${CHOSEN:-Any country})"
-t0=$(date +%s)
 tap_scrolling id quick_connect || hard "no Quick Connect button"
+t0=$(date +%s)  # time from the tap, not from scrolling to the button
 result=$(quick_outcome 150); secs=$(( $(date +%s) - t0 ))
 log "Quick Connect: $result after ${secs}s"; shot 05-quick-result; dump; cp "$OUT/ui.xml" "$OUT/ui-quick-result.xml"
 echo "quick_scope=${CHOSEN:-Any country}" >> "$OUT/result.txt"; echo "quick=$result" >> "$OUT/result.txt"; echo "quick_seconds=$secs" >> "$OUT/result.txt"
@@ -422,7 +422,7 @@ if [ "$result" = "failed-infra" ] && [ -n "$CHOSEN" ]; then
   if tap_scrolling id quick_chip; then
     sleep 2; dump
     xy=$(find_nth "Any country \(sample" 1); [ -n "$xy" ] && adb shell input tap $xy; sleep 2
-    t0=$(date +%s); tap_scrolling id quick_connect
+    tap_scrolling id quick_connect; t0=$(date +%s)  # time from the tap, not from scrolling to the button
     result=$(quick_outcome 150); secs=$(( $(date +%s) - t0 ))
     log "Quick Connect (Any country): $result after ${secs}s"; shot 05b-quick-any-result; dump; cp "$OUT/ui.xml" "$OUT/ui-quick-result.xml"
     echo "quick_any=$result" >> "$OUT/result.txt"; echo "quick_any_seconds=$secs" >> "$OUT/result.txt"
