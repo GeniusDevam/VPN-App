@@ -176,9 +176,11 @@ PY
 W=1080; H=2400
 swipe_up()   { adb shell input swipe $((W/2)) $((H*7/10)) $((W/2)) $((H*3/10)) 250; sleep 1; }   # reveals content further down
 # Flings back up until the screen stops changing (at most 15): at 200% font on a small phone, a long screen needs far more than a few.
+# scroll_top [max flings]: fling back to the top until the screen stops changing (at most 15 flings by default). A screen that
+# keeps changing on its own (a connection in progress) never settles, so time-critical callers pass a small maximum.
 scroll_top() {
   local prev="" cur
-  for _ in $(seq 1 15); do
+  for _ in $(seq 1 "${1:-15}"); do
     adb shell input swipe $((W/2)) $((H*3/10)) $((W/2)) $((H*8/10)) 120
     sleep 0.5; dump
     cur=$(md5sum < "$OUT/ui.xml" 2>/dev/null | cut -c1-32)
@@ -244,16 +246,26 @@ quick_outcome() {
     sleep 3; dump
     # Slow (old) emulators can show the one-time VPN consent dialog late: accept it whenever it appears.
     if has_text "Connection request|wants to set up a VPN"; then log "VPN consent dialog" >&2; shot 03b-consent; tap_text "OK" >&2; continue; fi
-    scroll_top; dump
-    if has_text "^.{0,2}\s?Connected$"; then echo connected; return; fi
-    # The banner is set the moment Quick Connect succeeds and stays. With it but no "Connected" headline, the tunnel came up and
-    # was then lost (the volunteer closed it or the network dropped) and OpenVPN is reconnecting.
-    if has_text "^Connected to .* in [0-9]+ s"; then echo connected-dropped; return; fi
-    if has_text "went wrong"; then echo failed-app; return; fi
-    if has_text "could not be loaded|no usable servers|No server in|Could not connect|none fit your settings|Could not connect within"; then echo failed-infra; return; fi
+    # Look at the screen as it is first; scroll to the status card only if nothing decisive is visible. While connecting the
+    # screen changes every second, so a full scroll_top would spend up to 15 flings (tens of seconds) and inflate the timing.
+    r=$(quick_seen); [ -n "$r" ] && { echo "$r"; return; }
+    scroll_top 3; dump
+    r=$(quick_seen top); [ -n "$r" ] && { echo "$r"; return; }
   done
   echo hung
 }
+# quick_seen [top]: the Quick Connect outcome visible in the current dump, or nothing. Pass "top" once scrolled to the top.
+quick_seen() {
+  if has_text "^.{0,2}\s?Connected$"; then echo connected; return; fi
+  # The banner is set the moment Quick Connect succeeds and stays. With it but no "Connected" headline, the tunnel came up and
+  # was then lost (the volunteer closed it or the network dropped) and OpenVPN is reconnecting. The headline sits above the
+  # banner and may be scrolled out of view, so this is only decided at the top of the screen.
+  if [ "${1:-}" = top ] && has_text "^Connected to .* in [0-9]+ s"; then echo connected-dropped; return; fi
+  if has_text "went wrong"; then echo failed-app; return; fi
+  if has_text "could not be loaded|no usable servers|No server in|Could not connect|none fit your settings|Could not connect within"; then echo failed-infra; return; fi
+}
+# The app's own connect time (seconds from the tap to the tunnel being up) from its "Connected to ... in N s" banner, or empty.
+app_secs() { text_nth '^Connected to .* in [0-9]+ s' 1 | sed -nE 's/.* in ([0-9]+) s.*/\1/p'; }
 # Total PSS of a process in KB (first TOTAL figure of dumpsys meminfo), or empty.
 pss_kb() { adb shell dumpsys meminfo "$1" 2>/dev/null | tr -d '\r' | python3 -c 'import sys,re; m=re.search(r"TOTAL(?: PSS)?:?\s+(\d+)", sys.stdin.read()); print(m.group(1) if m else "")'; }
 
@@ -388,11 +400,13 @@ log "Quick Connect (${CHOSEN:-Any country})"
 tap_scrolling id quick_connect || hard "no Quick Connect button"
 t0=$(date +%s)  # time from the tap, not from scrolling to the button
 result=$(quick_outcome 150); secs=$(( $(date +%s) - t0 ))
+scroll_top 3  # the checks below read the status card at the top (the timing is already taken)
 log "Quick Connect: $result after ${secs}s"; shot 05-quick-result; dump; cp "$OUT/ui.xml" "$OUT/ui-quick-result.xml"
 echo "quick_scope=${CHOSEN:-Any country}" >> "$OUT/result.txt"; echo "quick=$result" >> "$OUT/result.txt"; echo "quick_seconds=$secs" >> "$OUT/result.txt"
 case "$result" in
   connected)
-    ok "Quick Connect connected in ${secs}s"
+    a=$(app_secs); echo "quick_app_seconds=${a:-?}" >> "$OUT/result.txt"
+    ok "Quick Connect connected in ${a:-?}s by the app's clock (the test saw it ${secs}s after the tap)"
     if [ -n "$CHOSEN" ]; then
       name=$(echo "$CHOSEN" | sed -E 's/^[^ ]+ //')
       if has_text "· $name"; then ok "connected server is in the chosen country ($name)"; else hard "connected, but the status card does not show the chosen country '$name' (scope not enforced?)"; fi
@@ -424,10 +438,11 @@ if [ "$result" = "failed-infra" ] && [ -n "$CHOSEN" ]; then
     xy=$(find_nth "Any country \(sample" 1); [ -n "$xy" ] && adb shell input tap $xy; sleep 2
     tap_scrolling id quick_connect; t0=$(date +%s)  # time from the tap, not from scrolling to the button
     result=$(quick_outcome 150); secs=$(( $(date +%s) - t0 ))
+    scroll_top 3
     log "Quick Connect (Any country): $result after ${secs}s"; shot 05b-quick-any-result; dump; cp "$OUT/ui.xml" "$OUT/ui-quick-result.xml"
     echo "quick_any=$result" >> "$OUT/result.txt"; echo "quick_any_seconds=$secs" >> "$OUT/result.txt"
     case "$result" in
-      connected) ok "Quick Connect connected with Any country in ${secs}s (the chosen country had no working relay)" ;;
+      connected) a=$(app_secs); ok "Quick Connect connected with Any country in ${a:-?}s by the app's clock, ${secs}s by the test's (the chosen country had no working relay)" ;;
       connected-dropped) ok "Quick Connect (Any) connected"; infra "the tunnel dropped after connecting and OpenVPN is reconnecting" ;;
       failed-app) hard "Quick Connect (Any) ended in an unhandled-exception banner" ;;
       hung) hard "Quick Connect (Any) never reached a terminal state within 150 s" ;;
