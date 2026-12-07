@@ -13,6 +13,17 @@ log() { echo "[emu] $*"; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
 
+# The focused window as the window manager reports it (one or two lines).
+front_window() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -E 'mCurrentFocus|mFocusedApp' | sed -E 's/^ +//' | head -2; }
+# Every visible text in the last dump, joined with " | ".
+screen_texts() {
+  python3 - "$OUT/ui.xml" <<'PY'
+import sys,xml.etree.ElementTree as ET
+try: root=ET.parse(sys.argv[1]).getroot()
+except Exception: print("(no readable screen dump)"); sys.exit(0)
+print(" | ".join(t for t in ((n.get('text') or n.get('content-desc') or '').strip() for n in root.iter('node')) if t)[:2000])
+PY
+}
 # Prints "x y" of the first node whose text matches regex $1 (fullmatch), or nothing.
 find_xy() {
   python3 - "$1" "$OUT/ui.xml" <<'PY'
@@ -298,9 +309,28 @@ onboard_done=""
 for i in $(seq 1 30); do
   dump; xy=$(find_id onboarding_continue); [ -n "$xy" ] || xy=$(find_xy "I understand, continue")
   if [ -n "$xy" ]; then log "tap 'I understand, continue' at $xy (after $((i-1)) swipes)"; adb shell input tap $xy; onboard_done=yes; break; fi
+  # A slow-booting emulator can cover the app with a system "isn't responding" dialog (System UI, the launcher), or leave
+  # another window in front. Neither is the app's doing: dismiss the dialog, bring the app back, and carry on.
+  if has_text ".*(isn't responding|is not responding|keeps stopping).*"; then
+    what=$(text_nth "isn't responding|is not responding|keeps stopping" 1 | cut -c1-80)
+    # The same dialog about this app would be the app's own fault: that is a failure, never something to click away.
+    case "$what" in *"VPN App"*) hard "Android reported: $what" ;; *) log "system dialog in front: $what; tapping Wait" ;; esac
+    xy=$(find_xy "Wait"); [ -n "$xy" ] || xy=$(find_xy "Close app|Close"); [ -n "$xy" ] && adb shell input tap $xy; sleep 2; continue
+  fi
+  if [ $((i % 5)) = 0 ] && ! front_window | grep -q "$PKG"; then
+    log "the app is not in front ($(front_window | head -1 | cut -c1-100)); starting it again"
+    adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; continue
+  fi
   swipe_up
 done
-[ -n "$onboard_done" ] || { shot 02-fail; hard "onboarding screen never offered 'I understand, continue', even after scrolling"; finish; }
+if [ -z "$onboard_done" ]; then
+  shot 02-fail
+  # Say what was on screen instead, so a failure explains itself from the job log alone.
+  log "window in front: $(front_window | head -1)"
+  log "uiautomator: $(adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tr -d '\r' | tail -1)"
+  log "on screen: $(screen_texts | cut -c1-300)"
+  hard "onboarding screen never offered 'I understand, continue', even after scrolling"; finish
+fi
 sleep 4; shot 02-home; dump
 if has_text "Quick Connect" && seen_scrolling "^Best Connect$"; then ok "home screen shows both modes"; else hard "home screen missing Quick/Best Connect"; finish; fi
 
@@ -405,7 +435,10 @@ log "Quick Connect: $result after ${secs}s"; shot 05-quick-result; dump; cp "$OU
 echo "quick_scope=${CHOSEN:-Any country}" >> "$OUT/result.txt"; echo "quick=$result" >> "$OUT/result.txt"; echo "quick_seconds=$secs" >> "$OUT/result.txt"
 case "$result" in
   connected)
-    a=$(app_secs); echo "quick_app_seconds=${a:-?}" >> "$OUT/result.txt"
+    a=$(app_secs)
+    # With large fonts the banner can sit below the first screen: look further down, then return to the status card.
+    if [ -z "$a" ] && seen_scrolling '^Connected to .* in [0-9]+ s'; then a=$(app_secs); scroll_top; dump; fi
+    echo "quick_app_seconds=${a:-?}" >> "$OUT/result.txt"
     ok "Quick Connect connected in ${a:-?}s by the app's clock (the test saw it ${secs}s after the tap)"
     if [ -n "$CHOSEN" ]; then
       name=$(echo "$CHOSEN" | sed -E 's/^[^ ]+ //')
