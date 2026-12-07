@@ -3,7 +3,7 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (3 December 2026), read this first
+## Current state (7 December 2026), read this first
 
 **On `main`, for v1.0.2 (6 December 2026):**
 * an in-app **Check for updates** (Settings > App). It downloads the release APK for the device and verifies it: checksums, version,
@@ -14,6 +14,17 @@ Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested beha
 
 Every emulator build taps the button. A CI build is newer than the latest release, so the expected answer is "newer than the latest
 release". The download-and-install path can first be exercised on a device from v1.0.2 to v1.0.3 (QA test U7).
+
+CI run [#62](https://github.com/GeniusDevam/VPN-App/actions/runs/47909846619) on `3263017` is fully green (18 jobs, the 3 release-only
+jobs skipped):
+* Check for updates gave the expected answer, "This build (1062) is newer than the latest release (v1.0.1, build 1056)", on all 8
+  emulators: Android 6.0, 7.0, 8.0, 10 at 200% font, 13 tablet, 16 phone, 16 foldable and TV 11;
+* Quick Connect connected on all 8, in 4-9 s by the app's own clock (29 s on the TV image), and Best Connect named a winner on all 8;
+* there were no crashes.
+
+When GitHub rate-limits the CI network (runs 60-61, two devices), the app says so and the test counts it as INCONCLUSIVE, not as a pass.
+Until run 61 the test's own Quick Connect times also included the script's scrolling (up to 15 flings per look while the screen was
+changing); the report now gives the app's own time next to the script's.
 
 **v1.0.1 released (3 December 2026,
 [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.1), verified as described in `docs/RELEASE_SIGNING.md`).** It
@@ -188,6 +199,9 @@ Release run #48 (`f95296a`, the v1.0.0 commit); full numbers and history in `doc
 | Android TV 11 (32-bit x86) | **INCONCLUSIVE** | 25 s (Japan) | did not finish in 26 min: suspected stall, `docs/CI.md` section 3 |
 
 The job of an INCONCLUSIVE device still shows green in the Actions list; read the verdict, not the tick.
+
+The Quick Connect times in this table are the test script's, measured from the tap, and include its own screen reading and scrolling.
+Since run 61 the report also gives the app's own time ("Connected to ... in N s"), which in run 62 was 4-9 s on seven of the eight devices.
 
 ## 5. Test matrix
 * Engine unit tests (JVM): **129**, all passing locally and in CI. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
