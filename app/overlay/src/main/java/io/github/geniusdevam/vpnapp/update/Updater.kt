@@ -264,8 +264,8 @@ object Updater {
 
     @Suppress("DEPRECATION")
     private fun signerCerts(info: PackageInfo): List<String> {
-        val signing = if (Build.VERSION.SDK_INT >= 28) info.signingInfo else null
-        val sigs: Array<Signature>? = if (signing != null) signing.apkContentsSigners else info.signatures
+        val sigs: Array<Signature>? =
+            if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.apkContentsSigners ?: info.signatures else info.signatures
         return sigs.orEmpty().map { s -> MessageDigest.getInstance("SHA-256").digest(s.toByteArray()).joinToString("") { "%02x".format(it) } }
     }
 
