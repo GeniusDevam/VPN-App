@@ -11,7 +11,26 @@ APK="$1"; PKG=io.github.geniusdevam.vpnapp
 OUT="${OUT:-emu-out}"; mkdir -p "$OUT"
 log() { echo "[emu] $*"; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; }
-dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+dump_raw() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+# Reads the screen. A slow-booting emulator can put a system "isn't responding" dialog (Pixel Launcher, System UI) over the app at
+# any moment (the Android 13 tablet in runs 58, 61 and 64). That is not the app's doing, so it is dismissed with "Wait" and the
+# screen read again. The same dialog about VPN App itself is the app's fault: it is recorded in app-anr.txt, which finish() turns
+# into a FAIL, and then dismissed so the test can go on. Logs go to stderr because dump runs inside command substitutions.
+dump() {
+  dump_raw
+  local what xy
+  for _ in 1 2 3; do
+    has_text "isn't responding|is not responding|keeps stopping" || return 0
+    what=$(text_nth "isn't responding|is not responding|keeps stopping" 1 | cut -c1-80)
+    case "$what" in
+      *"VPN App"*) echo "$what" >> "$OUT/app-anr.txt"; log "app dialog: $what" >&2 ;;
+      *) log "system dialog in front: $what; tapping Wait" >&2 ;;
+    esac
+    xy=$(find_xy "Wait"); [ -n "$xy" ] || xy=$(find_xy "Close app|Close")
+    [ -n "$xy" ] && adb shell input tap $xy
+    sleep 2; dump_raw
+  done
+}
 
 # The focused window as the window manager reports it (one or two lines).
 front_window() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -E 'mCurrentFocus|mFocusedApp' | sed -E 's/^ +//' | head -2; }
@@ -156,6 +175,7 @@ finish() {
   adb logcat -d > "$OUT/logcat.txt" 2>/dev/null; adb logcat -d -s AndroidRuntime:E > "$OUT/crashes.txt" 2>/dev/null
   # Only the app's own processes count (old emulator images also log crashes of their own uiautomator/input tools).
   if grep -A3 "FATAL EXCEPTION" "$OUT/logcat.txt" 2>/dev/null | grep -q "Process: $PKG"; then hard "the app crashed (FATAL EXCEPTION in an app process)"; fi
+  if [ -s "$OUT/app-anr.txt" ]; then hard "Android reported the app as not responding: $(head -1 "$OUT/app-anr.txt")"; fi
   status=PASS; code=0
   [ -n "$INFRA" ] && { status=INCONCLUSIVE; code=3; }
   [ -n "$HARD" ] && { status=FAIL; code=1; }
@@ -309,14 +329,8 @@ onboard_done=""
 for i in $(seq 1 30); do
   dump; xy=$(find_id onboarding_continue); [ -n "$xy" ] || xy=$(find_xy "I understand, continue")
   if [ -n "$xy" ]; then log "tap 'I understand, continue' at $xy (after $((i-1)) swipes)"; adb shell input tap $xy; onboard_done=yes; break; fi
-  # A slow-booting emulator can cover the app with a system "isn't responding" dialog (System UI, the launcher), or leave
-  # another window in front. Neither is the app's doing: dismiss the dialog, bring the app back, and carry on.
-  if has_text ".*(isn't responding|is not responding|keeps stopping).*"; then
-    what=$(text_nth "isn't responding|is not responding|keeps stopping" 1 | cut -c1-80)
-    # The same dialog about this app would be the app's own fault: that is a failure, never something to click away.
-    case "$what" in *"VPN App"*) hard "Android reported: $what" ;; *) log "system dialog in front: $what; tapping Wait" ;; esac
-    xy=$(find_xy "Wait"); [ -n "$xy" ] || xy=$(find_xy "Close app|Close"); [ -n "$xy" ] && adb shell input tap $xy; sleep 2; continue
-  fi
+  # (dump clears system "isn't responding" dialogs.) A slow-booting emulator can also leave another window in front: bring the
+  # app back and carry on.
   if [ $((i % 5)) = 0 ] && ! front_window | grep -q "$PKG"; then
     log "the app is not in front ($(front_window | head -1 | cut -c1-100)); starting it again"
     adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; continue
@@ -475,7 +489,10 @@ if [ "$result" = "failed-infra" ] && [ -n "$CHOSEN" ]; then
     log "Quick Connect (Any country): $result after ${secs}s"; shot 05b-quick-any-result; dump; cp "$OUT/ui.xml" "$OUT/ui-quick-result.xml"
     echo "quick_any=$result" >> "$OUT/result.txt"; echo "quick_any_seconds=$secs" >> "$OUT/result.txt"
     case "$result" in
-      connected) a=$(app_secs); ok "Quick Connect connected with Any country in ${a:-?}s by the app's clock, ${secs}s by the test's (the chosen country had no working relay)" ;;
+      connected)
+        a=$(app_secs)
+        if [ -z "$a" ] && seen_scrolling '^Connected to .* in [0-9]+ s'; then a=$(app_secs); scroll_top; dump; fi
+        ok "Quick Connect connected with Any country in ${a:-?}s by the app's clock, ${secs}s by the test's (the chosen country had no working relay)" ;;
       connected-dropped) ok "Quick Connect (Any) connected"; infra "the tunnel dropped after connecting and OpenVPN is reconnecting" ;;
       failed-app) hard "Quick Connect (Any) ended in an unhandled-exception banner" ;;
       hung) hard "Quick Connect (Any) never reached a terminal state within 150 s" ;;
