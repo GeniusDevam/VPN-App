@@ -1,0 +1,13 @@
+{
+ "tag": "v1.0.2",
+ "versionCode": 1064,
+ "versionName": "1.0.2-o2",
+ "certSha256": "0838262d4e4d35da8527a5555c90552221b07db3804d17966e273f2fe1e5998a",
+ "files": {
+  "VPN-App-arm64-v8a.apk": "e3fb40c849cb2c0ef2eaf6305d02bfd67170eaf795f33eb6b6308475a9746404",
+  "VPN-App-armeabi-v7a.apk": "f53469a67c6e6ffed239779b206eb821b1029ee5b5263c1a0f9dfcadefd69964",
+  "VPN-App-x86.apk": "14a77c82c9564a713a07e91d52f21ed68e3fa83fd585e2c1b5a3c7c0957f84c9",
+  "VPN-App-x86_64.apk": "8fe9257e6b628b93fb21231a738d93c9d3216c4038b66f213d72369260aa93ac",
+  "VPN-App.apk": "51165d5a67086ef78adf163c0c3ea374edb93701a674c35df873b204495651e9"
+ }
+}

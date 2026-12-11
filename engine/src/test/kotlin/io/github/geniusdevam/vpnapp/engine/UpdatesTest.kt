@@ -72,6 +72,29 @@ class UpdatesTest {
         assertEquals(1057L, Updates.versionCodeFromNotes("- App version 1.0.2 (build 1057), built from"))
     }
 
+    @Test fun `reads the real v1_0_2 release and its update_json, the first release with one`() {
+        val rel = Updates.parseRelease(res("github-release-v1.0.2.json"))
+        val man = Updates.parseManifest(res("update-v1.0.2.json"))
+        val s = Updates.parseSums(res("SHA256SUMS-v1.0.2"))
+        assertEquals("v1.0.2", rel.tag)
+        assertEquals(8, rel.assets.size) // 5 APKs, SHA256SUMS, VPN-App.apk.sha256, update.json
+        assertEquals(1064L, Updates.versionCodeFromNotes(rel.notes)) // "App version 1.0.2-o2 (build 1064)"
+        assertEquals("v1.0.2", man.tag)
+        assertEquals(1064L, man.versionCode)
+        assertEquals(s, man.files) // update.json, SHA256SUMS and GitHub's digests all agree
+        s.forEach { (name, sha) -> assertEquals(sha, rel.asset(name)!!.sha256) }
+        // what a v1.0.2 install will see once v1.0.3 exists is exercised by the other tests; here, the published data itself:
+        val older = Updates.decide(rel, man, s, installedCode = 1060, installedCertSha256 = cert, supportedAbis = arm64)
+        assertIs<Updates.Decision.Available>(older)
+        assertEquals("VPN-App-arm64-v8a.apk", older.apk.name)
+        assertEquals("e3fb40c849cb2c0ef2eaf6305d02bfd67170eaf795f33eb6b6308475a9746404", older.sha256)
+        val file = Updates.DownloadedFile(older.sha256, older.apk.size, "io.github.geniusdevam.vpnapp", 1064, listOf(cert))
+        assertNull(Updates.verifyDownload(older, file, "io.github.geniusdevam.vpnapp", 1060, cert))
+        val same = Updates.decide(rel, man, s, 1064, cert, arm64)
+        assertIs<Updates.Decision.UpToDate>(same)
+        assertTrue(!same.installedIsNewer)
+    }
+
     @Test fun `a downloaded file is installed only if every property checks out`() {
         val offer = Updates.decide(release, null, sums, 1048, cert, arm64) as Updates.Decision.Available
         val good = Updates.DownloadedFile(offer.sha256, offer.apk.size, "io.github.geniusdevam.vpnapp", 1056, listOf(cert))
