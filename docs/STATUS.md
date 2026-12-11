@@ -28,7 +28,16 @@ Per device:
   #63 it connected 13 times. Across runs 62-64 every device sees some `AUTH` answers (0-6 per run).
 * Android 13 tablet: **FAIL of the test, not of the app**. Android's "Pixel Launcher isn't responding" dialog covered the home
   screen on a slow boot; there was no crash. The test now clears such dialogs on every screen read (`47dff9c`).
-* Android TV 11: still running when this was written.
+* Android TV 11: **no verdict**. Quick Connect (Japan, 5 s), disconnect and Check for updates passed. The job then logged nothing
+  for 43 minutes after the Best Connect tap and was cancelled at its 50-minute limit, so it never collected the app's log. The
+  test's Best Connect wait counted looks, not minutes, and on this slow image each look could take minutes. It is now limited to
+  25 minutes and logs progress (`docs/CI.md`, section 3). Runs 62, 63 and 65 finished Best Connect on the same image.
+
+Run [#65](https://github.com/GeniusDevam/VPN-App/actions/runs/48860213474) (`69aa38f`, after the release) is fully green. Check for
+updates read the published v1.0.2 release, the first with `update.json`, and said "This build (1065) is newer than the latest
+release (v1.0.2, build 1064)" on all 8 emulators. The Android 13 tablet passed. Quick Connect connected in 5-6 s on six devices.
+The Android 16 phone and the 200%-font phone found no working relay in their chosen country (Japan, India) and connected with Any
+country, so those two are INCONCLUSIVE.
 
 The device jobs do not gate a release.
 

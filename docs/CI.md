@@ -73,6 +73,15 @@ block until the operating system abandons the TCP connection, which commonly tak
 
 **Fixed on `main` (3 December 2026, part of the stability work in `docs/STABILITY.md`):** each speed test now has a 45 s deadline, a
 cancelled or timed-out test closes its connections (which unblocks the stuck write), and "Connect to leader now" is checked every 0.25 s.
+
+**Release run #64 (v1.0.2, 11 December 2026):** the TV job was **cancelled** at its 50-minute limit, 43 minutes after the Best Connect
+tap. The test logged nothing in that time, and because the job was cancelled it never collected the app's log, so the app's side is
+unknown. The test's wait was the likelier cause. It allowed 60 looks without a clock limit, and each look scrolled to the top until
+the screen stopped changing, which it never does while Best Connect runs (up to 15 swipes and screen reads). Every third look also
+scrolled through the whole page. On the slow 32-bit image one look could take minutes. The wait is now limited to 25 minutes
+(`BEST_LIMIT_MIN`), uses light scrolling, and logs what is on screen about every half minute, with addresses masked like the
+published results. When the limit is reached, the job still ends normally with the app's log and an INCONCLUSIVE verdict. Runs 62, 63
+and 65 finished Best Connect on the same image.
 Unit tests cover a test that never ends and finish-now mid-test. It reaches users with the next release; manual test C7 confirms it.
 **Originally proposed:** give each speed test a deadline (for example 60 s) enforced by a watchdog that
 closes the connection, which unblocks a stuck write; treat a timed-out test as a failed candidate; add an engine unit test with a

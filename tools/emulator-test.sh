@@ -34,13 +34,19 @@ dump() {
 
 # The focused window as the window manager reports it (one or two lines).
 front_window() { adb shell dumpsys window 2>/dev/null | tr -d '\r' | grep -E 'mCurrentFocus|mFocusedApp' | sed -E 's/^ +//' | head -2; }
-# Every visible text in the last dump, joined with " | ".
+# Every visible text in the last dump, joined with " | ", for the (public) job log. Addresses and key-like strings are masked the
+# way tools/redact-results.py masks published files.
 screen_texts() {
   python3 - "$OUT/ui.xml" <<'PY'
-import sys,xml.etree.ElementTree as ET
+import re,sys,xml.etree.ElementTree as ET
 try: root=ET.parse(sys.argv[1]).getroot()
 except Exception: print("(no readable screen dump)"); sys.exit(0)
-print(" | ".join(t for t in ((n.get('text') or n.get('content-desc') or '').strip() for n in root.iter('node')) if t)[:2000])
+t=" | ".join(t for t in ((n.get('text') or n.get('content-desc') or '').strip() for n in root.iter('node')) if t)[:2000]
+t=re.sub(r"\b(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}\b", r"\1.\2.x.x", t)
+H=r"[0-9A-Fa-f]{1,4}"  # the same IPv6 pattern as tools/redact-results.py (plain hh:mm:ss times contain no "::" and do not match)
+t=re.sub(rf"(?<![\w:])(?:(?:{H}:){{7}}{H}|(?:{H}:){{1,7}}:(?:{H}(?::{H}){{0,6}})?|::{H}(?::{H}){{0,6}})(?![\w:])", "[ipv6]", t)
+t=re.sub(r"\b[0-9A-Fa-f]{16,}\b|[A-Za-z0-9+/=_-]{40,}", "[data]", t)
+print(t)
 PY
 }
 # Prints "x y" of the first node whose text matches regex $1 (fullmatch), or nothing.
@@ -523,21 +529,29 @@ if [ "$result" = "connected" ]; then
   tb=$(date +%s)
   tap_scrolling id best_connect || hard "no Best Connect button"
   sleep 3
-  bres="timeout"
-  for i in $(seq 1 60); do
-    sleep 10; scroll_top; dump
+  # Best Connect normally takes 2.5-8 minutes. The wait is limited by the clock, not by a number of looks: on the slow 32-bit TV
+  # image each look (a full scroll to the top of a screen that never stops changing, plus a scroll through the page) could take
+  # minutes, so in release run 64 the job reached GitHub's 50-minute limit and was cancelled without a verdict or the app's log.
+  # The limit leaves room inside the job for finish() to collect the log and the verdict.
+  BEST_LIMIT_MIN=${BEST_LIMIT_MIN:-25}
+  bres="timeout"; i=0
+  while [ $(( $(date +%s) - tb )) -lt $((BEST_LIMIT_MIN * 60)) ]; do
+    i=$((i + 1)); sleep 10; scroll_top 3; dump
     if has_text "Best server:"; then bres="done"; break; fi
-    # The home screen is a lazy list: on a small screen at a large font the result banner is below the fold and not on screen.
-    if [ $((i % 3)) -eq 0 ] && seen_scrolling "Best server:"; then bres="done"; break; fi
     if has_text "went wrong"; then bres="failed-app"; break; fi
     if has_text "could not be loaded|no usable servers|No server in|none fit your settings"; then bres="failed-infra"; break; fi
-    [ $((i % 3)) -eq 0 ] && shot "06-best-progress-$i"
+    if [ $((i % 3)) -eq 0 ]; then
+      log "Best Connect still running after $(( $(date +%s) - tb )) s: $(screen_texts | cut -c1-160)"; shot "06-best-progress-$i"
+      # The home screen is a lazy list: on a small screen at a large font the result banner is below the fold and not on screen.
+      if seen_scrolling "Best server:"; then bres="done"; break; fi
+    fi
   done
   log "Best Connect result: $bres"; shot 07-best-result; cp "$OUT/ui.xml" "$OUT/ui-best-result.xml"
   echo "best=$bres" >> "$OUT/result.txt"; echo "best_seconds=$(( $(date +%s) - tb ))" >> "$OUT/result.txt"
   case "$bres" in
     done) ok "Best Connect finished with a named winner" ;;
     failed-app) hard "Best Connect ended in an unhandled-exception banner" ;;
+    timeout) infra "Best Connect did not finish within $BEST_LIMIT_MIN minutes (see app-log.txt for what it was doing)" ;;
     *) infra "Best Connect did not complete ($bres)" ;;
   esac
 fi
