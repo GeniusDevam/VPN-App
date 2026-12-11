@@ -3,9 +3,10 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (7 December 2026), read this first
+## Current state (11 December 2026), read this first
 
-**On `main`, for v1.0.2 (6 December 2026):**
+**v1.0.2 released (11 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.2), verified as described in
+`docs/RELEASE_SIGNING.md`).** It adds:
 * an in-app **Check for updates** (Settings > App). It downloads the release APK for the device and verifies it: checksums, version,
   and the pinned release signing key. It then hands it to Android's installer. Logic in `engine/.../Updates.kt` (7 unit tests), app side in
   `update/Updater.kt`.
@@ -13,7 +14,23 @@ Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested beha
 * releases named after their tag, plus an `update.json` asset.
 
 Every emulator build taps the button. A CI build is newer than the latest release, so the expected answer is "newer than the latest
-release". The download-and-install path can first be exercised on a device from v1.0.2 to v1.0.3 (QA test U7).
+release". The download-and-install path can first be exercised on a device from v1.0.2 to v1.0.3 (QA test U7). v1.0.0 and v1.0.1
+have no button; their users install v1.0.2 over the top once.
+
+Release run [#64](https://github.com/GeniusDevam/VPN-App/actions/runs/48850722201) (tag v1.0.2, commit `7ed6084`): every gating job
+passed, the deployment was approved by the key holder, and the release was published.
+
+Per device:
+* Android 16 phone (the release gate): **PASS**. Quick Connect connected in South Korea in 5 s; Check for updates as expected.
+* Android 6.0, 7.0 and 8.0 phones: **PASS**.
+* Android 10 at 200% font: **INCONCLUSIVE**. No Croatian relay accepted the connection; Any country then connected.
+* Android 16 foldable: **INCONCLUSIVE**. Of 7 attempts, 4 relays answered `AUTH_FAILED` and 3 timed out. On the same commit in run
+  #63 it connected 13 times. Across runs 62-64 every device sees some `AUTH` answers (0-6 per run).
+* Android 13 tablet: **FAIL of the test, not of the app**. Android's "Pixel Launcher isn't responding" dialog covered the home
+  screen on a slow boot; there was no crash. The test now clears such dialogs on every screen read (`47dff9c`).
+* Android TV 11: still running when this was written.
+
+The device jobs do not gate a release.
 
 CI run [#62](https://github.com/GeniusDevam/VPN-App/actions/runs/47909846619) on `3263017` is fully green (18 jobs, the 3 release-only
 jobs skipped):

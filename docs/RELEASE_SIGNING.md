@@ -1,6 +1,6 @@
 # Release signing (finding B1)
 
-## Current status (25 November 2026)
+## Current status (11 December 2026)
 * **Done.** The permanent release key exists (RSA 4096, `CN=VPN App release, O=GeniusDevam`, valid until 2051) and lives only in the
   protected environment `release` (four secrets, plus the public variable `RELEASE_CERT_SHA256`). The GitHub settings below are in
   place, the old leaked-key release (build #17) is deleted, and the default branch is `main`.
@@ -15,6 +15,21 @@
   deployment approved by the key holder, app version 1.0.1056. Checked independently after publication: all five APKs match
   `SHA256SUMS`, the release notes and GitHub's asset digests; each has exactly one signer, certificate `0838262d...998a`; v1 signatures
   verify (`jarsigner`). Run #56 shows "cancelled" only because one non-gating device job (Android 7.0) stalled while installing.
+* **Third release: [v1.0.2](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.2)** (11 December 2026), in-app updates. Tag
+  on commit `7ed6084` (its `main` run #63 was fully green), release run [#64](https://github.com/GeniusDevam/VPN-App/actions/runs/48850722201),
+  deployment approved by the key holder, app version 1.0.2 (build 1064). Checked independently after publication:
+  * all eight files are present and each matches `SHA256SUMS`, `update.json` and GitHub's asset digest;
+  * `update.json` names tag v1.0.2, build 1064 and the pinned certificate;
+  * each of the five APKs has exactly one signer, certificate `0838262d...998a`. Its v1 signature verifies (`jarsigner`). Its v2 and
+    v3 signatures verify: the content digests were recomputed and the signatures checked with the certificate's key, by a separate
+    script. A copy with one byte changed fails that check. Each APK's manifest reads package `io.github.geniusdevam.vpnapp`,
+    versionCode 1064, minSdk 23;
+  * the release is `immutable: true` and carries two attestations: GitHub's release attestation (all eight files) and the build
+    provenance (the five APKs, `ci.yml` at `refs/tags/v1.0.2`, commit `7ed6084`, run #64). Their Sigstore signatures were not
+    re-verified, because the checking machine could not reach Sigstore. `gh attestation verify` does that from any other computer.
+
+  `jarsigner -verify -strict` also lists Java-only remarks that do not apply to Android: self-signed certificate, no timestamp, and
+  the manifest not being the first entry of the file. v1.0.1 shows the same.
 * **Release immutability is on** since v1.0.1 (the release API reports `immutable: true`); v1.0.0, published before it was enabled,
   stays mutable.
 
