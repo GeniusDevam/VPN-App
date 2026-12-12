@@ -3,7 +3,27 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (11 December 2026), read this first
+## Current state (12 December 2026), read this first
+
+**External code review of v1.0.2 (12 December 2026), on `main` for the next release.** Each finding was checked against the code
+before anything was changed.
+
+| Finding | Verdict | Change |
+|---|---|---|
+| Keystore key unusable makes every encrypted write fail | Confirmed: writes failed until the app's data was cleared (lock-screen changes cannot cause it, since the key needs no user authentication) | `SecureVault.write` retries once, then replaces the key and writes again |
+| A cancel or disconnect right after a launch could be skipped | Confirmed, and wider than reported: (a) the engine's status still said "not connected" from before; (b) its `stopVPN()` returns false until its command channel is up; (c) after `AUTH_FAILED` upstream reports "not active" although `auth-retry nointeract` keeps it retrying | `stopEngine` repeats the stop until it is accepted while a launch is settling (6 s), and treats `AUTH_FAILED` as possibly running |
+| A drop in the 1.5 s cipher grace window was ignored | Confirmed: the session opened on a dead tunnel, with no drop for supervision to see | the wait ends on any state change; an engine that stopped fails the attempt; a reconnect in progress is applied to the new session |
+| A refused start cleared the UI of the run that won | Confirmed (an automatic switch racing a tap) | `RunCoordinator.start(onAccepted, body)` shows a run only when it is accepted, before its body starts (unit test) |
+| Automatic switch had no wall-clock watchdog | Confirmed | Quick Connect and the switch share one real-time budget |
+| Session length used the wall clock; callback ran under a lock | Confirmed | elapsed-realtime durations; `onSessionEnded` runs outside the lock |
+| Speed test: stalled transfers and inflated upload | Partly confirmed. The 45 s deadline already bounded the test, but a stalled upload threw away the whole result, and uploads counted bytes entering the phone's send buffer | each phase closes its connections when it ends; upload is sampled like download, without its first second |
+| Updater: API rate limit, double install, orphan sessions, no cancel, lost download | Confirmed (CI hit the rate limit on 3 devices across runs 60, 61 and 66) | reads `update.json` and `SHA256SUMS` through release downloads first, with the API as fallback (2 new unit tests); install guarded; failed sessions abandoned; Cancel button; `.part` files removed; an intact earlier download is reused and verified again |
+| Notification service: late Cancel, dropped last update | Confirmed | stops itself when a Cancel finds no run; a held-back update is shown when the 1 s limit ends |
+| VPN Gate mirrors; dependency locking and CVE scanning | Not bugs; open suggestions | not done (see the maintainer's decision) |
+
+None of the app-side fixes can be exercised on purpose in CI: the emulator test cannot produce a broken Keystore, a cancel inside the
+first moments of a launch, or a relay dropping in a 1.5 s window. CI shows the changes compile, pass Lint and break nothing in the
+normal flows. Testing on a phone is still to do.
 
 **v1.0.2 released (11 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.2), verified as described in
 `docs/RELEASE_SIGNING.md`).** It adds:
