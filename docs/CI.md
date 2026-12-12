@@ -81,7 +81,9 @@ the screen stopped changing, which it never does while Best Connect runs (up to 
 scrolled through the whole page. On the slow 32-bit image one look could take minutes. The wait is now limited to 25 minutes
 (`BEST_LIMIT_MIN`), uses light scrolling, and logs what is on screen about every half minute, with addresses masked like the
 published results. When the limit is reached, the job still ends normally with the app's log and an INCONCLUSIVE verdict. Runs 62, 63
-and 65 finished Best Connect on the same image.
+and 65 finished Best Connect on the same image. Run #66, the first with the new wait, is fully green. The TV finished Best Connect
+after about four minutes and logged progress at 79 s and 218 s ("Testing servers…"). One look still takes about 45 s on that image,
+which is why the limit is set by the clock.
 Unit tests cover a test that never ends and finish-now mid-test. It reaches users with the next release; manual test C7 confirms it.
 **Originally proposed:** give each speed test a deadline (for example 60 s) enforced by a watchdog that
 closes the connection, which unblocks a stuck write; treat a timed-out test as a failed candidate; add an engine unit test with a
