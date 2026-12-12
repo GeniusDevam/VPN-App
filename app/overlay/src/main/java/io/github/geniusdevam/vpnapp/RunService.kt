@@ -18,6 +18,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Keeps the app alive (and shows progress) while Quick/Best Connect is running, even with the screen off. */
@@ -26,6 +27,8 @@ class RunService : Service() {
     private var job: Job? = null
     private var lastText = ""
     private var lastAt = 0L
+    /** A notification update held back by the once-a-second limit; replaced by any newer one. */
+    private var trailing: Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -33,6 +36,9 @@ class RunService : Service() {
         Session.init(application)
         if (intent?.action == ACTION_CANCEL) {
             Session.cancel()
+            // A Cancel tapped just as the run ended can start a fresh copy of this service that has no run to watch: stop it, or it
+            // would linger. (A running copy stops itself once the run is gone.)
+            if (job?.isActive != true) stopSelf(startId)
             return START_NOT_STICKY
         }
         ensureChannel()
@@ -53,17 +59,24 @@ class RunService : Service() {
                     stopSelf()
                     sc.cancel()
                 } else {
+                    // At most one update a second; a change inside that second is shown when it ends (it used to be dropped, which
+                    // could leave a finished phase on screen if nothing changed afterwards).
                     val t = text(r)
-                    val now = android.os.SystemClock.elapsedRealtime()
-                    if (t != lastText && now - lastAt >= 1_000) {
-                        lastText = t
-                        lastAt = now
-                        getSystemService(NotificationManager::class.java).notify(NOTIF_ID, build(t))
+                    trailing?.cancel() // whatever was held back is out of date now
+                    if (t != lastText) {
+                        val wait = 1_000 - (android.os.SystemClock.elapsedRealtime() - lastAt)
+                        if (wait <= 0) show(t) else trailing = sc.launch { delay(wait); show(t) }
                     }
                 }
             }
         }
         return START_NOT_STICKY
+    }
+
+    private fun show(t: String) {
+        lastText = t
+        lastAt = android.os.SystemClock.elapsedRealtime()
+        getSystemService(NotificationManager::class.java).notify(NOTIF_ID, build(t))
     }
 
     override fun onDestroy() {
