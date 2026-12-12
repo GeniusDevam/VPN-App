@@ -104,23 +104,43 @@ class HttpThroughputTester(
             val seconds = ((endMs - rampAt).coerceAtLeast(1)) / 1000.0
             downMbps = if (rampAt > 0) (endBytes - rampBytes) * 8 / 1e6 / seconds else endBytes * 8 / 1e6 / (endMs / 1000.0)
             pinger.cancel()
+            closeAll() // a read blocked on a stalled tunnel would otherwise hold the test for its full read timeout
             workers.awaitAll()
         }
         if (downBytes.get() <= 0) return null
 
         // ---- upload ----
+        // Measured like the download: sampled every 250 ms, ignoring the first second. A write returns as soon as its bytes are in
+        // the phone's send buffer, so at first bytes "go out" far faster than the network carries them; counting from the start
+        // overstated upload speed on slow relays. The phase ends on its own clock: when time is up, the connections are closed, so a
+        // write blocked on a stalled tunnel (which no read timeout covers) cannot hold the test until its overall deadline.
         val upBytes = AtomicLong(0)
         val upMs = limits.maxUpMs
-        val upStart = System.nanoTime()
+        val upCap = (budgetBytes * 0.3).toLong()
+        var upMbps = 0.0
         coroutineScope {
-            (1..2).map {
-                async(Dispatchers.IO) {
-                    uploadLoop(upBytes) { (System.nanoTime() - upStart) / 1_000_000 >= upMs || upBytes.get() >= budgetBytes * 0.3 }
-                }
-            }.awaitAll()
+            val upStop = AtomicBoolean(false)
+            val workers = (1..2).map {
+                async(Dispatchers.IO) { uploadLoop(upBytes) { upStop.get() || upBytes.get() >= upCap } }
+            }
+            val start = System.nanoTime()
+            var rampBytes = 0L
+            var rampAt = 0L
+            var endMs = 0L
+            var endBytes = 0L
+            while (true) {
+                delay(250)
+                endMs = (System.nanoTime() - start) / 1_000_000
+                endBytes = upBytes.get()
+                if (rampAt == 0L && endMs >= UP_RAMP_MS && endMs < upMs) { rampAt = endMs; rampBytes = endBytes }
+                if (endMs >= upMs || endBytes >= upCap) break
+            }
+            upStop.set(true)
+            closeAll()
+            upMbps = if (rampAt > 0 && endMs > rampAt) (endBytes - rampBytes) * 8 / 1e6 / ((endMs - rampAt) / 1000.0)
+            else endBytes * 8 / 1e6 / (endMs.coerceAtLeast(200) / 1000.0)
+            workers.awaitAll()
         }
-        val upSeconds = ((System.nanoTime() - upStart) / 1e9).coerceAtLeast(0.2)
-        val upMbps = upBytes.get() * 8 / 1e6 / upSeconds
 
         if (networkToken != null && networkToken.invoke() != token0) return null // Wi-Fi/cellular switched mid-test: the numbers mean nothing
         val loadedMedian = synchronized(loaded) { median(loaded) } ?: idle
@@ -230,7 +250,11 @@ class HttpThroughputTester(
         return c
     }
 
-    private companion object { const val OVERHEAD = 1.06 }
+    private companion object {
+        const val OVERHEAD = 1.06
+        /** The start of the upload phase that is not measured (the send buffer filling at memory speed). */
+        const val UP_RAMP_MS = 1_000L
+    }
 
     private fun median(v: List<Double>): Double? {
         if (v.isEmpty()) return null
