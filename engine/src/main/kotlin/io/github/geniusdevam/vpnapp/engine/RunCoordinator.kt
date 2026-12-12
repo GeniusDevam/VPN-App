@@ -37,11 +37,21 @@ class RunCoordinator(private val scope: CoroutineScope, private val tunnel: Tunn
 
     val isRunning: Boolean get() = synchronized(lock) { job?.isActive == true }
 
-    /** Starts [body] unless a run is already active. [body] must call [Handle.mayRestore] before restoring anything. */
-    fun start(body: suspend (Handle) -> Unit): Boolean = synchronized(lock) {
+    /**
+     * Starts [body] unless a run is already active. [body] must call [Handle.mayRestore] before restoring anything.
+     *
+     * [onAccepted] runs only if this run is accepted, before [body] can start, and atomically with the decision: use it to show
+     * the run (e.g. set the UI's "running" state). Setting that state before calling [start] let a refused start clear the state
+     * of the run that won (an automatic server switch racing a tap), and setting it after could overwrite a run that already ended.
+     */
+    fun start(body: suspend (Handle) -> Unit): Boolean = start({}, body)
+
+    /** As [start], running [onAccepted] (see above) when the run is accepted. */
+    fun start(onAccepted: () -> Unit, body: suspend (Handle) -> Unit): Boolean = synchronized(lock) {
         if (job?.isActive == true) return false
         val h = Handle(this, ++epoch)
         val wait = tail
+        onAccepted()
         job = scope.launch {
             wait?.join() // a pending disconnect finishes first, so `body` reads the real state
             if (h.mayRestore()) body(h)

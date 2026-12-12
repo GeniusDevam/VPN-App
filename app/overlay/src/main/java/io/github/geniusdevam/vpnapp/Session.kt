@@ -219,9 +219,9 @@ object Session {
 
     private fun start(mode: RunMode, manual: Server? = null, resumeSearch: Boolean = false) {
         if (coordinator.isRunning) return
-        ui.update { it.copy(run = RunUi(mode, System.currentTimeMillis()), banner = null) }
-        RunService.start(app)
-        val started = coordinator.start { h ->
+        // The run is shown only once the coordinator has accepted it (see RunCoordinator.start): a tap that loses to an automatic
+        // switch starting at the same moment must leave the switch's progress alone.
+        val started = coordinator.start({ ui.update { it.copy(run = RunUi(mode, System.currentTimeMillis()), banner = null) } }) { h ->
             val previous = tunnel.state.value.server // read after any pending disconnect has completed
             try {
                 directIpNoVpn = if (previous == null && (mode == RunMode.BEST || mode == RunMode.WORLDWIDE)) {
@@ -254,7 +254,7 @@ object Session {
                 Repo.saveLearning()
             }
         }
-        if (!started) ui.update { it.copy(run = null) }
+        if (started) RunService.start(app) // after the run is shown: the service stops itself when it finds no run
     }
 
     private fun runContext(previous: Server?): RunContext = RunContext(
@@ -296,23 +296,8 @@ object Session {
             catalog, prober(), tunnel, Repo.ledger, Repo.ledger,
             clock = wallClock, cfg = QuickConfig(mode = st.encryption), recorder = Repo.ledger,
         )
-        val t0 = SystemClock.elapsedRealtime()
-        var timedOut = false
-        val outcome = try {
-            coroutineScope {
-                // The engine's own timeout counts coroutine time, which pauses while the CPU sleeps. This watchdog counts
-                // real elapsed time, so "35 seconds" means 35 seconds on the clock even if the screen is off.
-                val job = currentCoroutineContext()[Job]!!
-                val dog = launch {
-                    while (isActive) {
-                        delay(1_000)
-                        if (SystemClock.elapsedRealtime() - t0 > QuickConfig().budgetMs + WATCHDOG_GRACE_MS) { timedOut = true; job.cancel(); break }
-                    }
-                }
-                try { engine.run(st.quickScope, ctx, ::onEvent) } finally { dog.cancel() }
-            }
-        } catch (e: CancellationException) {
-            if (!timedOut) throw e
+        val outcome = withWallClockBudget(QuickConfig().budgetMs + WATCHDOG_GRACE_MS) { engine.run(st.quickScope, ctx, ::onEvent) }
+        if (outcome == null) {
             // Only the teardown is non-cancellable (it can only make the device less connected). Bringing the previous
             // connection back stays cancellable and epoch-guarded, so an explicit disconnect can never be undone by a timeout.
             withContext(NonCancellable) { tunnel.abort() }
@@ -535,9 +520,9 @@ object Session {
             SwitchReason.NOT_RECOVERING -> "${from.id} stopped responding."
             SwitchReason.KEEPS_DROPPING -> "${from.id} kept dropping the connection."
         }
-        ui.update { it.copy(run = RunUi(RunMode.SWITCH, System.currentTimeMillis()), banner = Banner("$why Switching to another server in ${placeName(target)}…", false)) }
-        RunService.start(app)
-        val started = coordinator.start { h ->
+        val started = coordinator.start({
+            ui.update { it.copy(run = RunUi(RunMode.SWITCH, System.currentTimeMillis()), banner = Banner("$why Switching to another server in ${placeName(target)}…", false)) }
+        }) { h ->
             var ok = false
             try {
                 ok = runSwitch(from, target, why)
@@ -559,7 +544,32 @@ object Session {
                 Repo.saveLearning()
             }
         }
-        if (!started) ui.update { it.copy(run = null) }
+        if (started) RunService.start(app) // after the run is shown: the service stops itself when it finds no run
+    }
+
+    /**
+     * Runs [block] within a budget counted in real elapsed time, or returns null when the budget runs out. The engines' own timeouts
+     * count coroutine time, which pauses while the CPU sleeps, so with the screen off "35 seconds" could last much longer; this
+     * watchdog keeps it 35 seconds on the clock. A cancellation from outside is passed on as usual.
+     */
+    private suspend fun <T : Any> withWallClockBudget(budgetMs: Long, block: suspend () -> T): T? {
+        val t0 = SystemClock.elapsedRealtime()
+        val timedOut = java.util.concurrent.atomic.AtomicBoolean(false)
+        return try {
+            coroutineScope {
+                val job = currentCoroutineContext()[Job]!!
+                val dog = launch {
+                    while (isActive) {
+                        delay(1_000)
+                        if (SystemClock.elapsedRealtime() - t0 > budgetMs) { timedOut.set(true); job.cancel(); break }
+                    }
+                }
+                try { block() } finally { dog.cancel() }
+            }
+        } catch (e: CancellationException) {
+            if (!timedOut.get()) throw e
+            null
+        }
     }
 
     private suspend fun runSwitch(from: Server, target: Scope, why: String): Boolean {
@@ -569,7 +579,10 @@ object Session {
             clock = wallClock, cfg = QuickConfig(mode = st.encryption), recorder = Repo.ledger,
         )
         val ctx = runContext(previous = null).copy(avoid = setOf(from.id))
-        return when (val out = engine.run(target, ctx, ::onEvent)) {
+        // Automatic switches mostly happen with the screen off, so they get the same real-time budget as Quick Connect.
+        val out = withWallClockBudget(QuickConfig().budgetMs + WATCHDOG_GRACE_MS) { engine.run(target, ctx, ::onEvent) }
+            ?: QuickOutcome.Failed(FailReason.TIMEOUT, null).also { withContext(NonCancellable) { tunnel.abort() } }
+        return when (out) {
             is QuickOutcome.Connected -> {
                 ui.update { it.copy(banner = Banner("$why Switched to ${Countries.flag(out.server.countryCode)} ${out.server.id} in ${out.elapsedMs / 1000} s.${cipherNote(out.cipher, out.cipherVerified)}", false)) }
                 true

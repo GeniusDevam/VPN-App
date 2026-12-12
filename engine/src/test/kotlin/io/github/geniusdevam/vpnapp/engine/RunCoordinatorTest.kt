@@ -113,6 +113,22 @@ class RunCoordinatorTest {
         assertTrue(c.start(body(rec, null)))
     }
 
+    /**
+     * The UI shows a run through onAccepted. A refused start (an automatic switch racing a tap) must not touch it, and an accepted
+     * one shows its run before its body starts, so the body's own "run ended" always comes last.
+     */
+    @Test fun onAcceptedRunsOnlyForTheAcceptedRunAndBeforeItsBody() = runTest {
+        val (c, rec, _) = setup()
+        val shown = ArrayList<String>()
+        assertTrue(c.start({ shown.add("tap") }) { shown.add("tap body"); rec.connect(next, 10_000); shown.add("tap ended") })
+        assertFalse(c.start({ shown.add("switch") }) { shown.add("switch body") })
+        advanceTimeBy(10_000)
+        assertEquals(listOf("tap", "tap body", "tap ended"), shown)
+        assertTrue(c.start({ shown.add("switch") }) { shown.add("switch body") })
+        advanceTimeBy(1_000)
+        assertEquals(listOf("tap", "tap body", "tap ended", "switch", "switch body"), shown)
+    }
+
     /** Random command streams: after the last disconnect completes, nothing issued earlier may reconnect anything. */
     @Test fun randomInterleavingsNeverReconnectAfterADisconnect() {
         repeat(500) { seed ->
