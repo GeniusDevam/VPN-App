@@ -21,6 +21,11 @@ before anything was changed.
 | Notification service: late Cancel, dropped last update | Confirmed | stops itself when a Cancel finds no run; a held-back update is shown when the 1 s limit ends |
 | VPN Gate mirrors; dependency locking and CVE scanning | Not bugs; open suggestions | not done (see the maintainer's decision) |
 
+CI run [#68](https://github.com/GeniusDevam/VPN-App/actions/runs/49010066903) on `8a2d8a3` (all of the above) is fully green. Every one
+of the 8 emulators passed all 11 checks, with none inconclusive and no crash. The checks include Quick Connect (4-5 s by the app's
+clock), the explicit disconnect staying down for 20 s, Best Connect, and Check for updates. The check's answer does not show whether
+the download links or the API answered.
+
 None of the app-side fixes can be exercised on purpose in CI: the emulator test cannot produce a broken Keystore, a cancel inside the
 first moments of a launch, or a relay dropping in a 1.5 s window. CI shows the changes compile, pass Lint and break nothing in the
 normal flows. Testing on a phone is still to do.
