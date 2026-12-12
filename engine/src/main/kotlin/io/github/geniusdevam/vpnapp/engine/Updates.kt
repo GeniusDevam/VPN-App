@@ -17,6 +17,11 @@ object Updates {
     const val REPO = "GeniusDevam/VPN-App"
     const val LATEST_RELEASE_API = "https://api.github.com/repos/$REPO/releases/latest"
     const val RELEASES_PAGE = "https://github.com/$REPO/releases/latest"
+    /**
+     * The latest release's update.json, through GitHub's release downloads rather than its API. The API allows 60 unauthenticated
+     * requests per hour per address, which people sharing a VPN Gate relay's address (and CI) run into; downloads have no such limit.
+     */
+    const val LATEST_MANIFEST_URL = "https://github.com/$REPO/releases/latest/download/update.json"
     /** SHA-256 of the project's permanent release-signing certificate (README, docs/RELEASE_SIGNING.md). */
     const val RELEASE_CERT_SHA256 = "0838262d4e4d35da8527a5555c90552221b07db3804d17966e273f2fe1e5998a"
     const val UNIVERSAL_APK = "VPN-App.apk"
@@ -60,6 +65,28 @@ object Updates {
         val files = HashMap<String, String>()
         o.optJSONObject("files")?.let { f -> f.keys().forEach { k -> f.getString(k).lowercase().takeIf { HEX64.matches(it) }?.let { files[k] = it } } }
         return Manifest(o.optString("tag").ifEmpty { null }, o.getLong("versionCode"), files)
+    }
+
+    private val TAG_RE = Regex("""^v\d{1,4}\.\d{1,4}\.\d{1,4}$""")
+    private val FILE_RE = Regex("""^[A-Za-z0-9._-]{1,100}$""")
+
+    /** A release file's download address. The tag and name are checked first, since they come from downloaded text. */
+    fun downloadUrl(tag: String, name: String): String {
+        require(TAG_RE.matches(tag)) { "not a release tag" }
+        require(FILE_RE.matches(name) && !name.startsWith(".")) { "not a release file name" }
+        return "https://github.com/$REPO/releases/download/$tag/$name"
+    }
+
+    /**
+     * A release as described by its own update.json, for when GitHub's API is not used (see [LATEST_MANIFEST_URL]). It lacks what only
+     * the API provides: file sizes, GitHub's per-file digests and the notes. Nothing depends on those: the downloaded file must still
+     * match SHA256SUMS and update.json (both required here), carry the announced version, and be signed with the release key.
+     */
+    fun releaseFromManifest(manifest: Manifest): Release {
+        val tag = manifest.tag ?: throw IllegalArgumentException("update.json names no release")
+        val assets = manifest.files.keys.sorted().filter { FILE_RE.matches(it) && !it.startsWith(".") }
+            .map { Asset(it, downloadUrl(tag, it), size = -1, sha256 = null) }
+        return Release(tag, "https://github.com/$REPO/releases/tag/$tag", notes = "", assets = assets)
     }
 
     /** `<sha256>  <file>` lines, as written by sha256sum. */

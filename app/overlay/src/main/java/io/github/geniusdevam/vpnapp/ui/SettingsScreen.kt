@@ -154,7 +154,7 @@ fun SettingsScreen() {
                     "(successes, failures, speed, stability). History for a server is deleted after it has been missing from VPN Gate's list for 7 days of successful refreshes; " +
                     "it is never deleted just for being old. Nothing is uploaded and there is no analytics.\n\n" +
                     "Network contacts: vpngate.net (server list, HTTPS only), the VPN servers themselves, Cloudflare's public speed-test servers during Best Connect and the worldwide search, " +
-                    "and GitHub (api.github.com and its download servers) only when you tap Check for updates. " +
+                    "and GitHub (github.com and its download servers; api.github.com if those fail) only when you tap Check for updates. " +
                     "Every server you probe or connect to sees your IP address.",
                 style = MaterialTheme.typography.bodySmall,
             )

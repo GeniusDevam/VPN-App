@@ -2,6 +2,7 @@ package io.github.geniusdevam.vpnapp.engine
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -93,6 +94,39 @@ class UpdatesTest {
         val same = Updates.decide(rel, man, s, 1064, cert, arm64)
         assertIs<Updates.Decision.UpToDate>(same)
         assertTrue(!same.installedIsNewer)
+    }
+
+    @Test fun `without GitHub's API, update_json and SHA256SUMS alone drive the same offer`() {
+        val man = Updates.parseManifest(res("update-v1.0.2.json"))
+        val s = Updates.parseSums(res("SHA256SUMS-v1.0.2"))
+        val rel = Updates.releaseFromManifest(man)
+        assertEquals("v1.0.2", rel.tag)
+        assertEquals("https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.2", rel.pageUrl)
+        assertEquals(5, rel.assets.size) // the APKs update.json lists
+        val d = Updates.decide(rel, man, s, installedCode = 1060, installedCertSha256 = cert, supportedAbis = arm64)
+        assertIs<Updates.Decision.Available>(d)
+        assertEquals("https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.2/VPN-App-arm64-v8a.apk", d.apk.url)
+        assertEquals("e3fb40c849cb2c0ef2eaf6305d02bfd67170eaf795f33eb6b6308475a9746404", d.sha256)
+        assertEquals(-1L, d.apk.size) // unknown without the API: the checksum covers it
+        val file = Updates.DownloadedFile(d.sha256, 17224953, "io.github.geniusdevam.vpnapp", 1064, listOf(cert))
+        assertNull(Updates.verifyDownload(d, file, "io.github.geniusdevam.vpnapp", 1060, cert))
+        assertNotNull(Updates.verifyDownload(d, file.copy(sha256 = "0".repeat(64)), "io.github.geniusdevam.vpnapp", 1060, cert))
+        // the checksum list is still required, and must agree with update.json
+        assertIs<Updates.Decision.Invalid>(Updates.decide(rel, man, null, 1060, cert, arm64))
+        assertIs<Updates.Decision.Invalid>(Updates.decide(rel, man, s + ("VPN-App-arm64-v8a.apk" to "1".repeat(64)), 1060, cert, arm64))
+        assertIs<Updates.Decision.UpToDate>(Updates.decide(rel, man, s, 1064, cert, arm64))
+    }
+
+    @Test fun `tags and file names from downloaded text never shape a URL they should not`() {
+        val man = Updates.parseManifest(res("update-v1.0.2.json"))
+        for (bad in listOf("v1.0.2/../../evil", "1.0.2", "v1.0", "v1.0.2?x=1", "v1.0.2#", "../v1.0.2", "")) {
+            assertFailsWith<IllegalArgumentException>(bad) { Updates.releaseFromManifest(man.copy(tag = bad)) }
+        }
+        assertFailsWith<IllegalArgumentException> { Updates.releaseFromManifest(man.copy(tag = null)) }
+        val odd = man.copy(files = man.files + mapOf("../x.apk" to "a".repeat(64), "a/b.apk" to "b".repeat(64), ".hidden" to "c".repeat(64)))
+        assertEquals(man.files.keys.sorted(), Updates.releaseFromManifest(odd).assets.map { it.name })
+        assertFailsWith<IllegalArgumentException> { Updates.downloadUrl("v1.0.2", "../SHA256SUMS") }
+        assertEquals("https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.2/SHA256SUMS", Updates.downloadUrl("v1.0.2", Updates.SUMS))
     }
 
     @Test fun `a downloaded file is installed only if every property checks out`() {

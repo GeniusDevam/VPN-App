@@ -135,9 +135,11 @@ deployment of environment `release` when GitHub asks, and check the release note
 
 ## What a release contains
 Every APK (universal and one per processor type), `SHA256SUMS`, `VPN-App.apk.sha256`, a build-provenance attestation, and from
-v1.0.2 on `update.json` (tag, version code, checksums), which the app's "Check for updates" reads. The app verifies every download
-against `SHA256SUMS`, GitHub's asset digest and `update.json` (all must agree) and against the pinned signing certificate before
-Android's installer sees it. From v1.0.2 on, a release is named after its tag ("1.0.2") and keeps an increasing build number.
+v1.0.2 on `update.json` (tag, version code, checksums), which the app's "Check for updates" reads. The app first reads `update.json`
+and `SHA256SUMS` through the release download links, which GitHub does not rate-limit. It falls back to GitHub's API when that fails;
+the API allows 60 requests per hour per address, a limit people sharing a VPN Gate relay's address run into. Every download must
+match `SHA256SUMS` and `update.json`, and GitHub's own asset digest when the API was used (all must agree). It must also carry the
+announced version and the pinned signing certificate before Android's installer sees it. From v1.0.2 on, a release is named after its tag ("1.0.2") and keeps an increasing build number.
 
 ## Cutting a release
 1. Merge to `main` and wait for its CI run to be green (all jobs; see `docs/CI.md` about the macOS job).

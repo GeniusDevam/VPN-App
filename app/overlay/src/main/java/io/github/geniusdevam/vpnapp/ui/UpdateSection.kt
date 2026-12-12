@@ -53,9 +53,19 @@ fun UpdateSection() {
                 Text("Checking for updates…", modifier = status)
             }
             is UpdateState.Downloading -> {
-                val frac = if (st.total > 0) (st.done.toFloat() / st.total).coerceIn(0f, 1f) else 0f
-                Text("Downloading ${st.tag}: ${megabytesOne(st.done)} of ${megabytesOne(st.total)}", modifier = status)
-                LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth())
+                // Without GitHub's API the size is not known in advance: the bar then runs without a fixed end.
+                Text(
+                    if (st.total > 0) "Downloading ${st.tag}: ${megabytesOne(st.done)} of ${megabytesOne(st.total)}"
+                    else "Downloading ${st.tag}: ${megabytesOne(st.done)}",
+                    modifier = status,
+                )
+                if (st.total > 0) {
+                    val frac = (st.done.toFloat() / st.total).coerceIn(0f, 1f)
+                    LinearProgressIndicator(progress = { frac }, modifier = Modifier.fillMaxWidth())
+                } else {
+                    LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                }
+                OutlinedButton(onClick = { Updater.cancel() }, modifier = Modifier.testTag("cancel_update")) { Text("Cancel") }
             }
             UpdateState.Verifying -> Text("Verifying the download (checksum, signing key, version)…", modifier = status)
             is UpdateState.Installing -> Text("Opening Android's installer for ${st.tag}…", modifier = status)

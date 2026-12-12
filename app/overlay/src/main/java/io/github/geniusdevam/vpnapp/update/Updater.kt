@@ -56,6 +56,9 @@ object Updater {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     @Volatile private var job: Job? = null
+    @Volatile private var installJob: Job? = null
+    /** The download in progress, so that [cancel] can interrupt a read that is waiting on the network. */
+    @Volatile private var conn: HttpURLConnection? = null
 
     private class Ready(val file: File, val offer: Updates.Decision.Available)
     @Volatile private var ready: Ready? = null
@@ -76,6 +79,7 @@ object Updater {
             try {
                 checkNow(app)
             } catch (e: CancellationException) {
+                _state.value = UpdateState.Idle // cancelled by the user (see cancel()); the partial download is already deleted
                 throw e
             } catch (e: IOException) {
                 val limited = e.message?.startsWith("GitHub is limiting") == true
@@ -89,24 +93,40 @@ object Updater {
         }
     }
 
+    /** Stops a check or download in progress. The partial file is deleted; nothing is installed. */
+    fun cancel() {
+        val j = job ?: return
+        if (!j.isActive) return
+        j.cancel()
+        conn?.disconnect() // a read waiting on the network would otherwise notice the cancellation only after its timeout
+    }
+
     /** Hands the verified download to Android's installer. Called after the download, and from the UI after installs were allowed. */
     fun install(ctx: Context) {
         val app = ctx.applicationContext
         val r = ready
-        if (r == null || !r.file.exists()) { _state.value = UpdateState.Failed("Nothing to install. Tap Check for updates again."); return }
+        if (r == null || !r.file.exists()) {
+            // The app was closed or restarted since the download (Android may do that while the user allows installs in Settings).
+            // Check again: an intact earlier download is reused and verified again, not downloaded twice.
+            checkAndUpdate(app)
+            return
+        }
         if (Build.VERSION.SDK_INT >= 26 && !app.packageManager.canRequestPackageInstalls()) {
             _state.value = UpdateState.NeedsPermission(r.offer.tag)
             return
         }
-        scope.launch {
+        if (installJob?.isActive == true) return // a second tap while the first is still handing over the file
+        installJob = scope.launch {
+            val installer = app.packageManager.packageInstaller
+            var id = -1
+            var committed = false
             try {
-                val installer = app.packageManager.packageInstaller
                 val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
                 params.setAppPackageName(app.packageName)
                 params.setSize(r.file.length())
                 // Android 12+: once this app has installed itself, later updates may go through without a confirmation.
                 if (Build.VERSION.SDK_INT >= 31) params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
-                val id = installer.createSession(params)
+                id = installer.createSession(params)
                 installer.openSession(id).use { session ->
                     r.file.inputStream().use { input ->
                         session.openWrite("base.apk", 0, r.file.length()).use { out ->
@@ -119,8 +139,11 @@ object Updater {
                     val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
                     _state.value = UpdateState.Installing(r.offer.tag)
                     session.commit(PendingIntent.getBroadcast(app, id, status, flags).intentSender)
+                    committed = true
                 }
             } catch (e: Exception) {
+                // A session that was opened but never committed keeps its staged copy of the APK on the device until it is abandoned.
+                if (id >= 0 && !committed) runCatching { installer.abandonSession(id) }
                 _state.value = UpdateState.Failed("Could not start the installation (${e.javaClass.simpleName}).", Updates.RELEASES_PAGE)
             }
         }
@@ -171,9 +194,13 @@ object Updater {
         _state.value = UpdateState.Checking
         ready = null
         confirm = null
-        val release = Updates.parseRelease(fetchText(Updates.LATEST_RELEASE_API, api = true))
-        val manifest = release.asset(Updates.MANIFEST)?.let { a -> runCatching { Updates.parseManifest(fetchText(a.url)) }.getOrNull() }
-        val sums = release.asset(Updates.SUMS)?.let { a -> Updates.parseSums(fetchText(a.url)) }
+        val (release, manifest, sums) = try {
+            fromDownloads()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            fromApi() // a release without update.json, or the download addresses failed: ask GitHub's API instead
+        }
         val (code, cert) = installed(app)
         when (val d = Updates.decide(release, manifest, sums, code, cert, Build.SUPPORTED_ABIS.toList())) {
             is Updates.Decision.UpToDate -> _state.value = UpdateState.UpToDate(
@@ -190,13 +217,59 @@ object Updater {
         }
     }
 
+    /**
+     * The latest release from its own update.json and SHA256SUMS, through GitHub's release downloads, which have no hourly limit per
+     * address (GitHub's API allows 60 requests an hour, which people sharing a VPN Gate relay's address run into).
+     */
+    private fun fromDownloads(): Triple<Updates.Release, Updates.Manifest?, Map<String, String>?> {
+        val manifest = Updates.parseManifest(fetchText(Updates.LATEST_MANIFEST_URL))
+        val release = Updates.releaseFromManifest(manifest)
+        val sums = Updates.parseSums(fetchText(Updates.downloadUrl(release.tag, Updates.SUMS)))
+        return Triple(release, manifest, sums)
+    }
+
+    /** The latest release through GitHub's API: also covers releases without update.json, and adds GitHub's own file digests. */
+    private fun fromApi(): Triple<Updates.Release, Updates.Manifest?, Map<String, String>?> {
+        val release = Updates.parseRelease(fetchText(Updates.LATEST_RELEASE_API, api = true))
+        val manifest = release.asset(Updates.MANIFEST)?.let { a -> runCatching { Updates.parseManifest(fetchText(a.url)) }.getOrNull() }
+        val sums = release.asset(Updates.SUMS)?.let { a -> Updates.parseSums(fetchText(a.url)) }
+        return Triple(release, manifest, sums)
+    }
+
     private suspend fun download(app: Context, offer: Updates.Decision.Available, installedCode: Long, installedCert: String?) {
         val dir = File(app.cacheDir, "updates").apply { mkdirs() }
-        dir.listFiles()?.forEach { it.delete() } // earlier downloads
+        val apk = File(dir, offer.apk.name)
+        // An intact earlier download of this very file (the app was closed or restarted before it was installed) is reused instead of
+        // downloaded again. It is verified below exactly like a fresh one. Everything else in the folder is an old download: removed.
+        val cached = if (apk.isFile) runCatching { sha256Of(apk) }.getOrNull()?.takeIf { it == offer.sha256 } else null
+        dir.listFiles()?.forEach { if (cached == null || it != apk) it.delete() }
+        val sha = cached ?: fetchApk(offer, dir, apk)
+        _state.value = UpdateState.Verifying
+        val info = archiveInfo(app, apk)
+        val file = Updates.DownloadedFile(
+            sha256 = sha,
+            size = apk.length(),
+            packageName = info?.packageName,
+            versionCode = info?.let { PackageInfoCompat.getLongVersionCode(it) },
+            signerCertSha256 = info?.let { signerCerts(it) } ?: emptyList(),
+        )
+        val problem = Updates.verifyDownload(offer, file, app.packageName, installedCode, installedCert)
+        if (problem != null) {
+            apk.delete()
+            _state.value = UpdateState.Failed(problem, offer.pageUrl)
+            return
+        }
+        ready = Ready(apk, offer)
+        install(app)
+    }
+
+    /** Downloads the offered APK to [apk] (through a ".part" file that is deleted on any failure or cancel) and returns its SHA-256. */
+    private suspend fun fetchApk(offer: Updates.Decision.Available, dir: File, apk: File): String {
         val part = File(dir, offer.apk.name + ".part")
         val md = MessageDigest.getInstance("SHA-256")
         _state.value = UpdateState.Downloading(offer.tag, 0, offer.apk.size)
         val c = open(offer.apk.url, api = false)
+        conn = c
         try {
             if (c.responseCode != 200) throw IOException("HTTP ${c.responseCode}")
             c.inputStream.use { input ->
@@ -216,28 +289,30 @@ object Updater {
                     }
                 }
             }
+            currentCoroutineContext().ensureActive() // a cancel that closed the connection can look like the end of the file
+            if (!part.renameTo(apk)) throw IOException("could not store the download")
+        } catch (e: Throwable) {
+            part.delete()
+            currentCoroutineContext().ensureActive() // cancelled: closing the connection made the read fail; report the cancel, not an error
+            throw e
         } finally {
+            conn = null
             c.disconnect()
         }
-        _state.value = UpdateState.Verifying
-        val apk = File(dir, offer.apk.name)
-        if (!part.renameTo(apk)) throw IOException("could not store the download")
-        val info = archiveInfo(app, apk)
-        val file = Updates.DownloadedFile(
-            sha256 = md.digest().joinToString("") { "%02x".format(it) },
-            size = apk.length(),
-            packageName = info?.packageName,
-            versionCode = info?.let { PackageInfoCompat.getLongVersionCode(it) },
-            signerCertSha256 = info?.let { signerCerts(it) } ?: emptyList(),
-        )
-        val problem = Updates.verifyDownload(offer, file, app.packageName, installedCode, installedCert)
-        if (problem != null) {
-            apk.delete()
-            _state.value = UpdateState.Failed(problem, offer.pageUrl)
-            return
+        return md.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    private fun sha256Of(f: File): String {
+        val md = MessageDigest.getInstance("SHA-256")
+        f.inputStream().use { input ->
+            val buf = ByteArray(64 * 1024)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                md.update(buf, 0, n)
+            }
         }
-        ready = Ready(apk, offer)
-        install(app)
+        return md.digest().joinToString("") { "%02x".format(it) }
     }
 
     private fun cleanup(ctx: Context) {
