@@ -97,6 +97,10 @@ class TunnelManager(
     @Volatile var onSessionEnded: ((server: Server, durationMs: Long, unexpected: Boolean) -> Unit)? = null
     @Volatile private var sessionServer: Server? = null
     @Volatile private var sessionStartedAt = 0L
+    @Volatile private var sessionStartedElapsed = 0L
+
+    /** When the engine was last asked to start (elapsed realtime); see [stopEngine]. */
+    @Volatile private var launchedAt = 0L
 
     private val _link = MutableStateFlow(LinkHealth())
     /** See [LinkHealth]. Updated from the engine's callbacks. */
@@ -133,6 +137,11 @@ class TunnelManager(
             }
             return
         }
+        onLevel(level)
+    }
+
+    /** What a state change means for an open (or persistently retried) session. Not used while a [connect] attempt is pending. */
+    private fun onLevel(level: ConnectionStatus) {
         val now = SystemClock.elapsedRealtime()
         when (level) {
             ConnectionStatus.LEVEL_CONNECTED -> {
@@ -250,12 +259,15 @@ class TunnelManager(
         _state.update { it.copy(server = null, cipher = null, cipherVerified = false, connectedAtMs = null, rxRate = 0, txRate = 0) }
     }
 
-    @Synchronized
     private fun endSession(unexpected: Boolean) {
-        val s = sessionServer ?: return
-        sessionServer = null
-        _link.value = LinkHealth()
-        val dur = System.currentTimeMillis() - sessionStartedAt
+        val (s, dur) = synchronized(this) {
+            val ended = sessionServer ?: return
+            sessionServer = null
+            _link.value = LinkHealth()
+            ended to (SystemClock.elapsedRealtime() - sessionStartedElapsed)
+        }
+        // Outside the lock: the callback records the session (network fingerprint, ledger, a save) and often runs on the engine's
+        // own callback thread, which should not wait on it while holding this object.
         onSessionEnded?.invoke(s, dur, unexpected)
     }
 
@@ -264,7 +276,8 @@ class TunnelManager(
         persistent = null
         currentServerId = server.id
         sessionServer = server
-        sessionStartedAt = System.currentTimeMillis()
+        sessionStartedAt = System.currentTimeMillis() // shown to the user as the time of connection
+        sessionStartedElapsed = SystemClock.elapsedRealtime() // for the session's length, which a clock change must not distort
         _link.value = LinkHealth(server)
         _state.update { it.copy(server = server, cipher = cipher, cipherVerified = cipher != null, connectedAtMs = sessionStartedAt) }
     }
@@ -298,6 +311,7 @@ class TunnelManager(
         clearConnected()
         try {
             ProfileManager.setTemporaryProfile(app, vp)
+            launchedAt = SystemClock.elapsedRealtime()
             VPNLaunchHelper.startOpenVpn(vp, app, "VPN App", true)
             val r = try {
                 withTimeoutOrNull(timeoutMs) { p.deferred.await() }
@@ -323,10 +337,20 @@ class TunnelManager(
             var cipher = r.cipher ?: p.cipher
             if (cipher == null) {
                 val until = SystemClock.elapsedRealtime() + CIPHER_GRACE_MS
-                while (p.cipher == null && SystemClock.elapsedRealtime() < until) delay(50)
+                while (p.cipher == null && _state.value.level == ConnectionStatus.LEVEL_CONNECTED && SystemClock.elapsedRealtime() < until) delay(50)
                 cipher = p.cipher
             }
+            // While this attempt is pending, updateState() does not treat state changes as drops. If the engine stopped in the moment
+            // since it reported "connected", this attempt failed: say so instead of opening a session on a tunnel that is gone.
+            if (_state.value.level == ConnectionStatus.LEVEL_NOTCONNECTED) {
+                stopEngine(launchMayBePending = false) // this engine started and has stopped: no launch left to wait for
+                return ConnectResult.failed(FailureKind.NETWORK, "The connection closed right after it was established")
+            }
             openSession(server, cipher)
+            if (pending === p) pending = null // from here on, state changes are drops of this session
+            // A change that arrived while the attempt was still pending (the relay already restarting the tunnel, or the engine
+            // stopping just now) is applied as it would have been, so supervision sees it.
+            _state.value.level.takeIf { it != ConnectionStatus.LEVEL_CONNECTED }?.let { onLevel(it) }
             return ConnectResult.connected(cipher)
         } catch (e: kotlinx.coroutines.CancellationException) {
             withContext(NonCancellable) { stopEngine() }
@@ -354,6 +378,7 @@ class TunnelManager(
         persistent = Persistent(server, vp.getUUIDString(), SystemClock.elapsedRealtime())
         _link.value = LinkHealth(server, SystemClock.elapsedRealtime(), DropReason.OTHER, 0)
         ProfileManager.setTemporaryProfile(app, vp)
+        launchedAt = SystemClock.elapsedRealtime()
         VPNLaunchHelper.startOpenVpn(vp, app, "VPN App", true)
         return true
     }
@@ -460,14 +485,32 @@ class TunnelManager(
      * before that stopSelf() is killed with it, and Android then crashes the app ("startForegroundService() did not then call
      * startForeground()": CI runs 54 and 57, when Best Connect moved from a timed-out server to the next).
      */
-    private suspend fun stopEngine() {
-        if (!VpnStatus.isVPNActive()) return
+    private suspend fun stopEngine(launchMayBePending: Boolean = true) {
+        val launching = launchMayBePending && SystemClock.elapsedRealtime() - launchedAt < LAUNCH_SETTLE_MS
+        if (!engineMayRun() && !launching) return
         val exited = CompletableDeferred<Unit>().also { engineExited = it }
-        withService { it.stopVPN(false) }
-        withTimeoutOrNull(STOP_WAIT_MS) { exited.await() }
+        // Just after a launch the engine may not have taken the start request yet (its status still says "not connected", from
+        // before), or may not be listening for commands yet (stopVPN() then returns false and does nothing). Either way the start
+        // would go ahead after this stop and bring up a tunnel nothing tracks (a cancel or disconnect right after a tap). So keep
+        // asking until the engine accepts, reports that it stopped, or the launch has had time to settle. Otherwise: one request.
+        val until = if (launching) launchedAt + LAUNCH_SETTLE_MS else 0L
+        var accepted = false
+        while (true) {
+            withService { accepted = it.stopVPN(false) }
+            if (accepted || exited.isCompleted || SystemClock.elapsedRealtime() >= until) break
+            delay(STOP_RETRY_MS)
+        }
+        if (accepted || engineMayRun()) withTimeoutOrNull(STOP_WAIT_MS) { exited.await() }
         delay(STOP_GRACE_MS)
         if (engineExited === exited) engineExited = null
     }
+
+    /**
+     * Whether the engine may still be running. Upstream's isVPNActive() says no after AUTH_FAILED, because by default the engine then
+     * exits; with "auth-retry nointeract" (set for every profile here) it retries instead, and could still connect later. A stop that
+     * trusted isVPNActive() at that moment was skipped, leaving an engine retrying in the background that nothing tracked.
+     */
+    private fun engineMayRun(): Boolean = VpnStatus.isVPNActive() || _state.value.level == ConnectionStatus.LEVEL_AUTH_FAILED
 
     private suspend fun withService(block: (IOpenVPNServiceInternal) -> Unit) {
         withTimeoutOrNull(SERVICE_BIND_TIMEOUT_MS) {
@@ -506,6 +549,9 @@ class TunnelManager(
         private const val PERSISTENT_GRACE_MS = 5_000L
         private const val STOP_WAIT_MS = 4_000L
         private const val STOP_GRACE_MS = 400L
+        /** How long after a launch the engine may still be taking it up (see [stopEngine]), and how often a stop is repeated meanwhile. */
+        private const val LAUNCH_SETTLE_MS = 6_000L
+        private const val STOP_RETRY_MS = 200L
         /** OpenVPN's restart notice, e.g. "SIGUSR1[soft,ping-restart] received, process restarting". */
         private val SIGNAL_RE = Regex("""SIGUSR1\[soft,([a-z_-]+)\]""")
     }
