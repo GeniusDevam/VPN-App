@@ -39,8 +39,7 @@ object SecureVault {
         return File(dir, "$name.bin")
     }
 
-    @Synchronized
-    fun write(ctx: Context, name: String, data: ByteArray) {
+    private fun seal(name: String, data: ByteArray): ByteArray {
         val c = Cipher.getInstance("AES/GCM/NoPadding")
         c.init(Cipher.ENCRYPT_MODE, key())
         c.updateAAD(name.toByteArray())
@@ -50,8 +49,42 @@ object SecureVault {
         out[0] = iv.size.toByte()
         System.arraycopy(iv, 0, out, 1, iv.size)
         System.arraycopy(ct, 0, out, 1 + iv.size, ct.size)
+        return out
+    }
+
+    /**
+     * Encrypts and stores [data]. If the Keystore key cannot be used (some devices lose or corrupt Keystore entries, for example
+     * after a system update), writing would otherwise fail for good and nothing would be saved until the app's data was cleared.
+     * So after a second failed attempt the key is replaced. Files written under the old key were unreadable already (they read as
+     * missing), and this key protects only the app's own settings and history, never anything a user typed in.
+     */
+    @Synchronized
+    fun write(ctx: Context, name: String, data: ByteArray) {
+        val out = try {
+            seal(name, data)
+        } catch (e: Exception) {
+            if (!isKeyFailure(e)) throw e
+            try {
+                seal(name, data) // a passing Keystore hiccup is not a broken key
+            } catch (e2: Exception) {
+                if (!isKeyFailure(e2)) throw e2
+                resetKey()
+                seal(name, data)
+            }
+        }
         // fsync'd temp file + atomic rename: the previous file is never deleted first (finding C7).
         AtomicFiles.replace(file(ctx, name), out)
+    }
+
+    /** Keystore and cipher-setup failures (the key or the Keystore entry), as opposed to I/O problems. */
+    private fun isKeyFailure(e: Exception) = e is java.security.GeneralSecurityException || e is java.security.ProviderException
+
+    private fun resetKey() {
+        try {
+            KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.deleteEntry(ALIAS)
+        } catch (_: Exception) {
+            // If even deleting fails, key() below tries to generate over the broken entry; the write then fails as before.
+        }
     }
 
     /** Null if the file is missing, corrupt, or the key is gone (e.g. after a device reset). */
