@@ -1,0 +1,2 @@
+    versionCode=1069 targetSdk=37
+    versionName=1.0.1069-o2

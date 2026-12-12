@@ -1,0 +1,27 @@
+started=2026-12-12T19:01:50Z
+device=Android 16 (API 36), x86_64, 2208x1840 px = 841x700 dp, font scale 1.0
+update_check=This build (1069) is newer than the latest release (v1.0.2, build 1064).
+cold_start_ms=1139
+quick_scope=🇯🇵 Japan
+quick=connected
+quick_seconds=25
+quick_app_seconds=6
+mem_app_pss_kb=53565
+mem_vpn_pss_kb=
+best=done
+best_seconds=220
+status=PASS
+passed:
+home screen shows both modes
+app picker lists 18 apps without QUERY_ALL_PACKAGES
+Check for updates: This build (1069) is newer than the latest release (v1.0.2, build 1064).
+Quick country picker opens
+picker reports a loaded server list
+choosing a country changed Quick only; Best stayed on its own choice
+country choice persisted across process death (encrypted settings readable)
+Quick Connect connected in 6s by the app's clock (the test saw it 25s after the tap)
+connected server is in the chosen country (Japan)
+explicit disconnect stayed disconnected for 20 s
+Best Connect finished with a named winner
+inconclusive:
+failed:

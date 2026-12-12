@@ -1,0 +1,1385 @@
+12-12 19:00:52.322   377  1112 V installd: DexInv: --- END '/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.vpnapp-RYmLT3mV9Y2GQv8Vzr16Kg==/base.apk' (success) ---
+12-12 19:00:52.432   470   507 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-12 19:00:52.432   470   507 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.android.vending/com.google.android.finsky.packagemanager.impl.PackageMonitorReceiverImpl$RegisteredReceiver
+12-12 19:00:52.432   470   507 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-12 19:00:52.432   470   507 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-12 19:00:52.432   470   507 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-12 19:00:52.432   470   507 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.tv/com.android.tv.receiver.PackageIntentsReceiver
+12-12 19:00:52.433  1117  1117 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.github.geniusdevam.vpnapp. Reason: package android.intent.action.PACKAGE_ADDED
+12-12 19:00:52.438   663   663 D AvrcpMediaPlayerList: Name of package changed: io.github.geniusdevam.vpnapp
+12-12 19:00:52.762   470  1164 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-12 19:00:52.804   470   508 I ActivityManager: Start proc 3267:io.github.geniusdevam.vpnapp/u0a76 for pre-top-activity {io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}
+12-12 19:00:52.878  3267  3267 D nativeloader: classloader namespace configured for unbundled vendor apk. library_path=/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.vpnapp-RYmLT3mV9Y2GQv8Vzr16Kg==/lib/x86:/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.vpnapp-RYmLT3mV9Y2GQv8Vzr16Kg==/base.apk!/lib/x86:/vendor/lib
+12-12 19:00:53.418   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.geniusdevam.vpnapp/1069/io.github.geniusdevam.vpnapp.[data].pb doesn't exist
+12-12 19:00:53.418   470   506 I ActivityTaskManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +654ms
+12-12 19:00:58.400  3267  3474 D ProfileInstaller: Installing profile for io.github.geniusdevam.vpnapp
+12-12 19:01:50.594  1136  4417 I katniss_interactor_UiActionExecutor: Foreground app = io.github.geniusdevam.vpnapp
+12-12 19:01:50.898  1136  4417 I katniss_interactor_UiActionExecutor: Foreground app = io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:02:08.647  4602  4637 I Finsky  : [296] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=90. Missed  in cache (limit 10) : [com.google.android.youtube.tv, com.android.printspooler, com.android.emulator.multidisplay, com.google.android.tv.bugreportsender, android.auto_generated_rro_vendor__, com.android.pacprocessor, com.google.android.backdrop, com.google.android.packageinstaller, io.github.geniusdevam.vpnapp, com.android.systemui.emulation.pixel_2_xl]
+12-12 19:02:08.823  4602  4644 I Finsky  : [303] ItemStore: Not cached: io.github.geniusdevam.vpnapp
+12-12 19:02:09.378  4602  4644 E Finsky  : [303] ItemStore: getItems RPC failed for item io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:02:32.270   470  1164 I ActivityManager: Force stopping io.github.geniusdevam.vpnapp appid=10076 user=0: from pid 5233
+12-12 19:02:32.271   470  1164 I ActivityManager: Killing 3267:io.github.geniusdevam.vpnapp/u0a76 (adj 0): stop io.github.geniusdevam.vpnapp due to from pid 5233
+12-12 19:02:32.271   470  1164 W ActivityTaskManager: Force removing ActivityRecord{bd45ce9 u0 io.github.geniusdevam.vpnapp/.MainActivity t5 f}}: app died, no saved state
+12-12 19:02:34.336   470   810 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-12 19:02:34.365   470   508 I ActivityManager: Start proc 5253:io.github.geniusdevam.vpnapp/u0a76 for pre-top-activity {io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}
+12-12 19:02:34.445  5253  5253 D nativeloader: classloader namespace configured for unbundled vendor apk. library_path=/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.vpnapp-RYmLT3mV9Y2GQv8Vzr16Kg==/lib/x86:/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.vpnapp-RYmLT3mV9Y2GQv8Vzr16Kg==/base.apk!/lib/x86:/vendor/lib
+12-12 19:02:34.965   470   506 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.geniusdevam.vpnapp/1069/io.github.geniusdevam.vpnapp.[data].pb doesn't exist
+12-12 19:02:34.966   470   506 I ActivityTaskManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +620ms
+12-12 19:02:40.340  5253  5283 D ProfileInstaller: Skipping profile installation for io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:02:59.012   470  1301 E AppOps  : java.lang.SecurityException: Specified package io.github.geniusdevam.vpnapp under uid 10025 but it is really 10076
+12-12 19:03:05.747   470  1004 I Vpn     : Switched from [Legacy VPN] to io.github.geniusdevam.vpnapp
+12-12 19:03:05.848  5253  5278 I TetheringManager: registerTetheringEventCallback:io.github.geniusdevam.vpnapp
+12-12 19:03:05.896  5253  5278 D VPNAPP  : phase LOADING_SERVERS 
+12-12 19:03:05.897  5253  5278 D VPNAPP  : phase SCANNING 43
+12-12 19:03:06.016   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|4242|null|10076: granting content://settings/system/notification_sound
+12-12 19:03:06.016   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|4242|null|10076: granting content://settings/system/notification_sound
+12-12 19:03:06.024  5253  5619 D VPNAPP  : probed 0/43
+12-12 19:03:06.607  5253  5641 D VPNAPP  : probed 0/43
+12-12 19:03:07.110  5253  5646 D VPNAPP  : probed 27/43
+12-12 19:03:07.415  5253  5641 D VPNAPP  : probed 28/43
+12-12 19:03:07.415  5253  5641 D VPNAPP  : phase CONNECTING 
+12-12 19:03:07.415  5253  5641 D VPNAPP  : connecting #1
+12-12 19:03:07.480  5253  5641 D VPNAPP  : connect vpn620599894 UDP
+12-12 19:03:07.488   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:03:07.489   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:03:07.501   470   810 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 28eb6515-e422-436c-9a6a-66d82d40b08d
+12-12 19:03:07.504  5669  5669 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:03:07.597  5253  5668 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:03:07.597  5253  5668 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:03:08.597   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:08.599   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:08.609   470  1004 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:08.617   470  1301 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:08.747   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:08.748   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:08.766   470  1301 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:08.771   470  1301 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:08.915  5253  5668 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:03:08.915  5253  5668 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:03:08.916  5253  5668 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:03:08.916  5253  5668 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:03:08.916  5253  5668 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:03:08.916  5253  5668 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:03:08.916  5253  5668 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:03:09.072  5253  5668 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:03:10.265   470  1004 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:10.266   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:10.280   470  1004 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:10.285   470  3184 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:11.052   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:11.053   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:11.102   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:11.102   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:11.113   470  1301 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:11.116   470  1301 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:11.117   470  1336 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:11.119   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:03:11.119   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:11.302   470  1336 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:03:11.304  5253  5668 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:03:11.304  5253  5668 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:03:11.304  5253  5668 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:03:11.305  5253  5649 D VPNAPP  : connect vpn620599894 -> up
+12-12 19:03:11.306   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:11.313   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:03:11.342   470  1336 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:11.353   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:13.351   470  3310 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:03:13.943   470  2446 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:13.943   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:03:13.943   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:03:13.945   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:15.144   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:15.144   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:17.046   470   606 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:17.047   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:20.046   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:20.046   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:22.054   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:22.055   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:24.367   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:24.369   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:26.043   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:26.043   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:28.421   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:28.422   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:30.227   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:30.227   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:32.043   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:32.044   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:34.401   470  1164 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:34.402   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:36.221   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:36.221   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:38.051   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:38.053   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:40.552   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:40.557   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:42.206   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:42.209   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:44.050   470   606 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:44.051   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:46.114   470   606 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:46.116   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:48.047   470   606 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:48.050   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:50.042   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:50.043   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:52.600   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:52.601   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:54.073   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:54.078   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:56.043   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:56.044   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:03:58.882   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:03:58.884   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:00.163   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:00.164   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:02.050   470  1164 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:02.052   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:04.287   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:04.298   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:06.114   470  1164 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:06.114   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:08.043   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:08.044   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:10.124   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:10.145   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:12.080   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:12.081   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:14.042   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:14.043   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:16.265   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:16.265   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:18.389   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:04:18.396   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:04:19.933   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:04:19.935   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:04:19.935   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:04:19.940   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:04:19.956   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:04:19.956   470  3478 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:04:21.968   470  3190 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:06.958   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|4242|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:06.958   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|4242|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:07.051  5253  5635 D VPNAPP  : phase LOADING_SERVERS 
+12-12 19:05:08.609  5253  5635 D VPNAPP  : phase SCANNING 95
+12-12 19:05:08.713  5253  6749 D VPNAPP  : probed 0/95
+12-12 19:05:09.217  5253  6740 D VPNAPP  : probed 16/95
+12-12 19:05:09.721  5253  6749 D VPNAPP  : probed 37/95
+12-12 19:05:10.223  5253  6733 D VPNAPP  : probed 51/95
+12-12 19:05:10.726  5253  6729 D VPNAPP  : probed 56/95
+12-12 19:05:11.229  5253  6746 D VPNAPP  : probed 56/95
+12-12 19:05:11.730  5253  6715 D VPNAPP  : probed 56/95
+12-12 19:05:12.232  5253  6733 D VPNAPP  : probed 67/95
+12-12 19:05:12.734  5253  6744 D VPNAPP  : probed 90/95
+12-12 19:05:13.235  5253  5649 D VPNAPP  : probed 94/95
+12-12 19:05:13.336  5253  5649 D VPNAPP  : probed 95/95
+12-12 19:05:13.336  5253  5649 D VPNAPP  : phase SCANNING refine 48
+12-12 19:05:13.438  5253  6728 D VPNAPP  : probed 0/48
+12-12 19:05:13.940  5253  6721 D VPNAPP  : probed 0/48
+12-12 19:05:14.443  5253  6746 D VPNAPP  : probed 40/48
+12-12 19:05:14.945  5253  6432 D VPNAPP  : probed 46/48
+12-12 19:05:15.447  5253  6702 D VPNAPP  : probed 47/48
+12-12 19:05:15.949  5253  6432 D VPNAPP  : probed 48/48
+12-12 19:05:15.949  5253  6432 D VPNAPP  : probed 48/48
+12-12 19:05:15.950  5253  6432 D VPNAPP  : phase SPEED_TESTING 
+12-12 19:05:15.953  5253  6432 D VPNAPP  : connect vpn974052883 TCP
+12-12 19:05:15.966   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:15.966   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:15.968   470  1338 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut bd05c9c5-1f16-425c-b9c9-b76279435fe6
+12-12 19:05:15.984  6753  6753 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:05:16.022  5253  6752 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:05:16.022  5253  6752 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:05:17.023   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:17.023   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:17.025   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:17.039   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:17.179   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:17.180   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:17.180   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:17.192   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:17.321   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:17.321   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:17.331   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:17.338   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:17.477  5253  6752 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:05:17.478  5253  6752 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:05:17.478  5253  6752 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:05:17.478  5253  6752 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:05:17.478  5253  6752 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:05:17.478  5253  6752 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:05:17.479  5253  6752 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:05:17.628  5253  6752 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:05:18.837   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:18.838   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:18.851   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:18.876   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:19.002   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:19.003   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:19.005   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:19.005   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:19.019   470  1337 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:19.022   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:19.037   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:19.044   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:19.044   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:19.058   470  1968 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:05:19.065  5253  6702 D VPNAPP  : connect vpn974052883 -> up
+12-12 19:05:19.070   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:19.070   470  1968 E NotificationService: Package enqueue rate is 5.212697. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:05:19.071   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:19.072  5253  6752 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:05:19.072  5253  6752 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:05:19.072  5253  6752 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:05:19.083   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:19.104   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:20.049   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:20.049   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:20.049   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:20.049   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:21.122   470  1337 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:22.013   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:22.013   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:24.076   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:24.077   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:26.045   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:26.046   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:28.021   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:28.022   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:30.005   470   496 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:30.005   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:30.468  5253  6746 D VPNAPP  : leaderboard tested=1/10
+12-12 19:05:30.477  5253  6746 D VPNAPP  : connect vpn4ipg247 TCP
+12-12 19:05:30.520   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:30.520   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:05:30.521   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:30.521   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:30.521   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:30.521   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:30.521   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:30.522   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:30.523   470  2126 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut edee0ef9-810d-4d57-99c3-49012e2bf63e
+12-12 19:05:30.524   470  1337 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:30.524   470  1337 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:30.532   470  1337 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:30.556   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:30.557   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:30.571   470   606 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:30.571   470   606 E NotificationService: Package enqueue rate is 5.885441. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:05:30.573   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:30.588   470   496 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:30.604   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:31.526  6906  6906 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:05:31.535  5253  6905 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:05:31.535  5253  6905 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:05:32.535   470  1333 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:32.536   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:32.541   470  1333 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:32.549   470   497 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:32.656   470   497 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:32.656   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:32.663   470  1333 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:32.671   470  1333 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:32.770   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:32.771   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:32.775   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:32.787   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:32.899  5253  6905 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:05:32.900  5253  6905 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:05:32.900  5253  6905 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:05:32.901  5253  6905 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:05:32.901  5253  6905 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:05:32.901  5253  6905 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:05:32.901  5253  6905 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:05:33.021  5253  6905 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:05:34.200   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:34.201   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:34.215   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:34.220   470   497 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:36.222   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.338  5253  6737 D VPNAPP  : connect vpn4ipg247 -> AUTH
+12-12 19:05:39.339   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.340   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.341   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.341   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.341   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.341   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.343   470   497 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.343   470   497 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.344   470   497 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.344   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.345   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.346   470  3847 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.346   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.348   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:39.348   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.348   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:39.348   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.349   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:39.349   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.746  5253  6746 D VPNAPP  : connect vpn620599894 UDP
+12-12 19:05:39.748   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:39.748   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:39.750   470  3184 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut e3842181-358e-45ea-83c9-f43f3f8640db
+12-12 19:05:39.752  6914  6914 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:05:39.757   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.757   470  3184 E NotificationService: Package enqueue rate is 5.1092434. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:05:39.773   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:39.781  5253  6913 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:05:39.781  5253  6913 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:05:39.784   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:39.785   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:39.794   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:40.794   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:40.795   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:40.811   470  3184 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:40.812   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:40.814   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:40.946   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:40.947   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:40.960   470  3184 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:40.960   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:40.966   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:41.109  5253  6913 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:05:41.111  5253  6913 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:05:41.111  5253  6913 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:05:41.111  5253  6913 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:05:41.111  5253  6913 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:05:41.111  5253  6913 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:05:41.111  5253  6913 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:05:42.961   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:44.981   470   497 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:05:54.747  5253  6746 D VPNAPP  : connect vpn620599894 -> timeout after 15000ms
+12-12 19:05:54.751   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:54.752   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:54.761   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:54.761   470  1968 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:55.152  5253  6746 D VPNAPP  : connect vpn736046374 UDP
+12-12 19:05:55.155   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:55.155   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:55.157   470  1968 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 20596287-b468-4b70-bebb-3bbac796ebee
+12-12 19:05:55.166  7110  7110 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:05:55.184  5253  7109 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:05:55.184  5253  7109 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:05:56.179   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:56.179   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:56.198   470  3184 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:56.198   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:56.205   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:56.320   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:56.320   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:56.324   470  3847 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:56.325   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:56.327   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:56.475  5253  7109 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:05:56.476  5253  7109 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:05:56.476  5253  7109 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:05:56.479  5253  7109 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:05:56.479  5253  7109 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:05:56.479  5253  7109 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:05:56.479  5253  7109 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:05:56.623  5253  7109 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:05:57.835   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:57.835   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:57.841   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:57.842   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:57.843   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:58.739  5253  6746 D VPNAPP  : connect vpn736046374 -> AUTH
+12-12 19:05:58.740   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:58.742   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:58.744   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:58.746   470  3847 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:58.746   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:58.749   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:58.750   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:58.751   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:05:58.756   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:58.764   470  3184 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:58.769   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:05:58.770   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:58.772   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:58.772   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:05:58.773   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:05:59.152  5253  6746 D VPNAPP  : connect vpn473388778 TCP
+12-12 19:05:59.155   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:59.155   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:05:59.157   470  3478 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 344e07bf-ee11-4ce5-9be5-25ba331f285b
+12-12 19:05:59.160  7116  7116 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:05:59.173  5253  7115 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:05:59.173  5253  7115 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:06:00.181   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.182   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.198   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:00.200   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:00.201   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:00.344   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.345   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.358   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:00.359   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:00.361   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:00.500   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.501   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.501   470   507 E NotificationService: Package enqueue rate is 5.9317527. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:06:00.508   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:00.508   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:00.512   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:00.657  5253  7115 D VPNAPP  : engine: TLS Error: TLS object -> incoming plaintext read error
+12-12 19:06:00.657  5253  7115 D VPNAPP  : engine: TLS Error: TLS handshake failed
+12-12 19:06:00.659   470  3847 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.660   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.661   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.661   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:00.675   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:00.675   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:00.680   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:00.682   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:00.683   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:00.688   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:02.682   470  3478 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:04.685   470   497 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:06.687   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:11.666   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:11.666   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:11.675   470  3190 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:11.675   470  3190 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:11.831   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:11.832   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:11.845   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:11.854   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:11.986   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:11.987   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:11.998   470  3941 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:12.004   470  3190 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:12.144  5253  7115 D VPNAPP  : engine: TLS Error: TLS object -> incoming plaintext read error
+12-12 19:06:12.144  5253  7115 D VPNAPP  : engine: TLS Error: TLS handshake failed
+12-12 19:06:12.145   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:12.146   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:12.148   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:12.148   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:12.158   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:12.170   470  3190 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:12.172   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:12.173   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:12.173   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:14.154  5253  6746 D VPNAPP  : connect vpn473388778 -> timeout after 15000ms
+12-12 19:06:14.180   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:14.210   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:14.211   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:14.248   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:14.248   470  2759 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:14.619  5253  6737 D VPNAPP  : connect vpn205793870 TCP
+12-12 19:06:14.654   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:14.654   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:14.669   470  1335 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 63ff6e30-f565-4b6c-a364-af5cf7a7df83
+12-12 19:06:14.683  7240  7240 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:06:14.697  5253  7239 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:06:14.698  5253  7239 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:06:15.724   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:15.725   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:15.742   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:15.742   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:15.755   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:15.873   470  1335 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:15.874   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:15.874   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:15.875   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:15.879   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:16.012   470  1335 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:16.012   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:16.029   470  1335 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:16.030   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:16.034   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:16.154  5253  7239 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:06:16.155  5253  7239 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:06:16.155  5253  7239 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:06:16.155  5253  7239 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:06:16.155  5253  7239 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:06:16.155  5253  7239 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:06:16.155  5253  7239 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:06:16.298  5253  7239 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:06:17.555   470  1335 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.556   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.558   470  1335 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:17.558   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:17.561   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:17.702   470  1335 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.704   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.705   470  1335 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.706   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.706   470   507 E NotificationService: Package enqueue rate is 5.7363014. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:06:17.723   470  1335 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:17.724   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:17.726   470   497 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:17.728   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:17.728   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:17.730   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:17.760   470  1335 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:06:17.761  5253  7239 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:06:17.761  5253  7239 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:06:17.761  5253  7239 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:06:17.774  5253  6746 D VPNAPP  : connect vpn205793870 -> up
+12-12 19:06:17.796   470  3537 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.810   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:17.814   470  3537 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:17.814   680   680 W ToastUI : Attempt to hide non-current toast from package io.github.geniusdevam.vpnapp
+12-12 19:06:17.818   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:18.073   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:18.073   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:18.073   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:18.074   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:19.816   470  3190 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:20.692   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:20.694   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:21.820   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:22.309   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:22.314   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:24.127   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:24.127   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:26.029   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:26.030   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:28.093   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:28.095   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:29.875  5253  6724 D VPNAPP  : leaderboard tested=2/10
+12-12 19:06:29.879  5253  6724 D VPNAPP  : connect public-vpn-130 TCP
+12-12 19:06:29.894   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:29.895   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:29.895   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:29.895   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:29.896   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:29.902   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:29.902   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:29.903   470   606 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut c052997d-d02c-436f-8375-3ff738291a53
+12-12 19:06:29.905   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:29.917   470  3190 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:29.917   470  3190 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:29.925   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:29.938   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:29.938   470  3190 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:29.963   470  3190 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:29.986   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:29.986   470   507 E NotificationService: Package enqueue rate is 5.462317. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:06:29.988   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:30.033   470  1054 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:30.907  7452  7452 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:06:30.915  5253  7451 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:06:30.915  5253  7451 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:31.932   470  1054 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:31.934   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:31.950   470  3310 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:31.973   470  3310 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:32.080   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:32.086   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:32.140   470  1326 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:32.229   470  1054 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:32.241   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:32.277   470  3310 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:32.284   470  3310 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:32.286   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:32.286   470  3310 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:32.369  5253  7451 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:06:32.370  5253  7451 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:06:32.371  5253  7451 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:06:32.371  5253  7451 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:06:32.371  5253  7451 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:06:32.371  5253  7451 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:06:32.372  5253  7451 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:06:32.508  5253  7451 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:06:33.533   470  1054 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:33.534   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:33.541   470  1054 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:33.554   470  1054 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:35.573   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:37.036   470  1054 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:37.037   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:37.039   470   496 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:37.040   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:37.047   470  1054 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:37.047   470  1054 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:37.050   470  1054 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:37.051   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:37.051   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:37.088   470  1326 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:06:37.089  5253  7451 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:06:37.090  5253  7451 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:06:37.090  5253  7451 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:06:37.096  5253  6724 D VPNAPP  : connect public-vpn-130 -> up
+12-12 19:06:37.103   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:37.105   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:37.115   470  1326 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:37.149   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:38.052   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:38.053   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:38.053   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:38.053   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:39.121   470  3310 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:40.036   470  1054 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:40.071   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:42.253   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:42.254   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:44.045   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:44.046   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:46.011   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:46.012   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:46.240  5253  6432 D VPNAPP  : connect public-vpn-213 TCP
+12-12 19:06:46.250   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:46.250   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:46.251   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:46.252   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:46.252   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:46.252   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:46.252   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:46.253   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:46.253   470  1326 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 042cad23-bfd7-47d6-998e-20e8f2d87833
+12-12 19:06:46.270   470  1054 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:46.270   470  1054 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:46.280   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:46.284   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:46.284   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:46.285   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:46.285   470  2759 E NotificationService: Package enqueue rate is 5.420326. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:06:46.286   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:46.296   470  1054 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:46.353   470  1337 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:47.257  7647  7647 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:06:47.265  5253  7646 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:06:47.265  5253  7646 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:48.319   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.321   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:48.322   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:48.349   470   497 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.349   470   497 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.477   470   497 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:48.478   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:48.523   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.590   470   497 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.618   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:48.621   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:48.627   470   497 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.757  5253  7646 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:06:48.757  5253  7646 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:06:48.757  5253  7646 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:06:48.758  5253  7646 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:06:48.758   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:48.766  5253  7646 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:06:48.766  5253  7646 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:06:48.766  5253  7646 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:06:48.904  5253  7646 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:06:49.955   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:49.956   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:49.958   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:49.971   470   497 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:50.976   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:50.977   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:50.978   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:50.979   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:51.000   470  3184 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:51.015   470  1335 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:51.025   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:51.027   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:06:51.027   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:51.033   470  3184 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:06:51.034  5253  7646 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:06:51.035  5253  7646 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:06:51.035  5253  7646 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:06:51.038  5253  6432 D VPNAPP  : connect public-vpn-213 -> up
+12-12 19:06:51.038   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:51.039   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:06:51.040   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:51.041   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:51.041   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:06:51.051   470   497 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:51.073   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:51.113   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:06:53.022   470  3184 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:53.023   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:53.066   470  3184 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:55.010   470   810 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:55.012   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:06:57.108   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:57.109   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:59.098   470   496 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:06:59.098   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:01.453   470   496 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:01.454   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:02.878  5253  6716 D VPNAPP  : connect vpn613289729 TCP
+12-12 19:07:02.928   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:02.929   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:02.930   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:02.933   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:02.933   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:02.934   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:02.934   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:02.938   470  3184 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut dfd87774-f9e6-4f4d-afcb-41352c318134
+12-12 19:07:02.934   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:02.955   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:02.955   470  2386 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:02.987   470   810 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:02.989   470   496 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:03.013   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:03.014   470  1301 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:03.023   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:03.028   470  1301 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:03.038   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:03.038   470   496 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:03.945  7833  7833 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:07:03.953  5253  7832 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:07:03.953  5253  7832 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:07:04.955   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:04.956   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:04.958   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:04.972   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:05.121   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:05.121   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:05.125   470  1339 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:05.149   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:05.281   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:05.282   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:05.291   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:05.304   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:05.444  5253  7832 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:07:05.445  5253  7832 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:07:05.445  5253  7832 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:07:05.445  5253  7832 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:07:05.446  5253  7832 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:07:05.446  5253  7832 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:07:05.446  5253  7832 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:07:05.609  5253  7832 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:06.771   470  1968 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:06.772   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:06.775   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:06.782   470  3478 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:06.937   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:06.938   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:06.940   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:06.940   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:06.940   470   507 E NotificationService: Package enqueue rate is 5.725219. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:07:06.953   470  1336 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:06.956   470  1968 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:06.973   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:06.987   470  3478 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:07:06.997  5253  7832 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:07:06.997  5253  7832 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:07:06.997  5253  7832 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:07:07.002  5253  6724 D VPNAPP  : connect vpn613289729 -> up
+12-12 19:07:07.005   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:07.005   470  1339 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:07.006   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:07.006   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:07.032   470  3188 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:07.168   470  3478 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:07.215   470  3188 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:07.216   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:07.216   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:07.217   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:07.392  4602  4644 I Finsky  : [303] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=90. Missed  in cache (limit 10) : [com.google.android.youtube.tv, com.android.printspooler, com.android.emulator.multidisplay, com.google.android.tv.bugreportsender, android.auto_generated_rro_vendor__, com.android.pacprocessor, com.google.android.backdrop, com.google.android.packageinstaller, io.github.geniusdevam.vpnapp, com.android.systemui.emulation.pixel_2_xl]
+12-12 19:07:09.048   470  3188 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:09.103   470  3188 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:09.104   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:11.026   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:11.031   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:13.050   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:13.051   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:15.025   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:15.025   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:17.187   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:17.191   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:18.759  5253  6702 D VPNAPP  : leaderboard tested=3/10
+12-12 19:07:18.764  5253  6702 D VPNAPP  : connect public-vpn-50 TCP
+12-12 19:07:18.788   470  3188 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:18.801   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:18.803   470  3188 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:18.803   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:18.803   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:18.815   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:18.831   470  3188 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:18.831   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:18.832   470  3478 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 9317a9c6-d13a-4b30-af4b-770e4e90d871
+12-12 19:07:18.834   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:18.834   470  3478 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:18.836   470  1339 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:18.865   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:18.865   470  1334 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:18.883   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:18.885   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:18.885   470   507 E NotificationService: Package enqueue rate is 5.6099434. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:07:18.894   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:18.969   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:19.835  7995  7995 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:07:19.846  5253  7994 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:07:19.846  5253  7994 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:20.850   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:20.852   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:20.893   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:20.958   470  1334 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:20.996   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:21.000   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:21.035   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:21.066   470  3478 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:21.141   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:21.143   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:21.168   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:21.189   470  1334 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:21.294  5253  7994 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:07:21.295  5253  7994 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:07:21.296  5253  7994 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:07:21.296  5253  7994 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:07:21.296  5253  7994 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:07:21.296  5253  7994 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:07:21.296  5253  7994 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:07:21.442  5253  7994 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:07:22.580   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:22.581   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:22.591   470  1326 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:22.603   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:23.341   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:23.344   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:23.347   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:23.353   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:23.353   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:23.359   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:23.373   470  1421 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:23.406   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:23.418   470  1421 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:07:23.419  5253  7994 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:07:23.419  5253  7994 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:07:23.419  5253  7994 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:07:23.420  5253  6432 D VPNAPP  : connect public-vpn-50 -> up
+12-12 19:07:23.420   470  1421 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:23.421   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:23.432   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:23.478   470  1421 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:25.040   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:25.041   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:25.041   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:25.042   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:25.448   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:27.022   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:27.022   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:29.148   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:29.149   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:31.085   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:31.086   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:33.028  5253  6432 D VPNAPP  : phase CONFIRMING 
+12-12 19:07:33.030   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:33.031   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:33.034  5253  6432 D VPNAPP  : connect vpn205793870 TCP
+12-12 19:07:33.044   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:33.046   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:33.046   470  3478 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:33.046   470  1336 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:33.046   470  1336 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:33.047   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:33.047   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:33.047   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:33.048   470  2759 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 479b80e0-eb95-4181-a6c4-e66ec7dbd610
+12-12 19:07:33.048   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:33.049   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:33.049   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:33.074   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:33.076   470  1421 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:33.099   470  1421 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:33.099   470  1421 E NotificationService: Package enqueue rate is 7.005183. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:07:33.102   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:33.113   470  3478 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:33.154   470  1421 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:34.052  8114  8114 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:07:34.061  5253  8113 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:07:34.061  5253  8113 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-12 19:07:35.062   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:35.063   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:35.079   470  1326 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:35.090   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:35.208   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:35.213   470  1326 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:35.213   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:35.219   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:35.346   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:35.347   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:35.358   470  1336 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:35.373   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:35.489  5253  8113 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:07:35.490  5253  8113 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:07:35.490  5253  8113 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:07:35.490  5253  8113 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:07:35.490  5253  8113 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:07:35.490  5253  8113 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:07:35.490  5253  8113 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:07:35.634  5253  8113 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:07:36.802   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:36.803   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:36.808   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:36.822   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:36.949   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:36.950   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:36.952   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:36.953   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:36.967   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:36.983   470  2386 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:36.984   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:36.986   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:36.986   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:37.012   470  1336 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:07:37.015  5253  8113 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:07:37.015  5253  8113 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:07:37.015  5253  8113 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:07:37.016  5253  6716 D VPNAPP  : connect vpn205793870 -> up
+12-12 19:07:37.017   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:37.018   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:37.036   470  1336 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:37.046   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:38.029   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:38.029   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:38.029   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:38.029   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:39.041   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:40.045   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:40.046   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:42.128   470  1336 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:42.129   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:44.059   470  2446 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:44.060   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:46.008   470  2446 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:46.029   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:48.018   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:48.019   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:49.907  5253  6737 D VPNAPP  : connect vpn974052883 TCP
+12-12 19:07:49.932   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:49.933   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:49.933   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:49.933   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:49.934   470  3537 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:49.934   470  3453 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:49.934   470  3453 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:49.935   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:49.935   470  3537 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 3fa9626a-6ed4-4539-ab60-0f364e1e7c40
+12-12 19:07:49.935   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:49.935   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:49.936   470  3453 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:49.938   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:49.938   470  3537 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:49.970   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:49.970   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:50.000   470  1968 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:50.052   470  3453 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:50.939  8254  8254 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:07:50.949  5253  8253 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:07:50.949  5253  8253 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:07:51.948   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:51.949   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:51.958   470  1421 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:51.965   470  1421 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:52.103   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:52.104   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:52.108   470  1421 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:52.122   470  3453 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:52.249   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:52.250   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:52.258   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:52.271   470  1334 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:52.401  5253  8253 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:07:52.401  5253  8253 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:07:52.402  5253  8253 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:07:52.402  5253  8253 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:07:52.402  5253  8253 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:07:52.402  5253  8253 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:07:52.402  5253  8253 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:07:52.551  5253  8253 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:07:53.725   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.730   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.732   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:53.739   470  1334 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:53.880   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.880   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.882   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.883   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.883   470   507 E NotificationService: Package enqueue rate is 5.7898974. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:07:53.900   470  3941 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:07:53.900  5253  8253 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:07:53.900  5253  8253 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:07:53.901  5253  8253 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:07:53.902   470  3453 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:53.921   470  1339 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:53.923   470  1339 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:53.926   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:07:53.926   470  1339 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:53.930  5253  6737 D VPNAPP  : connect vpn974052883 -> up
+12-12 19:07:53.934   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.935   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:07:53.956   470  3453 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:54.004   470  3941 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:54.019   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:54.022   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:54.022   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:07:54.023   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:55.975   470  2386 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:07:56.079   470  2386 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:56.080   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:58.285   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:07:58.286   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:00.148   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:00.149   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:02.059   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:02.061   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:04.081   470  3453 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:04.083   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:06.081   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:06.082   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:08.013   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:08.013   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:08.520  5253  6702 D VPNAPP  : connect vpn613289729 TCP
+12-12 19:08:08.532   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:08.532   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:08.533   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:08.534   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:08.534   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:08.535   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:08.535   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:08.536   470  3453 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:08.536   470  3453 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:08.536   470   606 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut a655b779-663a-4ab9-b0f5-4afaae68dd21
+12-12 19:08:08.537   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:08.539   470  3453 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:08.549   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:08:08.549   470  1339 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:08.632   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:08.655   470   606 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:08.655   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:08.655   470   507 E NotificationService: Package enqueue rate is 5.4631295. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:08:08.696   470  1336 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:09.549  8374  8374 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:08:09.559  5253  8373 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:08:09.559  5253  8373 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:10.559   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:10.559   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:10.575   470  1326 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:10.587   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:10.723   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:10.725   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:10.736   470  3941 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:10.745   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:10.879   470  1326 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:10.880   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:10.896   470  1339 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:10.903   470  1326 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:11.040  5253  8373 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:08:11.040  5253  8373 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:08:11.041  5253  8373 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:08:11.041  5253  8373 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:08:11.041  5253  8373 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:08:11.041  5253  8373 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:08:11.041  5253  8373 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:08:11.209  5253  8373 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:08:12.221   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.222   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.235   470  3941 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:12.258   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:12.383   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.384   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.386   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.387   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.392   470  3941 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:12.398   470  3941 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:12.418   470  3941 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:12.419   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:08:12.419   470  3941 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:12.437   470  2759 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:08:12.438  5253  8373 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:08:12.439  5253  8373 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:08:12.439  5253  8373 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:08:12.446  5253  6724 D VPNAPP  : connect vpn613289729 -> up
+12-12 19:08:12.450   470  2759 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.451   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:12.469   470  3941 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:12.533   470  2759 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:13.101   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:13.101   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:13.101   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:13.102   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:14.481   470  3941 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:15.102   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:15.103   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:17.008   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:17.009   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:19.007   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:19.009   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:21.038   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:21.039   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:23.005   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:23.011   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:24.688  5253  6716 D VPNAPP  : leaderboard tested=3/10
+12-12 19:08:24.688  5253  6716 D VPNAPP  : phase CONNECTING 
+12-12 19:08:24.688  5253  6716 D VPNAPP  : connecting #1
+12-12 19:08:24.693  5253  6716 D VPNAPP  : connect vpn205793870 TCP
+12-12 19:08:24.724   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:24.725   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:24.726   470   606 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:24.726   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:24.727   470  1337 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:24.729   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:24.729   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1623130911|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:24.730   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:24.731   470  1334 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 667399e9-6a35-4662-bbc5-7a862d1a23fa
+12-12 19:08:24.733   470  2759 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:24.733   470  2759 W NotificationService: Toast already cancelled. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:24.735   470  3310 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:24.737   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:08:24.737   470  3310 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:24.788   470  3310 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:24.790   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:24.790   470   507 E NotificationService: Package enqueue rate is 5.6487737. Shedding 0|io.github.geniusdevam.vpnapp|1623130911|null|10076. package=io.github.geniusdevam.vpnapp
+12-12 19:08:24.801   470   606 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:24.853   470   606 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:25.737  8463  8463 W linker  : Warning: "/data/app/~~qPbXkz9hZfIhnDBRqVv03A==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-12 19:08:25.745  5253  8462 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 12 2026
+12-12 19:08:25.745  5253  8462 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:26.759   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:26.765   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:26.788   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:26.823   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:26.919   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:26.932   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:26.961   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:26.966   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:27.053   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:27.054   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:27.072   470  1301 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:27.106   470  1301 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:27.199  5253  8462 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-12 19:08:27.199  5253  8462 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-12 19:08:27.200  5253  8462 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-12 19:08:27.200  5253  8462 D VPNAPP  : engine: VERIFY KU OK
+12-12 19:08:27.200  5253  8462 D VPNAPP  : engine: VERIFY EKU OK
+12-12 19:08:27.200  5253  8462 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-12 19:08:27.200  5253  8462 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-12 19:08:27.384  5253  8462 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-12 19:08:28.425   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.426   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.442   470  2126 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.455   470  2126 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.568   470  2126 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.568   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.570   470  1301 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.570   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.584   470  1301 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.590   470  1334 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.595   470  1301 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.599   680   680 W ToastPresenter: Error while attempting to show toast from io.github.geniusdevam.vpnapp
+12-12 19:08:28.599   470  1334 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.604   470  1334 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-12 19:08:28.605  5253  8462 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-12 19:08:28.605  5253  8462 D VPNAPP  : engine: Initialization Sequence Completed
+12-12 19:08:28.605  5253  8462 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-12 19:08:28.612  5253  6746 D VPNAPP  : connect vpn205793870 -> up
+12-12 19:08:28.618   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.625   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10076 added an invalid shortcut
+12-12 19:08:28.690   470  1301 I NotificationService: cancelToast pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:28.766   470  1339 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:29.021   470  1334 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:29.022   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:29.022   470   470 D NotificationService: 0|io.github.geniusdevam.vpnapp|1346787898|null|10076: granting content://settings/system/notification_sound
+12-12 19:08:29.023   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:30.799   470  3941 W NotificationService: Toast already killed. pkg=io.github.geniusdevam.vpnapp token=[masked]
+12-12 19:08:31.485   470   810 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:31.486   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-12 19:08:33.077   470  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:33.078   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:35.029   470  3941 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+12-12 19:08:35.030   470   507 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10076 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
