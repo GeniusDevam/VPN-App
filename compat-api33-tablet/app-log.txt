@@ -1,0 +1,1401 @@
+12-13 15:32:37.791   981   981 D CarrierSvcBindHelper: onPackageAdded: io.github.geniusdevam.vpnapp
+12-13 15:32:37.804   981   981 D CarrierSvcBindHelper: onPackageModified: io.github.geniusdevam.vpnapp
+12-13 15:32:37.830   483  1029 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-13 15:32:37.852   981   981 D ImsResolver: maybeAddedImsService, packageName: io.github.geniusdevam.vpnapp
+12-13 15:32:37.885   483   513 I ActivityManager: Start proc 3681:io.github.geniusdevam.vpnapp/u0a174 for next-top-activity {io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}
+12-13 15:32:37.923   483  1604 D CoreBackPreview: Window{6cdd809 u0 Splash Screen io.github.geniusdevam.vpnapp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9f11c2f, mPriority=0}
+12-13 15:32:38.039   981   981 D ImsResolver: maybeAddedImsService, packageName: io.github.geniusdevam.vpnapp
+12-13 15:32:38.338   483  1647 W BackupTransportManager: Package io.github.geniusdevam.vpnapp enabled setting: 0
+12-13 15:32:38.825  3681  3681 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data]:/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.geniusdevam.vpnapp
+12-13 15:32:38.826  3681  3681 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data]:/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.geniusdevam.vpnapp
+12-13 15:32:38.828  3681  3681 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data]:/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.geniusdevam.vpnapp
+12-13 15:32:38.839  3681  3681 V GraphicsEnvironment: ANGLE Developer option for 'io.github.geniusdevam.vpnapp' set to: 'default'
+12-13 15:32:38.841  3681  3681 V GraphicsEnvironment: ANGLE GameManagerService for io.github.geniusdevam.vpnapp: false
+12-13 15:32:39.090   483  2646 D CoreBackPreview: Window{41d8b8d u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@63c5e90, mPriority=0}
+12-13 15:32:40.010  1287  3001 I BlockstoreStorage: Clearing Blockstore Data for package io.github.geniusdevam.vpnapp [CONTEXT service_id=258 ]
+12-13 15:32:40.111   483   501 I ActivityTaskManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +2s277ms
+12-13 15:32:40.136   483   747 W InputManager-JNI: Input channel object '6cdd809 Splash Screen io.github.geniusdevam.vpnapp (client)' was disposed without first being removed with the input manager!
+12-13 15:32:40.400  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+12-13 15:32:44.485  3681  4026 D ProfileInstaller: Installing profile for io.github.geniusdevam.vpnapp
+12-13 15:32:54.423  1566  1566 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=25, reason=io.github.geniusdevam.vpnapp is added]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:33:23.793   483  3696 D CoreBackPreview: Window{fac378 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@44e8990, mPriority=0}
+12-13 15:33:24.286  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+12-13 15:33:31.022   483  1029 D CoreBackPreview: Window{fac378 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}: Setting back callback null
+12-13 15:33:31.049   483  2926 W InputManager-JNI: Input channel object 'fac378 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 15:33:31.094  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+12-13 15:33:32.640  4910  4910 I HibernationPolicy: gle.android.partnersetup=Thu Jan 01 00:00:00 UTC 1970, com.android.cameraextensions=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wallpaper.nexus=Thu Jan 01 00:00:00 UTC 1970, com.android.localtransport=Sun Dec 13 15:32:19 UTC 2026, com.google.android.apps.nexuslauncher=Sun Dec 13 15:33:04 UTC 2026, com.google.android.nearby.halfsheet=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierdefaultapp=Thu Jan 01 00:00:00 UTC 1970, com.android.theme.font.notoserifsource=Thu Jan 01 00:00:00 UTC 1970, com.android.proxyhandler=Thu Jan 01 00:00:00 UTC 1970, com.google.android.safetycenter.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.display.cutout.emulation.waterfall=Thu Jan 01 00:00:00 UTC 1970, com.android.intentresolver=Thu Jan 01 00:00:00 UTC 1970, com.google.android.connectivity.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.contacts.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.google.android.feedback=Thu Jan 01 00:00:00 UTC 1970, com.google.android.printservice.recommendation=Thu Jan 01 00:00:00 UTC 1970, com.android.managedprovisioning=Sun Dec 13 15:32:22 UTC 2026, com.android.soundpicker=Thu Jan 01 00:00:00 UTC 1970, com.google.android.documentsui=Sun Dec 13 15:32:42 UTC 2026, com.android.systemui.emulation.pixel_3a_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6_pro=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_7_pro=Thu Jan 01 00:00:00 UTC 1970, com.google.mainline.telemetry=Thu Jan 01 00:00:00 UTC 1970, com.google.android.systemui.gxoverlay=Thu Jan 01 00:00:00 UTC 1970, com.android.carrierconfig.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.emulator.multidisplay=Sun Dec 13 15:32:42 UTC 2026, com.android.providers.partnerbookmarks=Thu Jan 01 00:00:00 UTC 1970, com.android.wallpaper.livepicker=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.telephony.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.phone.auto_generated_rro_vendor__=Thu Jan 01 00:00:00 UTC 1970, com.google.mainline.adservices=Thu Jan 01 00:00:00 UTC 1970, com.android.imsserviceentitlement=Thu Jan 01 00:00:00 UTC 1970, com.google.android.sdksetup=Sun Dec 13 15:32:17 UTC 2026, com.android.internal.emulation.pixel_2_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_3_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.internal.emulation.pixel_4_xl=Thu Jan 01 00:00:00 UTC 1970, com.android.storagemanager=Thu Jan 01 00:00:00 UTC 1970, com.android.bookmarkprovider=Thu Jan 01 00:00:00 UTC 1970, com.google.android.overlay.pixelconfigcommon=Thu Jan 01 00:00:00 UTC 1970, com.android.settings=Sun Dec 13 15:33:11 UTC 2026, com.android.systemui.emulation.pixel_3a=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_4a=Thu Jan 01 00:00:00 UTC 1970, com.android.systemui.emulation.pixel_6a=Thu Jan 01 00:00:00 UTC 1970, com.google.android.settings.intelligence=Sun Dec 13 15:33:09 UTC 2026, io.github.geniusdevam.vpnapp=Sun Dec 13 15:32:38 UTC 2026, com.google.android.uwb.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.cts.ctsshim=Thu Jan 01 00:00:00 UTC 1970, com.google.android.wifi.resources=Thu Jan 01 00:00:00 UTC 1970, com.android.remoteprovisioner=Sun Dec 13 15:33:10 UTC 2026, com.google.android.wifi.dialog=Thu Jan 01 00:00:00 UTC 1970, com.android.vpndialogs=Thu Jan 01 00:00:00 UTC 1970, com.google.android.apps.wallpaper=Sun Dec 13 15:32:22 UTC 2026, com.google.android.odad=Thu Jan 01 00:00:00 UTC 1970, com.android.phone=Sun Dec 13 15:32:05 UTC 2026, com.android.shell=Thu Jan 01 00:00:00 UTC 1970, com.android.wallpaperbackup=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.blockednumber=Thu Jan 01 00:00:00 UTC 1970, com.android.settings.auto_generated_rro_product__=Thu Jan 01 00:00:00 UTC 1970, com.android.providers.userdictionary=Thu Jan 01 00:00:00 UTC 1970, com.android.emergency=Sun Dec 13 15:33:04 UTC 2026, com.android.internal.systemui.navbar.gestural=Thu Jan 01 00:00:00 UTC 1970, com.android.location.fuse
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:34:04.807   483   499 D CoreBackPreview: Window{d989092 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@46e9abb, mPriority=0}
+12-13 15:34:05.359  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+12-13 15:34:17.021   483  2179 D CoreBackPreview: Window{d989092 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}: Setting back callback null
+12-13 15:34:17.054   483  1339 W InputManager-JNI: Input channel object 'd989092 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 15:34:17.365  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:34:39.800   483  1048 I ActivityManager: Force stopping io.github.geniusdevam.vpnapp appid=10174 user=0: from pid 7951
+12-13 15:34:39.803   483  1048 I ActivityManager: Killing 3681:io.github.geniusdevam.vpnapp/u0a174 (adj 0): stop io.github.geniusdevam.vpnapp due to from pid 7951
+12-13 15:34:39.816   483  1048 W ActivityTaskManager: Force removing ActivityRecord{edd6d5e u0 io.github.geniusdevam.vpnapp/.MainActivity} t9 f}}: app died, no saved state
+12-13 15:34:39.819   483  1048 W InputManager-JNI: Input channel object '41d8b8d io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 15:34:39.868   483  1962 V ActivityManager: Got obituary of 3681:io.github.geniusdevam.vpnapp
+12-13 15:34:39.880   981   981 D CarrierSvcBindHelper: onHandleForceStop: [io.github.geniusdevam.vpnapp]
+12-13 15:34:41.953   483   557 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-13 15:34:41.999   483   513 I ActivityManager: Start proc 7969:io.github.geniusdevam.vpnapp/u0a174 for next-top-activity {io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}
+12-13 15:34:42.090   483  2926 D CoreBackPreview: Window{616256d u0 Splash Screen io.github.geniusdevam.vpnapp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e6f0233, mPriority=0}
+12-13 15:34:42.162  7969  7969 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data]:/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.geniusdevam.vpnapp
+12-13 15:34:42.170  7969  7969 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data]:/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.geniusdevam.vpnapp
+12-13 15:34:42.413  7969  7969 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data]:/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.vpnapp-z1-77vH3g8ZuJqjpMmPZXw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.geniusdevam.vpnapp
+12-13 15:34:42.522  7969  7969 V GraphicsEnvironment: ANGLE Developer option for 'io.github.geniusdevam.vpnapp' set to: 'default'
+12-13 15:34:42.525  7969  7969 V GraphicsEnvironment: ANGLE GameManagerService for io.github.geniusdevam.vpnapp: false
+12-13 15:34:43.045   483   499 D CoreBackPreview: Window{5d2c181 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5570e67, mPriority=0}
+12-13 15:34:43.764   483   501 I ActivityTaskManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +1s802ms
+12-13 15:34:43.851  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+12-13 15:34:43.854   483  2926 W InputManager-JNI: Input channel object '616256d Splash Screen io.github.geniusdevam.vpnapp (client)' was disposed without first being removed with the input manager!
+12-13 15:34:48.904  7969  8009 D ProfileInstaller: Skipping profile installation for io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:10.351   483  3696 E AppOps  : Bad call made by uid 10082. Package "io.github.geniusdevam.vpnapp" does not belong to uid 10082.
+12-13 15:35:10.359   483  3696 E AppOps  : java.lang.SecurityException: Specified package "io.github.geniusdevam.vpnapp" under uid 10082 but it is not
+12-13 15:35:17.863   483  1962 I Vpn     : Switched from [Legacy VPN] to io.github.geniusdevam.vpnapp
+12-13 15:35:18.439  7969  7992 D VPNAPP  : phase LOADING_SERVERS 
+12-13 15:35:18.440  7969  7992 D VPNAPP  : phase SCANNING 52
+12-13 15:35:18.623  7969  8315 D VPNAPP  : probed 0/52
+12-13 15:35:18.737  1485  1485 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.geniusdevam.vpnapp fieldId=-1 fieldName=null extras=null}, false)
+12-13 15:35:19.155  7969  8271 D VPNAPP  : probed 0/52
+12-13 15:35:19.752  7969  8268 D VPNAPP  : probed 9/52
+12-13 15:35:19.957  7969  8272 D VPNAPP  : probed 35/52
+12-13 15:35:19.960  7969  8272 D VPNAPP  : phase CONNECTING 
+12-13 15:35:19.960  7969  8272 D VPNAPP  : connecting #1
+12-13 15:35:20.100  7969  8272 D VPNAPP  : connect vpn111765377 UDP
+12-13 15:35:20.120   483  1372 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut a7e6b471-d0a8-437f-8682-ebac3a69b38a
+12-13 15:35:20.143  8323  8323 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:35:20.141  8323  8323 W libovpnexec.so: type=1400 audit(0.0:49): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:35:20.141  8323  8323 W libovpnexec.so: type=1400 audit(0.0:50): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:35:20.141  8323  8323 W libovpnexec.so: type=1400 audit(0.0:51): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:35:20.141  8323  8323 W libovpnexec.so: type=1400 audit(0.0:52): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:35:20.212  7969  8322 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:35:20.225  7969  8322 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:35:21.237   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:21.239   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:21.421   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:21.424   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:21.614  7969  8322 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:35:21.614  7969  8322 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:35:21.615  7969  8322 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:35:21.617  7969  8322 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:35:21.617  7969  8322 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:35:21.618  7969  8322 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:35:21.618  7969  8322 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:35:21.823  7969  8322 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:22.914   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:22.937   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:23.752   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:23.756   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:23.772   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:23.776   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:35:23.912   483  1372 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:35:23.914  7969  8322 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:35:23.915  7969  8322 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:35:23.916  7969  8322 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:35:23.917  7969  8288 D VPNAPP  : connect vpn111765377 -> up
+12-13 15:35:23.922   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:23.958   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:35:23.958   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:35:23.971   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:23.977   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:35:23.977   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:35:24.099   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:24.189   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|2147483647|ranker_group|10174|ranker_group
+12-13 15:35:24.191   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:26.728   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:26.729   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:28.119   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:28.121   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:30.678   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:30.679   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:32.012   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:32.013   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:34.067   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:34.068   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:36.010   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:36.011   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:38.736   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:38.737   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:40.168   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:40.169   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:42.194   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:42.195   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:44.469   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:44.471   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:46.157   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:46.158   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:48.988   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:48.989   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:50.611   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:50.613   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:52.066   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:52.069   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:54.337   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:54.339   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:56.620   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:56.622   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:35:58.515   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:35:58.517   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:00.244   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:00.245   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:02.237   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:02.238   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:04.664   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:04.665   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:06.996   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:06.996   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:08.752   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:08.753   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:10.390   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:10.393   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:12.792   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:12.793   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:14.023   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:14.025   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:16.054   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:16.055   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:18.793   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:18.795   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:20.087   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:20.088   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:22.129   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:22.131   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:25.074   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:25.076   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:27.857   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:27.859   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:29.273   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:29.274   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:31.108   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:31.109   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:33.898   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:33.904   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:35.775   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:35.776   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:37.510   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:37.511   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:39.071   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:39.074   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:41.788   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:41.790   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:43.029   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:43.029   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:45.763   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:45.764   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:47.577   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:47.579   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:36:50.156   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:50.157   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:36:50.680   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:36:50.691   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:36:50.932   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:36:50.932   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:37:40.318  7969  8270 D VPNAPP  : phase LOADING_SERVERS 
+12-13 15:37:43.119  7969  8270 D VPNAPP  : phase SCANNING 100
+12-13 15:37:43.227  7969  9289 D VPNAPP  : probed 0/100
+12-13 15:37:43.735  7969  9268 D VPNAPP  : probed 0/100
+12-13 15:37:44.246  7969  9265 D VPNAPP  : probed 41/100
+12-13 15:37:44.757  7969  9292 D VPNAPP  : probed 62/100
+12-13 15:37:45.268  7969  9306 D VPNAPP  : probed 70/100
+12-13 15:37:45.786  7969  9277 D VPNAPP  : probed 70/100
+12-13 15:37:46.295  7969  9277 D VPNAPP  : probed 71/100
+12-13 15:37:46.807  7969  9289 D VPNAPP  : probed 78/100
+12-13 15:37:47.318  7969  9295 D VPNAPP  : probed 97/100
+12-13 15:37:47.828  7969  9272 D VPNAPP  : probed 99/100
+12-13 15:37:47.931  7969  9272 D VPNAPP  : probed 100/100
+12-13 15:37:47.933  7969  9272 D VPNAPP  : phase SCANNING refine 48
+12-13 15:37:48.038  7969  9295 D VPNAPP  : probed 0/48
+12-13 15:37:48.553  7969  9307 D VPNAPP  : probed 0/48
+12-13 15:37:49.067  7969  9273 D VPNAPP  : probed 3/48
+12-13 15:37:49.373  7969  8288 D VPNAPP  : probed 48/48
+12-13 15:37:49.375  7969  8288 D VPNAPP  : phase SPEED_TESTING 
+12-13 15:37:49.380  7969  8288 D VPNAPP  : connect vpn190140048 UDP
+12-13 15:37:49.445   483  2733 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 4ab1acc3-69f9-401f-af2c-55740a9ce9a0
+12-13 15:37:49.499  9311  9311 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:37:49.497  9311  9311 W libovpnexec.so: type=1400 audit(0.0:56): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:37:49.509  9311  9311 W libovpnexec.so: type=1400 audit(0.0:57): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:37:49.509  9311  9311 W libovpnexec.so: type=1400 audit(0.0:58): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:37:49.509  9311  9311 W libovpnexec.so: type=1400 audit(0.0:59): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:37:49.565  7969  9310 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:37:49.566  7969  9310 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:37:50.579   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:50.584   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:50.731   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:50.735   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:50.904  7969  9310 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:37:50.905  7969  9310 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:37:50.907  7969  9310 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:37:50.908  7969  9310 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:37:50.908  7969  9310 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:37:50.908  7969  9310 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:37:50.909  7969  9310 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:37:51.081  7969  9310 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:37:52.258   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:52.259   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:53.073   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:53.082   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:53.085   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:53.085   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:37:53.227   483  2733 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:37:53.235  7969  9310 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:37:53.236  7969  9310 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:37:53.236  7969  9310 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:37:53.247  7969  8288 D VPNAPP  : connect vpn190140048 -> up
+12-13 15:37:53.310   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:37:53.312   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:37:55.034   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:37:55.036   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:37:57.007   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:37:57.009   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:37:59.039   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:37:59.043   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:01.006   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:01.008   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:03.005   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:03.006   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:03.767  7969  9279 D VPNAPP  : leaderboard tested=1/10
+12-13 15:38:03.774  7969  9279 D VPNAPP  : connect vpn326969059 TCP
+12-13 15:38:03.810   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:03.812   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:03.815   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:03.816   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:03.817   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:03.823   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:03.830   483   747 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 2f7e12ad-ea10-444c-9481-087cc3a786eb
+12-13 15:38:03.907   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:03.908   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:04.012   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:38:04.013   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:38:04.851  9438  9438 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:38:04.849  9438  9438 W libovpnexec.so: type=1400 audit(0.0:61): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:04.849  9438  9438 W libovpnexec.so: type=1400 audit(0.0:62): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:04.849  9438  9438 W libovpnexec.so: type=1400 audit(0.0:63): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:04.849  9438  9438 W libovpnexec.so: type=1400 audit(0.0:64): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:04.891  7969  9437 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:38:04.891  7969  9437 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:05.882   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:05.885   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:06.066   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:06.067   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:15.361   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:15.362   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:16.396   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:16.398   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:16.596   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:16.600   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:18.791  7969  9279 D VPNAPP  : connect vpn326969059 -> timeout after 15000ms
+12-13 15:38:18.803   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:18.804   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:19.004   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:38:19.005   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:38:19.210  7969  9279 D VPNAPP  : connect vpn978476277 TCP
+12-13 15:38:19.285   483  1962 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 04a9cf9c-9461-42d6-8a6b-0b07e231f640
+12-13 15:38:19.300  9471  9471 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:38:19.297  9471  9471 W libovpnexec.so: type=1400 audit(0.0:65): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:19.329  9471  9471 W libovpnexec.so: type=1400 audit(0.0:66): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:19.362  7969  9470 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:38:19.365  7969  9470 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:38:19.329  9471  9471 W libovpnexec.so: type=1400 audit(0.0:67): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:19.329  9471  9471 W libovpnexec.so: type=1400 audit(0.0:68): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:20.384   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:20.386   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:20.530   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:20.531   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:30.237   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:30.238   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:31.257   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:31.258   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:31.412   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:31.412   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:34.215  7969  9279 D VPNAPP  : connect vpn978476277 -> timeout after 15000ms
+12-13 15:38:34.225   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:34.226   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:34.426   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:38:34.426   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:38:34.630  7969  9279 D VPNAPP  : connect vpn933086634 TCP
+12-13 15:38:34.639   483  1612 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 85721468-dafb-45c8-bf2c-76deeabf0395
+12-13 15:38:34.644  9556  9556 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:38:34.641  9556  9556 W libovpnexec.so: type=1400 audit(0.0:69): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:34.641  9556  9556 W libovpnexec.so: type=1400 audit(0.0:70): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:34.641  9556  9556 W libovpnexec.so: type=1400 audit(0.0:71): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:34.686   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:34.687   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:34.641  9556  9556 W libovpnexec.so: type=1400 audit(0.0:72): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:38:34.793  7969  9555 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:38:34.794  7969  9555 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:38:35.748   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:35.750   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:35.930   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:35.931   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:36.440   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:36.444   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:36.607  7969  9555 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:38:36.608  7969  9555 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:38:36.608  7969  9555 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:38:36.609  7969  9555 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:38:36.609  7969  9555 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:38:36.609  7969  9555 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:38:36.610  7969  9555 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:38:36.776  7969  9555 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:38:37.809   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:37.812   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:38.100   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:38.121   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:38.156   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:38.158   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:38:38.290   483  2758 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:38:38.291  7969  9555 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:38:38.291  7969  9555 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:38:38.291  7969  9555 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:38:38.294  7969  9293 D VPNAPP  : connect vpn933086634 -> up
+12-13 15:38:38.375   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:38.427   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:40.527   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:40.529   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:42.175   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:42.177   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:44.870   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:44.872   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:46.605   483  1526 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:46.607   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:48.679   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:48.680   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:50.011   483  1029 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:50.014   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:52.150   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:52.152   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:54.776   483  2556 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:54.777   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:56.043   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:56.051   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:38:58.234   483  2556 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:38:58.241   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:01.035   483  1526 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:01.037   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:03.412   483  1526 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:03.413   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:05.020   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:05.022   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:07.988   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:07.990   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:09.157   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:09.158   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:11.061   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:11.062   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:13.065   483  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:13.084   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:15.005   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:15.037   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:17.009   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:17.012   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:18.115  7969  9293 D VPNAPP  : leaderboard tested=2/10
+12-13 15:39:18.122  7969  9293 D VPNAPP  : connect vpn421481264 TCP
+12-13 15:39:18.150   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:18.152   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:18.154   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:18.155   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:18.163   483  1526 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:18.174   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:18.177   483  1048 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 84ad2528-e15c-4b73-ae67-01eb8ee3762f
+12-13 15:39:18.376   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:39:18.377   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:39:18.397   483  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:18.496   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:19.207  9939  9939 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:39:19.205  9939  9939 W libovpnexec.so: type=1400 audit(0.0:76): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:19.205  9939  9939 W libovpnexec.so: type=1400 audit(0.0:77): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:19.308   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:19.205  9939  9939 W libovpnexec.so: type=1400 audit(0.0:78): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:19.205  9939  9939 W libovpnexec.so: type=1400 audit(0.0:79): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:19.332   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:19.350  7969  9938 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:39:19.350  7969  9938 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:39:20.361   483  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:20.365   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:20.578   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:20.582   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:30.031   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:30.032   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:31.047   483  1601 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:31.049   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:31.223   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:31.224   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:33.134  7969  9296 D VPNAPP  : connect vpn421481264 -> timeout after 15000ms
+12-13 15:39:33.141   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:33.143   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:33.343   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:39:33.344   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:39:33.547  7969  9296 D VPNAPP  : connect vpn313091159 TCP
+12-13 15:39:33.553   483   871 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 6702edd9-a134-4520-8ac7-8cfd241377c8
+12-13 15:39:33.557 10188 10188 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:39:33.553 10188 10188 W libovpnexec.so: type=1400 audit(0.0:80): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:33.553 10188 10188 W libovpnexec.so: type=1400 audit(0.0:81): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:33.553 10188 10188 W libovpnexec.so: type=1400 audit(0.0:82): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:33.604  7969 10187 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:39:33.605  7969 10187 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:39:33.553 10188 10188 W libovpnexec.so: type=1400 audit(0.0:83): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:34.606   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:34.607   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:34.785   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:34.786   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:35.292   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:35.293   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:35.466  7969 10187 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:39:35.466  7969 10187 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:39:35.467  7969 10187 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:39:35.467  7969 10187 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:39:35.467  7969 10187 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:39:35.467  7969 10187 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:39:35.467  7969 10187 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:39:35.637  7969 10187 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:36.808   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:36.817   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:37.029   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:37.030   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:37.063   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:37.064   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:37.394   483  1372 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:39:37.415  7969 10187 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:39:37.440  7969 10187 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:39:37.442  7969 10187 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:39:37.447  7969  9293 D VPNAPP  : connect vpn313091159 -> up
+12-13 15:39:37.448   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:37.466   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:39.066   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:39.067   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:41.006   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:41.010   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:43.006   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:43.007   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:45.029   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:45.030   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:46.401  7969  9265 D VPNAPP  : leaderboard tested=3/10
+12-13 15:39:46.443  7969  9265 D VPNAPP  : connect public-vpn-165 TCP
+12-13 15:39:46.532   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:46.538   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:46.551   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:46.553   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:46.576   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:46.582   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:46.586   483   912 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 554ecf9a-edb6-4f36-b4a2-ee1536f9589b
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:46.743   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:39:46.745   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:39:46.747   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:46.751   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:47.605 10323 10323 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:39:47.601 10323 10323 W libovpnexec.so: type=1400 audit(0.0:85): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:47.609 10323 10323 W libovpnexec.so: type=1400 audit(0.0:86): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:47.609 10323 10323 W libovpnexec.so: type=1400 audit(0.0:87): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:47.609 10323 10323 W libovpnexec.so: type=1400 audit(0.0:88): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:39:47.646  7969 10322 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:39:47.647  7969 10322 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:39:48.643   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:48.644   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:48.811   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:48.814   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:49.306   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:49.308   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:49.516  7969 10322 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:39:49.516  7969 10322 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:39:49.516  7969 10322 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:39:49.517  7969 10322 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:39:49.517  7969 10322 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:39:49.517  7969 10322 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:39:49.517  7969 10322 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:39:49.651  7969 10322 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:50.731   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:50.732   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:51.709   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:51.718   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:51.725   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:51.734   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:39:51.793   483   875 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:39:51.795  7969 10322 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:39:51.795  7969 10322 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:39:51.795  7969 10322 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:39:51.796  7969  9265 D VPNAPP  : connect public-vpn-165 -> up
+12-13 15:39:51.889   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:51.940   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:39:51.941   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:39:51.988   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:53.134   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:53.141   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:55.153   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:55.159   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:57.011   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:57.013   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:39:59.034   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:39:59.035   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:01.020   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:01.021   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:03.016   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:03.033   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:03.181  7969  9293 D VPNAPP  : leaderboard tested=4/10
+12-13 15:40:03.197  7969  9293 D VPNAPP  : connect public-vpn-47 TCP
+12-13 15:40:03.238   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:03.248   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:03.291   483  1526 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:03.315   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:03.320   483  1029 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:03.331   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:03.338   483  1372 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut a421ef92-1f81-4c85-a75a-eebd37cdbcfb
+12-13 15:40:03.402   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:03.407   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:03.454   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:40:03.454   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:40:04.364 10481 10481 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:40:04.361 10481 10481 W libovpnexec.so: type=1400 audit(0.0:90): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:04.361 10481 10481 W libovpnexec.so: type=1400 audit(0.0:91): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:04.361 10481 10481 W libovpnexec.so: type=1400 audit(0.0:92): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:04.393  7969 10480 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:40:04.361 10481 10481 W libovpnexec.so: type=1400 audit(0.0:93): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:04.398  7969 10480 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:40:05.392   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:05.393   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:05.557   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:05.564   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:06.053   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:06.054   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:06.223  7969 10480 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:40:06.223  7969 10480 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:40:06.223  7969 10480 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:40:06.224  7969 10480 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:40:06.224  7969 10480 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:40:06.224  7969 10480 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:40:06.224  7969 10480 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:40:06.380  7969 10480 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:40:07.452   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:07.454   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.165  7969  8288 D VPNAPP  : connect public-vpn-47 -> AUTH
+12-13 15:40:13.168   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.169   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.170   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.172   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.173   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.174   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.194   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.195   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.370   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.371   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.371   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.373   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.374   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.375   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.395   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.395   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:13.600  7969  9293 D VPNAPP  : connect opengw TCP
+12-13 15:40:13.608   483  2557 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut b2591d01-c4b3-4178-a122-631c1a588ced
+12-13 15:40:13.612 10485 10485 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:40:13.609 10485 10485 W libovpnexec.so: type=1400 audit(0.0:94): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:13.632   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.637  7969 10484 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:40:13.637  7969 10484 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:40:13.638   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:13.609 10485 10485 W libovpnexec.so: type=1400 audit(0.0:95): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:13.609 10485 10485 W libovpnexec.so: type=1400 audit(0.0:96): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:13.609 10485 10485 W libovpnexec.so: type=1400 audit(0.0:97): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:14.659   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:14.660   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:14.831   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:14.836   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:15.331   483   871 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:15.338   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:15.504  7969 10484 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:40:15.505  7969 10484 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:40:15.505  7969 10484 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:40:15.505  7969 10484 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:40:15.505  7969 10484 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:40:15.505  7969 10484 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:40:15.506  7969 10484 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:40:15.670  7969 10484 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:16.690   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:16.692   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:16.905   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:16.907   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:16.946   483  1601 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:16.947   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:17.128   483  1604 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:40:17.131  7969 10484 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:40:17.132  7969 10484 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:40:17.132  7969 10484 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:40:17.136  7969  8288 D VPNAPP  : connect opengw -> up
+12-13 15:40:17.158   483   753 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:17.188   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:17.203   483  2758 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:17.204   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:19.008   483   753 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:19.013   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:21.494   483   753 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:21.495   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:23.122   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:23.124   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:25.053   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:25.055   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:27.011   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:27.013   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:29.007   483  2083 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:29.010   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:31.038   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:31.043   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:33.012   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:33.016   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:35.010   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:35.013   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:36.756  7969  9279 D VPNAPP  : leaderboard tested=5/10
+12-13 15:40:36.779  7969  9279 D VPNAPP  : connect public-vpn-145 TCP
+12-13 15:40:36.916   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:36.919   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:36.936   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:36.939   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:36.948   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:36.991   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:36.992   483   747 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut c8a30056-bd4d-400b-a3fe-3e4236aaf7fd
+12-13 15:40:37.122   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:40:37.126   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:40:37.140   483   912 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:37.163   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:38.034 10644 10644 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:40:38.033 10644 10644 W libovpnexec.so: type=1400 audit(0.0:99): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:38.052  7969 10643 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:40:38.053  7969 10643 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:40:38.033 10644 10644 W libovpnexec.so: type=1400 audit(0.0:100): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:38.033 10644 10644 W libovpnexec.so: type=1400 audit(0.0:101): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:38.033 10644 10644 W libovpnexec.so: type=1400 audit(0.0:102): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:39.061   483  2556 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:39.062   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:39.230   483  2556 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:39.231   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:39.727   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:39.728   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:39.893  7969 10643 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:40:39.894  7969 10643 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:40:39.894  7969 10643 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:40:39.895  7969 10643 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:40:39.895  7969 10643 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:40:39.895  7969 10643 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:40:39.895  7969 10643 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:40:40.052  7969 10643 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:40:41.121   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:41.123   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:43.517   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:43.518   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:43.520   483  1526 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:43.520   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:43.576   483  3696 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:40:43.578  7969 10643 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:40:43.579  7969 10643 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:40:43.580  7969 10643 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:40:43.582  7969  9296 D VPNAPP  : connect public-vpn-145 -> up
+12-13 15:40:43.583   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:43.592   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:43.718   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:43.724   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:43.724   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:43.724   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:40:44.116   483  1029 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:44.117   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:46.136   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:46.138   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:40:48.018   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:48.019   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:50.009   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:50.011   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:52.006   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:52.008   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:54.062   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:54.064   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:56.041   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:56.044   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:56.454  7969  9275 D VPNAPP  : leaderboard tested=6/10
+12-13 15:40:56.454  7969  9275 D VPNAPP  : phase CONFIRMING 
+12-13 15:40:56.460  7969  9275 D VPNAPP  : connect opengw TCP
+12-13 15:40:56.479   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:56.481   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:40:56.486   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:56.488   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:56.491   483  1962 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 73e48878-0b1b-421a-a29f-cb0379494213
+12-13 15:40:56.508   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:56.508   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:56.746   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:40:56.752   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:40:56.765   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:56.782   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:57.529 10752 10752 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:40:57.529 10752 10752 W libovpnexec.so: type=1400 audit(0.0:104): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:57.529 10752 10752 W libovpnexec.so: type=1400 audit(0.0:105): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:57.529 10752 10752 W libovpnexec.so: type=1400 audit(0.0:106): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:57.529 10752 10752 W libovpnexec.so: type=1400 audit(0.0:107): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:40:57.563  7969 10751 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:40:57.563  7969 10751 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:40:58.559   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:58.561   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:58.726   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:58.727   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:58.888   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:58.890   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:40:59.066  7969 10751 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:40:59.080  7969 10751 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:40:59.080  7969 10751 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:40:59.080  7969 10751 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:40:59.080  7969 10751 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:40:59.087  7969 10751 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:40:59.087  7969 10751 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:40:59.271  7969 10751 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:41:00.337   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:00.338   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:00.745   483   557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:00.747   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:00.756   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:00.757   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:00.818   483  2557 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:41:00.831  7969 10751 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:41:00.835  7969 10751 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:41:00.835  7969 10751 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:00.859  7969  9279 D VPNAPP  : connect opengw -> up
+12-13 15:41:00.913   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:00.933   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:00.975   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:00.978   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:00.978   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:00.978   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:01.090   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:01.092   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:03.095   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:03.096   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:05.012   483  1029 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:05.016   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:07.010   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:07.012   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:09.080   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:09.082   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:11.007   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:11.008   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:13.028   483  1029 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:13.052   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:15.030   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:15.039   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:16.765  7969  9259 D VPNAPP  : connect vpn933086634 TCP
+12-13 15:41:16.787   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:16.789   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:16.790   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:16.796   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:16.796   483  2733 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:16.814   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:16.832   483  2733 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 6ddf7a54-f981-4568-9a26-41ee23f17f86
+12-13 15:41:16.922   483  2179 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:16.923   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:16.988   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:17.025   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:17.870 10938 10938 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:41:17.869 10938 10938 W libovpnexec.so: type=1400 audit(0.0:109): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:17.893  7969 10937 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:41:17.893  7969 10937 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:41:17.869 10938 10938 W libovpnexec.so: type=1400 audit(0.0:110): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:17.869 10938 10938 W libovpnexec.so: type=1400 audit(0.0:111): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:17.869 10938 10938 W libovpnexec.so: type=1400 audit(0.0:112): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:18.912   483   753 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:18.913   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:19.107   483   753 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:19.108   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:19.606   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:19.607   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:19.778  7969 10937 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:41:19.779  7969 10937 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:41:19.779  7969 10937 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:41:19.779  7969 10937 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:41:19.780  7969 10937 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:41:19.780  7969 10937 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:41:19.780  7969 10937 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:19.947  7969 10937 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:41:21.008   483  2179 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:21.010   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:21.200   483  2179 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:21.205   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:21.212   483  2179 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:21.219   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:21.244   483   753 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:41:21.246  7969 10937 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:41:21.259  7969 10937 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:41:21.262  7969 10937 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:41:21.269  7969  9259 D VPNAPP  : connect vpn933086634 -> up
+12-13 15:41:21.291   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:21.359   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:21.425   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:21.426   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:21.489   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:21.514   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:23.026   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:23.027   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:25.035   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:25.037   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:27.036   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:27.040   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:29.030   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:29.032   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:31.055   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:31.058   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:33.075   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:33.087   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:33.192  7969  9279 D VPNAPP  : connect vpn313091159 TCP
+12-13 15:41:33.234   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:33.235   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:33.238   483  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:33.239   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:33.242   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:33.244   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:33.252   483  1339 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut ed2c57af-ad7c-45e0-a2be-c1352fc7dee9
+12-13 15:41:33.282   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:33.289   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:33.406   483  1339 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:33.409   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:33.437   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:33.437   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:34.269 11116 11116 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:41:34.269 11116 11116 W libovpnexec.so: type=1400 audit(0.0:114): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:34.269 11116 11116 W libovpnexec.so: type=1400 audit(0.0:115): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:34.269 11116 11116 W libovpnexec.so: type=1400 audit(0.0:116): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:34.306  7969 11115 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:41:34.269 11116 11116 W libovpnexec.so: type=1400 audit(0.0:117): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:34.308  7969 11115 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:35.316   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:35.318   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:35.494   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:35.495   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:35.991   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:35.993   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:36.172  7969 11115 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:41:36.249  7969 11115 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:41:36.250  7969 11115 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:41:36.250  7969 11115 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:41:36.251  7969 11115 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:41:36.252  7969 11115 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:41:36.259  7969 11115 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:41:36.458  7969 11115 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:41:37.646   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:37.648   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:37.827   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:37.828   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:37.830   483   747 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:37.831   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:37.861   483   753 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:41:37.864  7969 11115 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:41:37.864  7969 11115 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:41:37.864  7969 11115 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:41:37.884  7969  9275 D VPNAPP  : connect vpn313091159 -> up
+12-13 15:41:37.910   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:37.919   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:38.013   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:38.022   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+12-13 15:41:38.031   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:38.031   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:38.032   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:38.032   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+[line removed: may contain key material or credentials]
+12-13 15:41:40.821   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:40.822   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:42.138   483  2926 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:42.145   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:44.110   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:44.111   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:46.110   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:46.112   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:48.004   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:48.006   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:50.016   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:50.021   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:52.033   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:52.035   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:52.551  7969  9259 D VPNAPP  : leaderboard tested=6/10
+12-13 15:41:52.557  7969  9259 D VPNAPP  : connect opengw TCP
+12-13 15:41:52.574   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:52.576   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:52.578   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:52.579   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:52.585   483   498 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:52.586   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:52.593   483   557 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 1d63058c-ba36-40b4-a0d7-8813ec36f47c
+12-13 15:41:52.651   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:52.677   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:52.792   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:52.792   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:41:53.600 11314 11314 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:41:53.597 11314 11314 W libovpnexec.so: type=1400 audit(0.0:119): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:53.597 11314 11314 W libovpnexec.so: type=1400 audit(0.0:120): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:53.597 11314 11314 W libovpnexec.so: type=1400 audit(0.0:121): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:53.597 11314 11314 W libovpnexec.so: type=1400 audit(0.0:122): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:41:53.641  7969 11313 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:41:53.641  7969 11313 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:54.634   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:54.635   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:54.806   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:54.809   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:55.303   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:55.304   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:55.467  7969 11313 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:41:55.467  7969 11313 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:41:55.468  7969 11313 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:41:55.468  7969 11313 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:41:55.469  7969 11313 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:41:55.469  7969 11313 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:41:55.469  7969 11313 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:41:55.631  7969 11313 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:41:56.692   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:56.697   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:56.965   483  2083 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:56.968   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:56.979   483  2083 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:56.997   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:41:57.090   483  3696 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:41:57.116  7969 11313 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:41:57.117  7969 11313 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:41:57.117  7969 11313 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:41:57.122  7969  9265 D VPNAPP  : connect opengw -> up
+12-13 15:41:57.133   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:57.135   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:57.140   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:57.141   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:57.166   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:57.169   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:57.242   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:57.243   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:41:59.241   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:41:59.242   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:01.077   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:01.080   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:03.087   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:03.091   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:05.009   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:05.010   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:07.149   483   499 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:07.158   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:09.010   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:09.013   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:11.060   483  2089 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:11.062   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:13.008   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:13.012   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:13.565  7969  8288 D VPNAPP  : connect vpn313091159 TCP
+12-13 15:42:13.602   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:13.607   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:13.628   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:13.655   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:13.657   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:13.661   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:13.677   483  1372 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut ae31a275-d183-4691-99d0-2f56db4d4fad
+12-13 15:42:13.777   483  1340 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:13.781   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:13.804   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:42:13.810   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:42:14.707 11495 11495 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:42:14.705 11495 11495 W libovpnexec.so: type=1400 audit(0.0:124): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:14.705 11495 11495 W libovpnexec.so: type=1400 audit(0.0:125): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:14.730  7969 11494 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:42:14.731  7969 11494 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:42:14.705 11495 11495 W libovpnexec.so: type=1400 audit(0.0:126): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:14.705 11495 11495 W libovpnexec.so: type=1400 audit(0.0:127): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:15.754   483  1048 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:15.754   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:15.928   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:15.930   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:16.439   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:16.442   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:16.612  7969 11494 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:42:16.612  7969 11494 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:42:16.613  7969 11494 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:42:16.613  7969 11494 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:42:16.614  7969 11494 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:42:16.614  7969 11494 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:42:16.614  7969 11494 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:42:16.783  7969 11494 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:42:17.926   483   753 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:17.929   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:18.112   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:18.114   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:18.117   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:18.118   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:18.172   483  1604 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:42:18.179  7969 11494 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:42:18.181  7969 11494 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:42:18.181  7969 11494 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:42:18.184  7969  8288 D VPNAPP  : connect vpn313091159 -> up
+12-13 15:42:18.198   483  2432 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:18.247   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:18.318   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:18.318   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:18.318   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:18.318   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:20.054   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:20.055   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:22.140   483   875 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:22.143   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:24.119   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:24.120   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:26.006   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:26.009   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:28.369   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:28.370   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:30.016   483  2083 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:30.017   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:30.169  7969  9275 D VPNAPP  : connect vpn190140048 UDP
+12-13 15:42:30.191   483   882 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:30.192   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:30.197   483  2646 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:30.202   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:30.211   483  1604 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:30.212   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:30.218   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:42:30.219   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:42:30.231   483  1604 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 45f0158c-b4d4-457f-8461-a7838562e7c6
+12-13 15:42:30.329   483  3696 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:30.341   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:30.392   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:42:30.393   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10174
+12-13 15:42:31.243 11624 11624 W linker  : Warning: "/data/app/~~reigwNFuITs8R2by9F3tJg==/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-13 15:42:31.241 11624 11624 W libovpnexec.so: type=1400 audit(0.0:129): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:31.249 11624 11624 W libovpnexec.so: type=1400 audit(0.0:130): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:31.249 11624 11624 W libovpnexec.so: type=1400 audit(0.0:131): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:31.275  7969 11623 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 13 2026
+12-13 15:42:31.276  7969 11623 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-13 15:42:31.249 11624 11624 W libovpnexec.so: type=1400 audit(0.0:132): avc: denied { search } for name="tests" dev="dm-34" ino=65540 scontext=u:r:untrusted_app:s0:c174,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.geniusdevam.vpnapp
+12-13 15:42:32.269   483  2556 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:32.270   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:32.435   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:32.436   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:32.604  7969 11623 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-13 15:42:32.604  7969 11623 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-13 15:42:32.604  7969 11623 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-13 15:42:32.605  7969 11623 D VPNAPP  : engine: VERIFY KU OK
+12-13 15:42:32.605  7969 11623 D VPNAPP  : engine: VERIFY EKU OK
+12-13 15:42:32.605  7969 11623 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-13 15:42:32.605  7969 11623 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-13 15:42:32.772  7969 11623 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-13 15:42:33.944   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:33.945   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:34.124   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:34.125   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:34.132   483  1962 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:34.135   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1623130911|null|10174 added an invalid shortcut
+12-13 15:42:34.164   483  1962 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-13 15:42:34.168  7969 11623 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-13 15:42:34.169  7969 11623 D VPNAPP  : engine: Initialization Sequence Completed
+12-13 15:42:34.169  7969 11623 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-13 15:42:34.186  7969  8288 D VPNAPP  : connect vpn190140048 -> up
+12-13 15:42:34.188   483  2557 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:34.190   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:34.327   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:34.332   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:34.334   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:34.336   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10174
+12-13 15:42:35.018   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:35.020   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:37.090   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:37.095   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:39.045   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:39.047   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:41.013   483  1658 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:41.014   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:42.760  7969  8270 D VPNAPP  : leaderboard tested=6/10
+12-13 15:42:42.762  7969  8270 D VPNAPP  : phase CONNECTING 
+12-13 15:42:42.968   483   483 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|4242|null|10174
+12-13 15:42:43.119   483  1372 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:43.120   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:45.362   483  1612 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:45.366   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:47.783   483   871 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:47.785   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:49.135   483   871 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:49.140   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-13 15:42:51.707   483   871 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut
+12-13 15:42:51.710   483   512 W NotificationService: notification 0|io.github.geniusdevam.vpnapp|1346787898|null|10174 added an invalid shortcut

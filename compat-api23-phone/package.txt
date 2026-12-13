@@ -1,0 +1,2 @@
+    versionCode=1070 targetSdk=37
+    versionName=1.0.1070-o2

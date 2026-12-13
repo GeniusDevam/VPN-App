@@ -1,0 +1,29 @@
+started=2026-12-13T15:32:10Z
+device=Android 10 (API 29), x86_64, 480x800 px = 320x533 dp, font scale 2.0
+update_check=This build (1070) is newer than the latest release (v1.0.2, build 1064).
+cold_start_ms=680
+quick_scope=🇮🇳 India
+quick=failed-infra
+quick_seconds=18
+quick_any=connected
+quick_any_seconds=16
+mem_app_pss_kb=62584
+mem_vpn_pss_kb=
+best=done
+best_seconds=267
+status=INCONCLUSIVE
+passed:
+home screen shows both modes
+app picker lists 17 apps without QUERY_ALL_PACKAGES
+Check for updates: This build (1070) is newer than the latest release (v1.0.2, build 1064).
+Quick country picker opens
+picker reports a loaded server list
+choosing a country changed Quick only; Best stayed on its own choice
+country choice persisted across process death (encrypted settings readable)
+failure message names the chosen country
+Quick Connect connected with Any country in 11s by the app's clock, 16s by the test's (the chosen country had no working relay)
+explicit disconnect stayed disconnected for 20 s
+Best Connect finished with a named winner
+inconclusive:
+Quick Connect failed honestly: No server in India accepted the connection. Try again, pick another country, or run Best Connect.
+failed:
