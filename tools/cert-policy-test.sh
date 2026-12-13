@@ -37,7 +37,15 @@ mkdir -p prof
 for c in good badcn badeku badca; do
   { printf 'client\ndev tun\nproto udp\nremote 203.0.114.7 1194\ncipher AES-128-CBC\nauth SHA1\nresolv-retry infinite\nnobind\nauth-user-pass\n<ca>\n'; cat root.pem; printf '</ca>\n'; } > "prof/$c.profile"
 done
-( cd "$ROOT/engine" && gradle -q --console=plain sanitizeCli --args="$W/prof 203.0.114.7 $FP" ) >/dev/null 2>&1 || { echo "sanitizer CLI failed"; exit 2; }
+# This step failed now and then (CI runs 63 and 67) and passed on a re-run, without saying why: its output was discarded. Gradle runs
+# as root here, without the runner's warm cache, so a passing network error while it fetches dependencies is the likely cause. Retry,
+# and show Gradle's own words if it still fails.
+sanitized=""
+for attempt in 1 2 3; do
+  if ( cd "$ROOT/engine" && gradle -q --console=plain sanitizeCli --args="$W/prof 203.0.114.7 $FP" ) > "$W/sanitize.log" 2>&1; then sanitized=yes; break; fi
+  echo "sanitizer CLI attempt $attempt failed"; sleep $((attempt * 15))
+done
+[ -n "$sanitized" ] || { echo "sanitizer CLI failed; last lines:"; tail -25 "$W/sanitize.log"; exit 2; }
 ls prof | tr '\n' ' '; echo
 grep -q "^remote-cert-tls server$" prof/good.sanitized && grep -q "^verify-x509-name opengw.net name$" prof/good.sanitized \
   && ok "sanitized profile carries remote-cert-tls server + verify-x509-name opengw.net name" || bad "policy lines missing from sanitized profile"
