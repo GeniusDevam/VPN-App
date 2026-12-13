@@ -515,12 +515,30 @@ fi
 # ---- explicit disconnect must stay disconnected (B5, live) ----------------------------------------------------------
 if [ "$result" = "connected" ]; then
   log "explicit disconnect"
-  tap_scrolling id disconnect || hard "no Disconnect button while connected"
-  sleep 3; scroll_top; dump
-  if has_text "Not connected"; then
-    sleep 20; scroll_top; dump
-    if has_text "Not connected"; then ok "explicit disconnect stayed disconnected for 20 s"; else hard "VPN came back after an explicit disconnect"; fi
-  else hard "UI did not show 'Not connected' after Disconnect"; fi
+  # A live relay can drop the tunnel at any moment. The app then reconnects ("Connecting…", with a Stop button), or after 20 s
+  # switches to another server ("Working…", with Cancel switch); neither shows Disconnect. Run 67 failed here although the app
+  # switched to another relay in 6 s. So wait (up to 90 s) until it is connected again; a relay that never comes back is the
+  # volunteers', not the app's (INCONCLUSIVE). A missing Disconnect button while the screen says Connected is still a FAIL.
+  up=""
+  for _ in $(seq 1 9); do
+    scroll_top 3; dump
+    if has_text "^.{0,2}\s?Connected$"; then up=yes; break; fi
+    log "not connected right now ($(text_id status_headline)); waiting for the app to reconnect or switch"
+    sleep 10
+  done
+  if [ -z "$up" ]; then
+    infra "the tunnel dropped before the disconnect test and was not back within 90 s ($(text_id status_headline))"
+  elif tap_scrolling id disconnect; then
+    sleep 3; scroll_top; dump
+    if has_text "Not connected"; then
+      sleep 20; scroll_top; dump
+      if has_text "Not connected"; then ok "explicit disconnect stayed disconnected for 20 s"; else hard "VPN came back after an explicit disconnect"; fi
+    else hard "UI did not show 'Not connected' after Disconnect"; fi
+  else
+    scroll_top; dump # it may have dropped again between the look and the tap
+    if has_text "^.{0,2}\s?Connected$"; then hard "no Disconnect button while connected"
+    else infra "the tunnel dropped again during the disconnect test ($(text_id status_headline))"; fi
+  fi
 fi
 
 # ---- Best Connect: its own country choice (Any) ---------------------------------------------------------------------
