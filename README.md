@@ -10,14 +10,17 @@ Servers are the free, volunteer-run relays of the [VPN Gate](https://www.vpngate
 
 ## Install on your phone
 
-**Current release: [v1.0.2](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.2)** (11 December 2026): in-app updates
-(**Settings > App > Check for updates**) and an open-source licences screen. v1.0.1 (3 December) brought the connection-stability
-work: faster reconnects, automatic switch to another server, servers that drop are avoided ([docs/STABILITY.md](docs/STABILITY.md)).
-Signed with the project's permanent signing key, like every release since v1.0.0.
+**Current release: [v1.0.3](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3)** (21 December 2026): fixes from an external
+code review (connection start and stop, automatic server switch, encrypted storage, speed test). It also includes a Best Connect fix: a
+speed test that stalls can no longer hold up the run. And it brings a sturdier Check for updates: no hourly limit, a Cancel button,
+and no second download after a restart ([docs/STATUS.md](docs/STATUS.md)). v1.0.2 (11 December) added in-app updates; v1.0.1
+(3 December) the connection-stability work ([docs/STABILITY.md](docs/STABILITY.md)). Signed with the project's permanent signing
+key, like every release since v1.0.0.
 
 1. On your Android phone, open this link: **[Download VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/latest/download/VPN-App.apk)**
-   (always the newest release; this exact version: [v1.0.2/VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.2/VPN-App.apk)).
-   Already have v1.0.0 or v1.0.1? Install this over it; nothing to uninstall.
+   (always the newest release; this exact version: [v1.0.3/VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.3/VPN-App.apk)).
+   Already have an earlier version? On v1.0.2, use Settings > App > Check for updates; on v1.0.0 or v1.0.1, install this over it.
+   Nothing to uninstall.
 2. When the download finishes, tap **Open**.
 3. If Android asks, allow your browser to **install unknown apps** (one-time switch), go back, and tap **Install**.
 4. Open **VPN App**, read the short privacy notice, and tap **Quick Connect**. Android shows a one-time "Connection request" for VPN access: tap **OK**.
@@ -40,16 +43,16 @@ to download: it contains all four processor types. Each release also lists four 
 
 ## Verify the download (recommended)
 
-| File (v1.0.2) | SHA-256 |
+| File (v1.0.3) | SHA-256 |
 |---|---|
-| `VPN-App.apk` | `51165d5a67086ef78adf163c0c3ea374edb93701a674c35df873b204495651e9` |
-| `VPN-App-arm64-v8a.apk` | `e3fb40c849cb2c0ef2eaf6305d02bfd67170eaf795f33eb6b6308475a9746404` |
-| `VPN-App-armeabi-v7a.apk` | `f53469a67c6e6ffed239779b206eb821b1029ee5b5263c1a0f9dfcadefd69964` |
-| `VPN-App-x86.apk` | `14a77c82c9564a713a07e91d52f21ed68e3fa83fd585e2c1b5a3c7c0957f84c9` |
-| `VPN-App-x86_64.apk` | `8fe9257e6b628b93fb21231a738d93c9d3216c4038b66f213d72369260aa93ac` |
+| `VPN-App.apk` | `6e6abc43d579dd99c43d18ad4f4c124aecfa18115f17a1212426e37bef0cd090` |
+| `VPN-App-arm64-v8a.apk` | `68e7c5db6ef16afc11fdbf3922471b869bb9da6605f868962bc4c9c01d7aef2e` |
+| `VPN-App-armeabi-v7a.apk` | `f3fde14112e5274bd59867b0041a6f282568be7f1129c6ad756213ffac178277` |
+| `VPN-App-x86.apk` | `33dba1cf32b246b727c6ae54128039e4a3d7f318ee8f2c8955bacb24d35f53a3` |
+| `VPN-App-x86_64.apk` | `27395b5ffb350e01ecbcd008e79b08da0fbc1fd3fc55e24ce5b7906088786b78` |
 
-v1.0.2 is an immutable release: GitHub does not allow its files to be changed after publication. (Checksums of v1.0.0 and v1.0.1
-are in their release notes and `SHA256SUMS` files.)
+v1.0.3 is an immutable release: GitHub does not allow its files to be changed after publication. (Checksums of earlier releases are
+in their release notes and `SHA256SUMS` files.)
 
 Every release also lists these in `SHA256SUMS` and in its release notes. Three independent checks, on a computer:
 
@@ -81,7 +84,7 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 - **Privacy is limited by the servers**, not by the app (see above).
 - **Speed tests** use Cloudflare's public speed-test endpoints and use data (about 30 MB per server tested on Wi-Fi; far less on mobile data; figures are estimates). Their availability and terms can change.
 - **Not included yet:** home-screen widget, app shortcuts, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.
-- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 159 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
+- **Android layer is verified by CI only** (the development machine has no Android SDK). The engine has 160 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
 
 ## Device support
 

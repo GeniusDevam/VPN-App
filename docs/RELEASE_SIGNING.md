@@ -30,6 +30,17 @@
 
   `jarsigner -verify -strict` also lists Java-only remarks that do not apply to Android: self-signed certificate, no timestamp, and
   the manifest not being the first entry of the file. v1.0.1 shows the same.
+* **Fourth release: [v1.0.3](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3)** (21 December 2026), fixes from the
+  external review and the Best Connect speed-test fix. Tag on commit `c97e126` (its `main` run #71 was fully green: all 8 emulators
+  passed all 11 checks). Release run [#72](https://github.com/GeniusDevam/VPN-App/actions/runs/50743606355), deployment approved by the
+  key holder (one approval; the "problem approving one of the gates" notice GitHub showed came from a second click after the first had
+  gone through), app version 1.0.3 (build 1072). Checked independently after publication, as for v1.0.2:
+  * all eight files match `SHA256SUMS`, `update.json` and GitHub's asset digests;
+  * each APK has one signer, certificate `0838262d...998a`. v1 (`jarsigner`), v2 and v3 signatures verify (content digests
+    recomputed). The manifest reads `io.github.geniusdevam.vpnapp`, versionCode 1072, minSdk 23;
+  * the release is `immutable: true`, with both attestations;
+  * GitHub's "latest" download link serves v1.0.3's `update.json`, and the app's own update logic, run on the published files
+    (unit test), offers a v1.0.2 install exactly the published arm64 APK.
 * **Release immutability is on** since v1.0.1 (the release API reports `immutable: true`); v1.0.0, published before it was enabled,
   stays mutable.
 

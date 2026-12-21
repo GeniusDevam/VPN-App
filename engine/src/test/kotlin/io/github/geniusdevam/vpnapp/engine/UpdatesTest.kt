@@ -117,6 +117,23 @@ class UpdatesTest {
         assertIs<Updates.Decision.UpToDate>(Updates.decide(rel, man, s, 1064, cert, arm64))
     }
 
+    /** Exactly what a phone running v1.0.2 (build 1064) sees when it checks after v1.0.3 was published (the real files). */
+    @Test fun `a v1_0_2 install is offered the real v1_0_3 for its processor type`() {
+        val man = Updates.parseManifest(res("update-v1.0.3.json"))
+        val s = Updates.parseSums(res("SHA256SUMS-v1.0.3"))
+        val rel = Updates.releaseFromManifest(man)
+        assertEquals(s, man.files)
+        val d = Updates.decide(rel, man, s, installedCode = 1064, installedCertSha256 = cert, supportedAbis = arm64)
+        assertIs<Updates.Decision.Available>(d)
+        assertEquals("v1.0.3", d.tag)
+        assertEquals(1072L, d.versionCode)
+        assertEquals("https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.3/VPN-App-arm64-v8a.apk", d.apk.url)
+        assertEquals("68e7c5db6ef16afc11fdbf3922471b869bb9da6605f868962bc4c9c01d7aef2e", d.sha256)
+        val file = Updates.DownloadedFile(d.sha256, 17233145, "io.github.geniusdevam.vpnapp", 1072, listOf(cert))
+        assertNull(Updates.verifyDownload(d, file, "io.github.geniusdevam.vpnapp", 1064, cert))
+        assertIs<Updates.Decision.UpToDate>(Updates.decide(rel, man, s, 1072, cert, arm64))
+    }
+
     @Test fun `tags and file names from downloaded text never shape a URL they should not`() {
         val man = Updates.parseManifest(res("update-v1.0.2.json"))
         for (bad in listOf("v1.0.2/../../evil", "1.0.2", "v1.0", "v1.0.2?x=1", "v1.0.2#", "../v1.0.2", "")) {
