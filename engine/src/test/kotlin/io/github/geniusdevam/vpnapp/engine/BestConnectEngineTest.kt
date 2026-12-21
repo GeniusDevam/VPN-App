@@ -6,6 +6,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -132,6 +133,33 @@ class BestConnectEngineTest {
         assertTrue(out.report.winner.id !in setOf("s1", "s3"))
         assertEquals(listOf("s1", "s3"), tester.cancelled) // both stuck tests were abandoned, not waited for
         assertTrue(testScheduler.currentTime - t0 < 10 * 60_000, "run took ${testScheduler.currentTime - t0} ms")
+    }
+
+    /**
+     * Real blocking I/O ignores coroutine cancellation (a write on a stalled tunnel that closing the connection did not interrupt).
+     * The deadline and "connect to the leader now" must not wait for such a test (CI build 48 and run 70: Android TV, 25 minutes).
+     * Before the test ran detached, this hung until the latch was released.
+     */
+    @Test fun aSpeedTestThatIgnoresCancellationIsNotWaitedFor() = runTest {
+        val release = java.util.concurrent.CountDownLatch(1)
+        val tester = object : ThroughputTester {
+            override suspend fun run(server: Server, limits: TestLimits): ThroughputStats? =
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { release.await(); tp(10.0) }
+        }
+        try {
+            val t0 = testScheduler.currentTime
+            kotlin.test.assertNull(boundedSpeedTest(tester, srv("x", "JP"), TestLimits(1L shl 20), deadlineMs = 45_000))
+            assertEquals(45_000L, testScheduler.currentTime - t0)
+            var stop = false
+            val t1 = testScheduler.currentTime
+            val r = backgroundScope.async { boundedSpeedTest(tester, srv("y", "JP"), TestLimits(1L shl 20), 45_000) { stop } }
+            advanceTimeBy(1_000)
+            stop = true
+            kotlin.test.assertNull(r.await())
+            assertTrue(testScheduler.currentTime - t1 < 2_000, "stopping early took ${testScheduler.currentTime - t1} ms")
+        } finally {
+            release.countDown()
+        }
     }
 
     @Test fun finishNowInterruptsARunningSpeedTest() = runTest {

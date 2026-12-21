@@ -84,6 +84,17 @@ published results. When the limit is reached, the job still ends normally with t
 and 65 finished Best Connect on the same image. Run #66, the first with the new wait, is fully green. The TV finished Best Connect
 after about four minutes and logged progress at 79 s and 218 s ("Testing servers…"). One look still takes about 45 s on that image,
 which is why the limit is set by the clock.
+
+**Run #70 (13 December 2026): the app-side stall was still there.** The new limit let the job end normally and collect the app's log.
+Best Connect connected to its third candidate, `public-vpn-53` (the same relay as in build #48), at 15:36:08, and then logged nothing
+for the remaining 24 minutes. The 45 s per-test deadline from 3 December did not end the test. The test ran as a child of the
+caller's coroutine scope, and that scope waits for its children to finish, even cancelled ones. Blocking network I/O does not react
+to cancellation, and here closing the test's connections evidently did not interrupt it either. So the deadline, "Connect to the
+leader now" and even Cancel all waited for the stuck call.
+
+**Fixed:** `boundedSpeedTest` runs the test outside the caller's scope and returns at the deadline or on a stop request without
+waiting for it. A stuck test then ends by itself in the background. The new unit test `aSpeedTestThatIgnoresCancellationIsNotWaitedFor`
+blocks a real thread the way stuck I/O does. On the old code it hung until it was killed; on the new code it passes.
 Unit tests cover a test that never ends and finish-now mid-test. It reaches users with the next release; manual test C7 confirms it.
 **Originally proposed:** give each speed test a deadline (for example 60 s) enforced by a watchdog that
 closes the connection, which unblocks a stuck write; treat a timed-out test as a failed candidate; add an engine unit test with a
