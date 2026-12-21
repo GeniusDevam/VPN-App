@@ -8,8 +8,9 @@ Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested beha
 **v1.0.3 released (21 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3), build 1072, verified as
 described in `docs/RELEASE_SIGNING.md`).** It contains the review fixes below and the Best Connect speed-test fix (`docs/CI.md`,
 section 3). Release run #72: the gating emulator passed all 11 checks, and 6 of the 7 other emulators did too. The 200%-font phone was
-INCONCLUSIVE: the CI network could not load the server list. This is the first release a v1.0.2 install can update to by itself (QA
-test U7, on a phone; not yet run).
+INCONCLUSIVE: the CI network could not load the server list. This is the first release a v1.0.2 install can update to by itself. **The maintainer
+reports that the in-app update from v1.0.2 to v1.0.3 worked on their phone (21 December 2026),** the first in-app update on a real
+device (QA test U7, part (b)). Whether settings and history were kept was not reported; U7 (a), (c) and (d) were not run.
 
 **External code review of v1.0.2 (12 December 2026), released in v1.0.3.** Each finding was checked against the code
 before anything was changed.

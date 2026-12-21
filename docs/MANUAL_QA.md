@@ -452,4 +452,4 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | U4 | Android TV remote | | | | NOT RUN | |
 | U5 | Reinstall and updates | | | | NOT RUN | |
 | U6 | 7-day eviction | | | | NOT RUN | |
-| U7 | Check for updates | | | | NOT RUN | |
+| U7 | Check for updates | maintainer's phone (model and Android version not reported) | not reported | 2026-12-21 | PARTLY RUN: (b) PASSED | (b) as reported by the maintainer: the in-app update from v1.0.2 to v1.0.3 completed ("it updated to 1.0.3 on my phone"). Not reported, so not counted: which prompts appeared, whether settings and history were kept, the Cancel button. (a), (c) and (d) not run. |
