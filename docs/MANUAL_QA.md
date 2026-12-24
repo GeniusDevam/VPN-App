@@ -1,8 +1,9 @@
 # Manual QA on physical devices
 
-Test plan for real Android devices, written for release **v1.0.0** (commit `f95296a`). **Nothing here has been run yet; every result
-starts as NOT RUN.** Mark a test PASS only after you have performed it and kept the evidence. Report results incrementally; one
-device at a time is fine.
+Test plan for real Android devices, for release **v1.0.3** (commit `c97e126`, build 1072). **So far only part (b) of U7 has been
+run: the in-app update from v1.0.2 to v1.0.3, reported by the maintainer on 21 December 2026. Every other result is NOT RUN.** Mark a
+test PASS only after you have performed it and kept the evidence. Report results incrementally; one device at a time is fine. If you
+test a later release, write its version in the notes.
 
 Everything automated so far ran in emulators on CI machines (see `docs/STATUS.md`, `docs/PERFORMANCE.md`). These tests cover what
 emulators cannot: real radios and network switches, Doze and battery, vendor Android variants, real leak behaviour.
@@ -34,7 +35,7 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
   emulator-test layout; at minimum remove anything that looks like a key or password) before sharing logs publicly.
 * **Crashes:** `adb logcat -d -b crash > crash.txt`, plus the time it happened.
 
-## What is implemented in v1.0.0
+## What is implemented in v1.0.3
 | Feature | Status | Notes |
 |---|---|---|
 | Quick Connect (any country, or one country) | Implemented | Promise: connected or an honest failure within 35 s |
@@ -52,24 +53,26 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | Quick Settings tile | Implemented (Android 7.0+) | Opens the app and starts Quick Connect |
 | Kill switch | **Not provided by the app** | Relies on Android's Always-on VPN + "Block connections without VPN"; the app says so |
 | Reconnect after a drop | Implemented | OpenVPN reconnects to the same server within seconds (retry every 1-5 s, 10 s connect limit) |
-| Automatic switch to another server (failover) | Implemented (new, emulator/lab-tested only) | When the server does not come back within 20 s, or drops 3 times in 10 min; same country (or any, if that was the choice); Settings > Stability; works while the app's process is alive |
-| Connection details after the app process is killed | Partial (known issue C8) | UI may show "Connected" without server and cipher |
-| Home-screen widget, app shortcuts, Always-on shortcut action, Tor, VPN Gate mirrors, in-app licence screen | **Not implemented** | Not tested here |
+| Automatic switch to another server (failover) | Implemented (since v1.0.1; emulator/lab-tested only) | When the server does not come back within 20 s, or drops 3 times in 10 min; same country (or any, if that was the choice); Settings > Stability; works while the app's process is alive |
+| Connection details on screen while connected | Implemented (since v1.0.1; not device-tested) | The VPN and the screen share one process, so the VPN can no longer outlive the server and cipher details (former issue C8) |
+| Check for updates in the app | Implemented (since v1.0.2; Cancel button since v1.0.3) | Settings > App; only when you tap it; verified before Android's installer opens |
+| Open-source licences screen | Implemented (since v1.0.2) | Settings > About |
+| Home-screen widget, app shortcuts, Always-on shortcut action, Tor, VPN Gate mirrors | **Not implemented** | Not tested here |
 
 ---
 
 ## P0: security and release integrity
 
 ### S1. Install a verified APK (Implemented)
-* **Procedure:** On a computer, download `VPN-App.apk` from the v1.0.0 release; check its SHA-256 and signing certificate as in README
+* **Procedure:** On a computer, download `VPN-App.apk` from the v1.0.3 release; check its SHA-256 and signing certificate as in README
   "Verify the download". Install on the phone (fresh, no earlier build).
-* **Expected:** SHA-256 `57c68ef8...2649`; certificate SHA-256 `0838262d...998a`; install succeeds; app icon "VPN App".
+* **Expected:** SHA-256 `6e6abc43...d090`; certificate SHA-256 `0838262d...998a`; install succeeds; app icon "VPN App".
 * **Pass if:** both values match exactly and the install completes.
-* **Evidence:** terminal output of both checks; screenshot of the installed app's App info page (version 1.0.1048-o2).
+* **Evidence:** terminal output of both checks; screenshot of the installed app's App info page (version 1.0.3-o2).
 
 ### S2. An old leaked-key build cannot be upgraded (Implemented)
-* **Procedure:** Only if you still have a pre-v1.0.0 APK: install it, then try to install v1.0.0 over it. Then uninstall it and install v1.0.0.
-* **Expected:** the update is refused ("App not installed" / conflict); after uninstalling, v1.0.0 installs.
+* **Procedure:** Only if you still have a pre-v1.0.0 APK: install it, then try to install v1.0.3 over it. Then uninstall it and install v1.0.3.
+* **Expected:** the update is refused ("App not installed" / conflict); after uninstalling, v1.0.3 installs.
 * **Pass if:** Android refuses the update and the clean install works.
 * **Evidence:** screenshots of the refusal and the successful install. Mark BLOCKED if no old APK is available.
 
@@ -202,7 +205,7 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 * **Pass if:** no other country appears in the results.
 * **Evidence:** results dialog screenshot.
 
-### C7. Best Connect does not stall on one server (fixed in code, needs device confirmation; see `docs/STABILITY.md`)
+### C7. Best Connect does not stall on one server (fixed in v1.0.3, needs device confirmation; see `docs/CI.md` section 3)
 * **Procedure:** During C5 and C6 runs, watch the progress: note the time each server's test starts (leaderboard count increases).
   Once per run, tap "Connect to leader now" in the middle of a server's speed test and time how long until it connects.
 * **Expected:** no single server's test takes more than about 45 seconds plus its connection time (each test now has a hard 45 s limit,
@@ -284,7 +287,8 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 
 ### R4. Background operation (Implemented)
 * **Procedure:** Connected; switch to other apps for an hour; open many apps to put memory under pressure.
-* **Expected:** the VPN stays up (it runs in its own service process); Android's VPN key icon stays.
+* **Expected:** the VPN stays up (the app and the VPN share one process, which Android keeps alive while the VPN is active); Android's
+  VPN key icon stays.
 * **Pass if:** VPN stays up.
 * **Evidence:** screenshot of the status bar and the app after an hour.
 
@@ -296,9 +300,10 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 * **Evidence:** battery usage screenshots with percentages and durations.
 
 ### R6. Memory and CPU (Implemented)
-* **Procedure:** Developer options > Running services (or `adb shell dumpsys meminfo io.github.geniusdevam.vpnapp` and
-  `...:openvpn`) idle and while connected; `adb shell top -n 1 | grep vpnapp` during Best Connect.
-* **Expected:** roughly like the emulators: app process 43-68 MB, VPN process 10-19 MB; CPU busy only during probing and speed tests.
+* **Procedure:** Developer options > Running services (or `adb shell dumpsys meminfo io.github.geniusdevam.vpnapp`)
+  idle and while connected; `adb shell top -n 1 | grep vpnapp` during Best Connect.
+* **Expected:** one process, no separate `:openvpn` process (since v1.0.1). Roughly like the emulators: 50-70 MB in total just after
+  connecting (CI run #75); CPU busy only during probing and speed tests.
 * **Pass if:** recorded; growth over an hour of use (possible leak) is a finding.
 * **Evidence:** outputs or screenshots.
 
@@ -377,20 +382,21 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 * **Evidence:** photos or recordings of the TV screen.
 
 ### U5. Reinstall and future signed updates (Implemented)
-* **Procedure:** (a) Install v1.0.0 over itself (same file). (b) When v1.0.1 or later is released: install it over v1.0.0 without
-  uninstalling.
+* **Procedure:** (a) Install v1.0.3 over itself (same file). (b) Install v1.0.0, v1.0.1 or v1.0.2 on a device without the app, change a
+  few settings, then install the downloaded v1.0.3 APK over it without uninstalling. (The update button is tested in U7.)
 * **Expected:** (a) succeeds, data kept; (b) succeeds, settings and history kept; certificate unchanged (README check).
-* **Pass if:** both succeed without "App not installed". (b) stays NOT RUN until the next release exists.
+* **Pass if:** both succeed without "App not installed".
 * **Evidence:** screenshots; certificate check output for the new APK.
 
-### U7. Check for updates (Implemented from v1.0.2; the download-and-install path needs a release newer than the installed one)
-* **Procedure:** (a) On v1.0.2: Settings > App > Check for updates. (b) When v1.0.3 or later exists, on v1.0.2: tap it again, follow
-  Android's prompts ("Allow from this source" the first time on Android 8.0+, then Install), and reopen the app. (c) Turn on airplane
-  mode and tap it. (d) Settings > About > Open-source licences.
-* **Expected:** (a) "You have the latest version (v1.0.2)." (b) a progress bar while it downloads, "Verifying…", then Android's install
+### U7. Check for updates (Implemented from v1.0.2; (b) and (e) need a release newer than the installed one)
+* **Procedure:** (a) On v1.0.3: Settings > App > Check for updates. (b) On v1.0.2 (or on v1.0.3 once a newer release exists): tap it,
+  follow Android's prompts ("Allow from this source" the first time on Android 8.0+, then Install), and reopen the app. (c) Turn on
+  airplane mode and tap it. (d) Settings > About > Open-source licences. (e) On v1.0.3, once a newer release exists: tap Cancel during
+  the download, then tap Check for updates again.
+* **Expected:** (a) "You have the latest version (v1.0.3)." (b) a progress bar while it downloads, "Verifying…", then Android's install
   screen; after installing, Settings shows the new version and your settings and history are kept; the VPN must be reconnected unless
   Always-on VPN is on. On Android 12+, a later update may install without the confirmation. (c) a clear "Could not reach GitHub"
-  message, no crash. (d) the licence list.
+  message, no crash. (d) the licence list. (e) the download stops and nothing is installed; the second check works.
 * **Pass if:** all as described; nothing is installed without Android's own screen the first time.
 * **Evidence:** screen recording of (b); screenshots of (a), (c), (d).
 
@@ -452,4 +458,4 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | U4 | Android TV remote | | | | NOT RUN | |
 | U5 | Reinstall and updates | | | | NOT RUN | |
 | U6 | 7-day eviction | | | | NOT RUN | |
-| U7 | Check for updates | maintainer's phone (model and Android version not reported) | not reported | 2026-12-21 | PARTLY RUN: (b) PASSED | (b) as reported by the maintainer: the in-app update from v1.0.2 to v1.0.3 completed ("it updated to 1.0.3 on my phone"). Not reported, so not counted: which prompts appeared, whether settings and history were kept, the Cancel button. (a), (c) and (d) not run. |
+| U7 | Check for updates | maintainer's phone (model and Android version not reported) | not reported | 2026-12-21 | PARTLY RUN: (b) PASSED | (b) as reported by the maintainer: the in-app update from v1.0.2 to v1.0.3 completed ("it updated to 1.0.3 on my phone"). Not reported, so not counted: which prompts appeared, whether settings and history were kept. (a), (c) and (d) not run. (e) could not be run: v1.0.2 has no Cancel button. |

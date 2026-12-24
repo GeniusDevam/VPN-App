@@ -3,14 +3,21 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (12 December 2026), read this first
+## Current state (24 December 2026), read this first
 
 **v1.0.3 released (21 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3), build 1072, verified as
 described in `docs/RELEASE_SIGNING.md`).** It contains the review fixes below and the Best Connect speed-test fix (`docs/CI.md`,
 section 3). Release run #72: the gating emulator passed all 11 checks, and 6 of the 7 other emulators did too. The 200%-font phone was
 INCONCLUSIVE: the CI network could not load the server list. This is the first release a v1.0.2 install can update to by itself. **The maintainer
 reports that the in-app update from v1.0.2 to v1.0.3 worked on their phone (21 December 2026),** the first in-app update on a real
-device (QA test U7, part (b)). Whether settings and history were kept was not reported; U7 (a), (c) and (d) were not run.
+device (QA test U7, part (b)). Whether settings and history were kept was not reported; the other parts of U7 were not run.
+
+Since the release, `main` has changed only in documentation and in the updater's unit test; the app code is that of v1.0.3. Its latest
+CI run read for this file, [#75](https://github.com/GeniusDevam/VPN-App/actions/runs/51521683665) (`756e46d`, 24 December 2026), is
+green, with no crash on any device. Seven of the 8 emulators passed all 11 checks, with Quick Connect in 4-6 s by the app's clock.
+The 200%-font phone was INCONCLUSIVE: no server in France accepted the connection, and the retry with Any country also found no
+working server in its time limit (of 4 relays tried, 1 refused the login and 3 timed out). Best Connect was therefore not tested on
+that device.
 
 **External code review of v1.0.2 (12 December 2026), released in v1.0.3.** Each finding was checked against the code
 before anything was changed.
@@ -46,8 +53,8 @@ normal flows. Testing on a phone is still to do.
 * releases named after their tag, plus an `update.json` asset.
 
 Every emulator build taps the button. A CI build is newer than the latest release, so the expected answer is "newer than the latest
-release". The download-and-install path can first be exercised on a device from v1.0.2 to v1.0.3 (QA test U7). v1.0.0 and v1.0.1
-have no button; their users install v1.0.2 over the top once.
+release". CI does not exercise the download-and-install path; the maintainer reported it working once, from v1.0.2 to v1.0.3 (QA
+test U7 (b)). v1.0.0 and v1.0.1 have no button; their users install the current release over the top once.
 
 Release run [#64](https://github.com/GeniusDevam/VPN-App/actions/runs/48850722201) (tag v1.0.2, commit `7ed6084`): every gating job
 passed, the deployment was approved by the key holder, and the release was published.
@@ -122,17 +129,19 @@ the key holder and uploaded with `tools/upload-release-key.sh`, old leaked-key r
 **Verified (by CI, not on real phones):** unit tests, real-OpenVPN tests, Android 6.0-16 emulator matrix including tablet, foldable,
 small phone at 200% font and Android TV, key tools on Linux, macOS and Windows. See sections 4 and 4b.
 
-**Pending:** physical-device testing, run by the maintainer: [docs/MANUAL_QA.md](MANUAL_QA.md). **Nothing has been tested on a real
-phone yet.** Do not describe the app as production-ready before that is done.
+**Pending:** physical-device testing, run by the maintainer: [docs/MANUAL_QA.md](MANUAL_QA.md). **The only result from a real phone so
+far is the in-app update from v1.0.2 to v1.0.3 (U7 (b)); nothing else has been tested on one.** Do not describe the app as
+production-ready before that is done.
 
 **Open issues (details in [docs/CI.md](CI.md)):**
-1. Best Connect stall (Android TV run in #48): **fixed on `main`** (45 s limit per speed test, stuck transfers are cut; unit tests).
-   Needs a release, then manual test C7.
+1. Best Connect stall (Android TV runs in #48 and #70): **fixed and released in v1.0.3**. The 45 s limit per speed test, released in
+   v1.0.1, was not enough, because the run still waited for a stuck test to end; now it does not (unit test). Needs device confirmation
+   (manual test C7).
 2. Build #48 shows "failure" only because the macOS `keygen` job never got a runner within its 15-minute limit; the release path does
    not depend on it. Workflow options proposed, not implemented.
 3. GitHub release immutability: **enabled** (v1.0.1 is immutable; v1.0.0, published earlier, is not).
-4. C8 (below): **fixed on `main`** by making the app one process (the VPN and the screen can no longer be separated). Needs device
-   confirmation.
+4. C8 (below): **fixed and released in v1.0.1** by making the app one process (the VPN and the screen can no longer be separated). Needs
+   device confirmation.
 6. Connection stability on real networks: see [docs/STABILITY.md](STABILITY.md) section 6 for what cannot be fixed on the client
    (relays end a TCP session after about 10 s of silence; every reconnect changes the VPN address).
 5. The old branch `ccr-49f3cc12-faye7c` (pre-cleanup history) still exists; deleting it is the maintainer's decision.
@@ -147,9 +156,10 @@ Done (25 November 2026): delete the old `latest` release (build #17); GitHub env
 the release key; publish v1.0.0; switch the default branch to `main`. The `emulator-results` and `compat-results` branches are now
 replaced by a single redacted commit on every run, so the old unredacted commits are no longer reachable from them.
 
-Remaining (as of 24 December 2026; latest release v1.0.3, `main` at the commit after it):
+Remaining (as of 24 December 2026; latest release v1.0.3; later commits on `main` change only documentation and tests):
 1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results. U7 (in-app update) part (b) is reported
-   done; parts (a), (c), (d) and "settings and history kept" are still open.
+   done; parts (a), (c), (d), "settings and history kept" and (e), the new Cancel button, are still open. (e) needs a release after
+   v1.0.3.
 2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall: the 3 December fix
    was incomplete; fixed again on 13 December, see CI.md section 3.)
 3. Decide on the two suggestions from the external review that are not bug fixes: built-in mirrors for the VPN Gate server list (it
@@ -209,20 +219,21 @@ Legend: **Fixed** = changed and tested; **Mitigated** = reduced, not eliminated;
 | C5 honest 35 s | **Partly verified** | Engine proof in virtual time; watchdog on elapsed-realtime. Emulator: a country-bound success took 25-26 s from the tap (runs 22-23, includes the VPN consent dialog and a cold list), and a country-bound failure ended honestly at 32 s (run 21). Earlier any-country runs connected in 8-10 s. Wall-clock on a real phone and network: not measured. |
 | C6 reputation | **Fixed** (unit-tested) | |
 | C7 atomicity / ordering | **Fixed** | `PersistenceTest`: crash between temp write and commit keeps old file; 30 rounds x 400 racing saves always end on the newest. The old design reordered writes in 30/30 rounds. Keystore failure / power loss **NOT TESTED**. |
-| C8 lifecycle | **Fixed on `main`, not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. The app is now one process (manifest overlay, enforced in CI), so that split cannot happen. Not tested on a device (QA C10). |
+| C8 lifecycle | **Fixed (released in v1.0.1), not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. The app is now one process (manifest overlay, enforced in CI), so that split cannot happen. Not tested on a device (QA C10). |
 | C9 UX truthfulness | **Improved** | Three distinct failure reasons; picker states (loading / unavailable / stale / empty); chosen-but-empty country stays visible; screen-reader selectable rows. No TalkBack run. |
 | C10 documentation | **Updated** | README, docs/. |
 
 ### D. CI and release
 | Item | Status |
 |---|---|
-| D1 tests fail when behaviour fails | **Fixed (new)**: emulator exit 0/1/3 = PASS/FAIL/INCONCLUSIVE; the job is no longer `continue-on-error`; the release needs it and prints the verdict in its notes. INCONCLUSIVE is a warning, never success. Both PASS and INCONCLUSIVE have now been produced by real runs; a FAIL verdict path has not been exercised on the live job (the script's hard-failure branches were exercised only by the onboarding bug in an earlier run). |
-| D2 supply chain | **Mitigated and verified in CI**: read-only workflow token; secrets only in the protected `release` environment and only in the `sign` job (checked every build, with 13 mutation tests); tag-only releases gated on default-branch history; actions pinned by commit SHA (one documented exception, `actions/attest-build-provenance@v2`, in the secret-free `publish` job); versioned releases with checksum and attestation; script-injection rule (no `github.*` context in `run:`). **Open (GitHub settings, owner):** required reviewer, tag-only deployment rule, tag and branch rulesets (docs/RELEASE_SIGNING.md). |
+| D1 tests fail when behaviour fails | **Fixed (new)**: emulator exit 0/1/3 = PASS/FAIL/INCONCLUSIVE; the job is no longer `continue-on-error`; the release needs it and prints the verdict in its notes. INCONCLUSIVE is a warning, never success. All three verdicts have been produced by real runs (FAIL: runs 27 and 30, section 4). |
+| D2 supply chain | **Mitigated and verified in CI**: read-only workflow token; secrets only in the protected `release` environment and only in the `sign` job (checked every build, with 13 mutation tests); tag-only releases gated on default-branch history; actions pinned by commit SHA (one documented exception, `actions/attest-build-provenance@v2`, in the secret-free `publish` job); versioned releases with checksum and attestation; script-injection rule (no `github.*` context in `run:`). The GitHub settings are in place too: required reviewer, no administrator bypass, tag-only deployment rule, tag and branch rulesets (docs/RELEASE_SIGNING.md). |
 | D3 tests | See section 5. |
-| D4 physical device | **NOT TESTED.** |
+| D4 physical device | **NOT TESTED**, except the in-app update from v1.0.2 to v1.0.3, as reported by the maintainer (U7 (b)). |
 
 ### E. Backlog (not built)
-Widget, shortcuts, auto-failover, easier Always-on setup, optional Tor, background pre-scan, mirror support. None claimed.
+Widget, shortcuts, easier Always-on setup, optional Tor, background pre-scan, mirror support. None claimed. (Auto-failover, formerly
+listed here, was built in v1.0.1: the automatic switch to another server.)
 
 ## 3. Live measurements (CI, real VPN Gate volunteers, 2026-11-05)
 * Directory: 96 rows; 90 TCP, 6 UDP; 96/96 `AES-128-CBC`; 96 with embedded certificate; **0 with tls-auth/tls-crypt**.
@@ -266,23 +277,24 @@ The Quick Connect times in this table are the test script's, measured from the t
 Since run 61 the report also gives the app's own time ("Connected to ... in N s"), which in run 62 was 4-9 s on seven of the eight devices.
 
 ## 5. Test matrix
-* Engine unit tests (JVM): **129**, all passing locally and in CI. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
+* Engine unit tests (JVM): **160** on `main` (159 in v1.0.3), all passing in CI. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
 * Real OpenVPN in CI: relay-identity 7/7 (OpenVPN 2.7.0, runs 19-23). tls-auth probe: 4/4 locally on 2.6.19 and **passed in CI (run 23, OpenVPN 2.7.0)** after its first CI run failed for a harness reason (the step ran Gradle as a different user than the previous root-owned step, and hid the error; fixed in `cfc4508`).
 * Live OpenVPN against VPN Gate (workflow `vpngate-check`): see section 3.
 * Emulator UI assertions: section 4.
 * Documentation: README, PLAN.md (status table and dated notes on every superseded passage), SECURITY, DIRECTORY, AUDIT and RELEASE_SIGNING were updated to match; the plan's original text is kept and annotated.
-* Not covered: country picker with zero or stale directory in the UI (engine state logic is unit-tested, the screens are not), worldwide search, Quick Settings tile, notification actions, process recreation with the VPN up, network switching, screen-off, Doze, Always-on / lockdown, split tunnelling, IPv6/DNS leaks, updates, TalkBack.
+* Not covered: country picker with zero or stale directory in the UI (engine state logic is unit-tested, the screens are not), worldwide search, Quick Settings tile, notification actions, process recreation with the VPN up, network switching, screen-off, Doze, Always-on / lockdown, split tunnelling, IPv6/DNS leaks, downloading and installing an update (done once by the maintainer, U7 (b)), TalkBack.
 
 ## 6. Physical-device testing
 The full plan, with procedures, pass criteria, evidence to collect and a results table, is [docs/MANUAL_QA.md](MANUAL_QA.md).
-**Status: not started (all NOT RUN).**
+**Status: started. Only U7 (b), the in-app update from v1.0.2 to v1.0.3, has been reported; everything else is NOT RUN.**
 
 ## 7. Deferred, by priority
 1. Physical-device testing (`docs/MANUAL_QA.md`), then fix what it finds.
-2. Best Connect per-test deadline (suspected stall; `docs/CI.md` section 3).
-3. Reconstruct connection details after process death (C8).
-4. Release-gate hardening and CI speed-ups (`docs/CI.md`), after approval.
-5. Dependency vulnerability scan (needs network access to advisory databases).
-6. In-app licence notices; mirror of upstream sources for GPL.
-7. tls-crypt-aware probe (no live relay uses it today, so low value).
-8. Backlog E. Future platforms are research notes only (`docs/FUTURE.md`).
+2. Release-gate hardening and CI speed-ups (`docs/CI.md`), after approval.
+3. Dependency locking and a vulnerability scan (needs network access to advisory databases), if the maintainer wants them.
+4. Mirror of upstream sources for GPL.
+5. tls-crypt-aware probe (no live relay uses it today, so low value).
+6. Backlog E. Future platforms are research notes only (`docs/FUTURE.md`).
+
+Done since this list was first written: the Best Connect per-test deadline (v1.0.1, completed in v1.0.3), connection details lost when
+the app's process was killed (C8, v1.0.1), in-app licence notices (v1.0.2).
