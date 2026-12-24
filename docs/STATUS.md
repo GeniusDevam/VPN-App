@@ -147,13 +147,17 @@ Done (25 November 2026): delete the old `latest` release (build #17); GitHub env
 the release key; publish v1.0.0; switch the default branch to `main`. The `emulator-results` and `compat-results` branches are now
 replaced by a single redacted commit on every run, so the old unredacted commits are no longer reachable from them.
 
-Remaining:
-1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results.
-2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall fix was made as part
-   of the stability work.)
+Remaining (as of 24 December 2026; latest release v1.0.3, `main` at the commit after it):
+1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results. U7 (in-app update) part (b) is reported
+   done; parts (a), (c), (d) and "settings and history kept" are still open.
+2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall: the 3 December fix
+   was incomplete; fixed again on 13 December, see CI.md section 3.)
+3. Decide on the two suggestions from the external review that are not bug fixes: built-in mirrors for the VPN Gate server list (it
+   would widen who supplies the list), and Gradle dependency locking with a vulnerability scan in CI.
+4. Decide whether to delete the branch `ccr-49f3cc12-faye7c` and the old Actions runs whose commit messages predate the history
+   clean-up.
 5. ~~Tag `v1.0.1`~~ (done 3 December 2026; published and verified).
-3. ~~Enable release immutability~~ (done; v1.0.1 is immutable).
-4. Decide whether to delete the branch `ccr-49f3cc12-faye7c`.
+6. ~~Enable release immutability~~ (done; v1.0.1 is immutable).
 
 ## 1. Problems found during testing
 | Problem | What happened and what changed |
