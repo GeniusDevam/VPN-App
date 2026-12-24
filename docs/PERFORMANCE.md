@@ -1,7 +1,10 @@
 # Performance review
 
-Measured 2026-11-07. **No physical phone was used.** Every figure below comes from one of three
-sources, named in each table:
+Measured 2026-11-07, before v1.0.0, except where a later CI run is named. **No physical phone was used.** Every figure below comes
+from one of three sources, named in each table.
+
+**Changed since:** from v1.0.1 on, the app and the VPN run in one process ([docs/STABILITY.md](STABILITY.md)). Figures below that give
+the app process and the VPN process separately describe the old layout.
 
 | Source | What it measures | How to repeat it |
 |---|---|---|
@@ -19,8 +22,12 @@ devices and code versions with each other, and for finding where time goes.
   OpenVPN handshake. The promise is 35 s. In the device matrix, where the time also includes the test script's own overhead and the
   one-time VPN permission dialog, Quick Connect took 17-25 s (one earlier run: 36 s on Android 8.0).
 * **The app starts quickly everywhere tested:** cold start 0.8-2.3 s, warm start 0.1-0.2 s, on Android 6.0 to 16, phone to TV.
-* **Memory is modest:** 43-68 MB for the app's screen process, 10-19 MB for the separate VPN process while connected.
-* **Every Android version and form factor in the matrix passes**, Android 6.0 included (details below).
+* **Memory is modest:** about 50-70 MB for the whole app just after connecting, on the seven emulators that connected in CI run #75
+  (24 December 2026, the app code of v1.0.3). In the original measurements, with two processes, the app's screen process used 43-68 MB
+  and the VPN process 10-19 MB.
+* **Seven of the eight devices in the matrix below passed**, Android 6.0 included. The Android 10 phone at 200% font failed: its
+  Disconnect button was off-screen. That was fixed in the next build (`ede02a9`, CI run 43), and all but the Android TV (INCONCLUSIVE)
+  passed in the v1.0.0 release run (`docs/STATUS.md`, section 4b).
 * **Best Connect is deliberately slow and data-hungry:** 2.5-8 minutes (most runs 3-5) and **60-300 MB** per run (it speed-tests real tunnels). It
   probed all 99 pooled servers in under 10 s; the speed tests are the rest. This is the design, but the data cost is the number users
   will notice.
@@ -31,13 +38,13 @@ devices and code versions with each other, and for finding where time goes.
 Live VPN Gate volunteers, so a country with one relay can fail on any run; that is INCONCLUSIVE, never PASS. The Android 6.0 device
 installs the APK **as re-signed by the release script** (v1 signature), so the release path itself is tested there.
 
-| Device (emulator) | Verdict | Cold start | Quick Connect | Best Connect | Memory: app / VPN process |
+| Device (emulator) | Verdict | Cold start | Quick Connect | Best Connect | Memory: app / VPN process (one process since v1.0.1) |
 |---|---|---|---|---|---|
 | Android 16 phone (release gate) | PASS | 1.29 s | 22 s, inside Japan | 4:55 | 50 / 13 MB |
 | Android 16 foldable, unfolded (841×700 dp, navigation rail) | PASS | 1.06 s | 21 s, inside Japan | 4:25 | 46 / 16 MB |
 | Android 13 tablet (1280×800 dp, navigation rail) | PASS | 2.32 s | 24 s, inside Japan | 8:03 | 55 / 10 MB |
 | Android TV 11, 32-bit x86 (960×540 dp) | PASS | 0.84 s | 25 s, inside Japan | 4:29 | 68 / 19 MB |
-| Android 10, 320 dp phone at 200% font | <!-- API29-VERDICT --> | 0.90 s | Canada's only relay failed honestly in 36 s; Any country connected in 17 s | <!-- API29-BEST --> | 58 / 16 MB |
+| Android 10, 320 dp phone at 200% font | **FAIL** (Disconnect button off-screen; fixed in the next build) | 0.90 s | Canada's only relay failed honestly in 36 s; Any country connected in 17 s | not finished after 14 min | 58 / 16 MB |
 | Android 8.0 phone | PASS | 0.92 s | 19 s, inside Japan | 5:58 | 59 / 16 MB |
 | Android 7.0 phone | PASS | 1.08 s | 18 s, inside Japan | 2:58 | 60 / 12 MB |
 | Android 6.0 phone | PASS | 1.23 s | 21 s, inside Japan | 2:23 | 65 / 10 MB |
@@ -58,7 +65,7 @@ one-time Android VPN permission dialog. The speed runs below remove those effect
 | Cold start, median of 5 | 1.86 s (1.09-2.60) | 1.26 s (1.25-1.29) |
 | Warm start, median of 3 | 0.20 s | 0.12 s |
 | Memory idle / connected, app process | 43 / 57 MB | 66 / 66 MB |
-| Memory connected, VPN process | 16 MB | 10 MB |
+| Memory connected, VPN process (separate before v1.0.1) | 16 MB | 10 MB |
 | Installed size (APK + extracted native code + compiled code) | 85 MB | 123 MB |
 | **Quick Connect ×6 (Any country)** | **6/6 connected** | **6/6 connected** |
 | Tap to tunnel up, app's own log (each run) | 5.2, 4.8, 4.4, 5.1, 5.1, 4.5 s | 4.6, 5.0, 3.5, 4.6, 3.6, 4.4 s |
