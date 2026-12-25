@@ -552,9 +552,11 @@ if [ "$result" = "connected" ]; then
       ok "none of the app's stored files contains readable server data"
       # VPN Gate's list (90 servers and more, about 10 KB each) takes far more than two 64 KB blocks. That is all older Keystore
       # versions return of a content encrypted in one go, so a file this small was cut short and cannot be read again.
-      sz=$(adb shell su 0 "wc -c < /data/data/$PKG/files/vault/servers.bin" 2>/dev/null | tr -cd '0-9')
-      if [ "${sz:-0}" -gt 200000 ]; then ok "the saved server list is complete ($((sz / 1024)) KB)"
-      else hard "the saved server list is cut short (${sz:-0} bytes)"; fi
+      # (No "<" here: the phone's own shell would open the file, without root.)
+      sz=$(adb shell su 0 wc -c "/data/data/$PKG/files/vault/servers.bin" 2>/dev/null | awk '{print $1}' | tr -cd '0-9')
+      if [ -z "$sz" ]; then log "size check skipped: could not read the saved server list"
+      elif [ "$sz" -gt 200000 ]; then ok "the saved server list is complete ($((sz / 1024)) KB)"
+      else hard "the saved server list is cut short ($sz bytes)"; fi
     else log "storage check skipped: could not list the app's files (n='${n:-}')"; fi
   else log "storage check skipped: no root on this image"; fi
 fi

@@ -44,6 +44,9 @@ Results with the fixed code:
   server list could not be loaded right after the app was restarted. The test counted that as INCONCLUSIVE, but it was the cut-short
   list in the last row above. The test now fails when a list that was loaded is gone after a restart, and checks the saved file's size.
   With the fix, the Android 7.0 emulator saved 1,076,491 bytes and had its list after two restarts without a network.
+* **CI run [#81](https://github.com/GeniusDevam/VPN-App/actions/runs/51789586074)** (`13c2556`): red because of the new size check, which
+  could not read the file on six devices and took that for an empty one; corrected since. Everything else passed on all 8 emulators,
+  with no crash: Quick Connect in 4-8 s in the chosen country, also right after the restart on Android 6.0, 7.0 and 8.0.
 * **Local emulator** (Android 13): a VPN that Android had restarted was recognised within 5 s, three times, without the app being opened. After
   its server was cut off, the app began looking for another one by itself after 10 s and 29 s (two tries). Within 2 minutes it was connected
   to another server in the first try; in the second, none of the three servers it had tried by then accepted. When Android ended the
