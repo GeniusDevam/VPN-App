@@ -10,16 +10,17 @@ Servers are the free, volunteer-run relays of the [VPN Gate](https://www.vpngate
 
 ## Install on your phone
 
-**Current release: [v1.0.3](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3)** (21 December 2026): fixes from an external
-code review (connection start and stop, automatic server switch, encrypted storage, speed test). It also includes a Best Connect fix: a
-speed test that stalls can no longer hold up the run. And it brings a sturdier Check for updates: no hourly limit, a Cancel button,
-and no second download after a restart ([docs/STATUS.md](docs/STATUS.md)). v1.0.2 (11 December) added in-app updates; v1.0.1
-(3 December) the connection-stability work ([docs/STABILITY.md](docs/STABILITY.md)). Signed with the project's permanent signing
-key, like every release since v1.0.0.
+**Current release: [v1.0.4](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.4)** (25 December 2026): fixes from a code audit.
+With Always-on VPN, the app now looks after a VPN that Android starts by itself after a reboot, and switches servers if needed. The VPN
+engine's saved profile is encrypted too. The app leaves the VPN alone when you start another VPN app, tells you when the VPN has ended
+by itself, keeps "Report & avoid" after a restart, and no longer loses its server list at every restart on Android 6 to 8
+([docs/STATUS.md](docs/STATUS.md)). v1.0.3 (21 December) had fixes from an external review; v1.0.2 (11 December) added in-app updates;
+v1.0.1 (3 December) the connection-stability work ([docs/STABILITY.md](docs/STABILITY.md)). Signed with the project's permanent
+signing key, like every release since v1.0.0.
 
 1. On your Android phone, open this link: **[Download VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/latest/download/VPN-App.apk)**
-   (always the newest release; this exact version: [v1.0.3/VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.3/VPN-App.apk)).
-   Already have an earlier version? On v1.0.2, use Settings > App > Check for updates; on v1.0.0 or v1.0.1, install this over it.
+   (always the newest release; this exact version: [v1.0.4/VPN-App.apk](https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.4/VPN-App.apk)).
+   Already have an earlier version? On v1.0.2 or v1.0.3, use Settings > App > Check for updates; on v1.0.0 or v1.0.1, install this over it.
    Nothing to uninstall.
 2. When the download finishes, tap **Open**.
 3. If Android asks, allow your browser to **install unknown apps** (one-time switch), go back, and tap **Install**.
@@ -43,15 +44,15 @@ to download: it contains all four processor types. Each release also lists four 
 
 ## Verify the download (recommended)
 
-| File (v1.0.3) | SHA-256 |
+| File (v1.0.4) | SHA-256 |
 |---|---|
-| `VPN-App.apk` | `6e6abc43d579dd99c43d18ad4f4c124aecfa18115f17a1212426e37bef0cd090` |
-| `VPN-App-arm64-v8a.apk` | `68e7c5db6ef16afc11fdbf3922471b869bb9da6605f868962bc4c9c01d7aef2e` |
-| `VPN-App-armeabi-v7a.apk` | `f3fde14112e5274bd59867b0041a6f282568be7f1129c6ad756213ffac178277` |
-| `VPN-App-x86.apk` | `33dba1cf32b246b727c6ae54128039e4a3d7f318ee8f2c8955bacb24d35f53a3` |
-| `VPN-App-x86_64.apk` | `27395b5ffb350e01ecbcd008e79b08da0fbc1fd3fc55e24ce5b7906088786b78` |
+| `VPN-App.apk` | `f8206c9895b93ca9c26582c515af685598f06d578dd80581674ec6ee4b17ca38` |
+| `VPN-App-arm64-v8a.apk` | `75cf19421efe8c851357e362e4824b12d412b7719d397a5be3331b4d19fae18b` |
+| `VPN-App-armeabi-v7a.apk` | `58393f9b9c0c6fa4676570d8fc6589ac5ea94e890acdf603007f3d699650bdbb` |
+| `VPN-App-x86.apk` | `c3ffe3231109a978c7e7e5c7f362bbe93729b30630c06cd0dc5b007ad349b504` |
+| `VPN-App-x86_64.apk` | `5750ca6cfc8fc0f597058f5084489a65128fd1e07a5f6153c605ac8ef183f860` |
 
-v1.0.3 is an immutable release: GitHub does not allow its files to be changed after publication. (Checksums of earlier releases are
+v1.0.4 is an immutable release: GitHub does not allow its files to be changed after publication. (Checksums of earlier releases are
 in their release notes and `SHA256SUMS` files.)
 
 Every release also lists these in `SHA256SUMS` and in its release notes. Three independent checks, on a computer:
@@ -74,7 +75,7 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 
 ## Known risks (read before relying on it)
 
-- **Barely tested on a real phone.** The only result so far is the in-app update from v1.0.2 to v1.0.3, which the maintainer reports worked on their phone. The rest of the physical-device plan ([docs/MANUAL_QA.md](docs/MANUAL_QA.md)) has not been run, so treat real-device behaviour as unverified. Every build is unit-tested (including the 35-second guarantee) and run in CI emulators against live VPN Gate servers: the Android 16 phone that gates releases, plus Android 6.0, 7.0, 8.0, a small phone at 200% font, a tablet, a foldable and Android TV (see [Device support](#device-support)). The emulator job reports **PASS, FAIL or INCONCLUSIVE** (the last means the live volunteer servers did not allow a verdict, and is never shown as success). In v1.0.3's release run, seven of the eight emulators passed every check, including the country picker, a Quick Connect, a disconnect that stayed down, and a Best Connect with a named winner. The eighth (200% font) was INCONCLUSIVE because the CI network could not load the server list; in other runs a country with a single volunteer relay may simply not answer. Real-world behaviour on mobile data, when switching networks, over long sessions, with Always-on lockdown, for the worldwide search and after the app process is killed is **not tested**. Full matrix: [docs/STATUS.md](docs/STATUS.md).
+- **Barely tested on a real phone.** The only result so far is the in-app update from v1.0.2 to v1.0.3, which the maintainer reports worked on their phone. The rest of the physical-device plan ([docs/MANUAL_QA.md](docs/MANUAL_QA.md)) has not been run, so treat real-device behaviour as unverified. Every build is unit-tested (including the 35-second guarantee) and run in CI emulators against live VPN Gate servers: the Android 16 phone that gates releases, plus Android 6.0, 7.0, 8.0, a small phone at 200% font, a tablet, a foldable and Android TV (see [Device support](#device-support)). The emulator job reports **PASS, FAIL or INCONCLUSIVE** (the last means the live volunteer servers did not allow a verdict, and is never shown as success). In v1.0.4's release run, all eight emulators passed every check, including the country picker, a Quick Connect, a disconnect that stayed down, and a Best Connect with a named winner. In other runs some are INCONCLUSIVE, because a country with a single volunteer relay may simply not answer. Real-world behaviour on mobile data, when switching networks, over long sessions, with Always-on lockdown, for the worldwide search and after the app process is killed is **not tested**. Full matrix: [docs/STATUS.md](docs/STATUS.md).
 - **"Strong only" finds no servers today.** All 96 relays in the latest live download declare AES-128-CBC; the setting exists for when that changes. The app only calls a cipher "verified" when the engine reported it; otherwise it says "not verified".
 - **No kill switch by itself.** The app keeps its interface up while reconnecting, but only Android's *Always-on VPN* plus *Block connections without VPN* guarantees nothing leaks; the app cannot tell whether you enabled them. Details in docs/SECURITY.md.
 - **Relay identity.** Servers must present a certificate for `opengw.net` from a trusted public CA. This stops impersonation by third parties and tampered lists; it does not make an individual volunteer trustworthy. Relays that don't meet it are skipped and counted in the Server list card.
@@ -84,7 +85,7 @@ Every release also lists these in `SHA256SUMS` and in its release notes. Three i
 - **Privacy is limited by the servers**, not by the app (see above).
 - **Speed tests** use Cloudflare's public speed-test endpoints and use data (about 30 MB per server tested on Wi-Fi; far less on mobile data; figures are estimates). Their availability and terms can change.
 - **Not included yet:** home-screen widget, app shortcuts, Always-on action, Tor mode, VPN Gate mirror support. See `PLAN.md`.
-- **The Android layer has no unit tests**; it is checked by CI emulators and by hand on a local emulator. The engine has 171 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
+- **The Android layer has no unit tests**; it is checked by CI emulators and by hand on a local emulator. The engine has 172 unit tests plus real-OpenVPN tests for the certificate policy and the tls-auth probe, and a stability lab and live-relay blackout test (docs/STABILITY.md). A build is only meaningful if its Actions run is green.
 
 ## Device support
 

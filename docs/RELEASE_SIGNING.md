@@ -41,6 +41,19 @@
   * the release is `immutable: true`, with both attestations;
   * GitHub's "latest" download link serves v1.0.3's `update.json`, and the app's own update logic, run on the published files
     (unit test), offers a v1.0.2 install exactly the published arm64 APK.
+* **Fifth release: [v1.0.4](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.4)** (25 December 2026), the audit fixes
+  (`docs/STATUS.md`). Tag on commit `f5a614d` (its `main` run #82 was green, after a second attempt for the macOS `keygen` job, which had
+  got no runner). Release run [#83](https://github.com/GeniusDevam/VPN-App/actions/runs/51824495232): all 8 emulators passed; deployment
+  approved by the key holder; app version 1.0.4 (build 1083). Checked independently after publication (26 December):
+  * all eight files, downloaded again, match `SHA256SUMS`, `update.json`, `VPN-App.apk.sha256` and GitHub's asset digests;
+  * `apksigner verify` (build-tools 36.0.0, for Android 6.0 and later) accepts each APK: v1, v2 and v3 signatures, one signer,
+    certificate `0838262d...998a`. The manifests read `io.github.geniusdevam.vpnapp`, versionCode 1083, versionName `1.0.4-o2`,
+    minSdk 23, not debuggable, and each split holds only its own processor type;
+  * `gh attestation verify` confirms the build provenance of all five APKs (`ci.yml` at `refs/tags/v1.0.4`, commit `f5a614d`). This is
+    the first release whose attestation signatures were verified on the checking machine as well;
+  * the release is `immutable: true`, and GitHub's "latest" download link serves its `update.json`;
+  * the app's own update logic, run on the published files (unit test), offers a v1.0.3 install exactly the published arm64 APK;
+  * on a local emulator, the published v1.0.3 found v1.0.4 by itself and started the download; installing it over v1.0.3 was not tested.
 * **Release immutability is on** since v1.0.1 (the release API reports `immutable: true`); v1.0.0, published before it was enabled,
   stays mutable.
 

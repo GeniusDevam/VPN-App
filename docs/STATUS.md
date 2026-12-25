@@ -3,7 +3,16 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (24 December 2026), read this first
+## Current state (26 December 2026), read this first
+
+**v1.0.4 released (25 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.4), build 1083, verified as
+described in `docs/RELEASE_SIGNING.md`).** It contains the audit fixes below. In release run
+[#83](https://github.com/GeniusDevam/VPN-App/actions/runs/51824495232) all 8 emulators passed every check, with no crash (14 checks each;
+12 on Android TV, whose image gives no root for the two storage checks). Quick Connect connected in 4-18 s by the app's clock.
+On a local Android 13 emulator running the published v1.0.3, its own Check for updates offered v1.0.4 and started the download, and
+Cancel stopped it without leaving a partial file. The installation that follows was not completed there, so an update to v1.0.4 with
+settings and history kept is still to be confirmed (QA test U7).
+v1.0.4 has not been tested on a real phone yet.
 
 **v1.0.3 released (21 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3), build 1072, verified as
 described in `docs/RELEASE_SIGNING.md`).** It contains the review fixes below and the Best Connect speed-test fix (`docs/CI.md`,
@@ -12,7 +21,7 @@ INCONCLUSIVE: the CI network could not load the server list. This is the first r
 reports that the in-app update from v1.0.2 to v1.0.3 worked on their phone (21 December 2026),** the first in-app update on a real
 device (QA test U7, part (b)). Whether settings and history were kept was not reported; the other parts of U7 were not run.
 
-**Code audit of v1.0.3 (24 December 2026): seven problems, and four more found while fixing them. Fixed on `main`, not released yet.**
+**Code audit of v1.0.3 (24 December 2026): seven problems, and four more found while fixing them. Released in v1.0.4.**
 "Shown by" says how each was reproduced on the old code: "emulator" is a local Android 13 emulator running the released v1.0.3 against
 live relays, "unit test" a new test that fails on the old code.
 
@@ -188,8 +197,8 @@ production-ready before that is done.
 2. Build #48 shows "failure" only because the macOS `keygen` job never got a runner within its 15-minute limit; the release path does
    not depend on it. Workflow options proposed, not implemented.
 3. GitHub release immutability: **enabled** (v1.0.1 is immutable; v1.0.0, published earlier, is not).
-4. C8 (below): **fixed and released in v1.0.1** by making the app one process (the VPN and the screen can no longer be separated). Needs
-   device confirmation.
+4. C8 (below): **fixed and released in v1.0.1** by making the app one process, and in v1.0.4 for a VPN that Android starts by itself.
+   Needs device confirmation.
 6. Connection stability on real networks: see [docs/STABILITY.md](STABILITY.md) section 6 for what cannot be fixed on the client
    (relays end a TCP session after about 10 s of silence; every reconnect changes the VPN address).
 5. The old branch `ccr-49f3cc12-faye7c` (pre-cleanup history) still exists; deleting it is the maintainer's decision.
@@ -204,11 +213,10 @@ Done (25 November 2026): delete the old `latest` release (build #17); GitHub env
 the release key; publish v1.0.0; switch the default branch to `main`. The `emulator-results` and `compat-results` branches are now
 replaced by a single redacted commit on every run, so the old unredacted commits are no longer reachable from them.
 
-Remaining (as of 24 December 2026; latest release v1.0.3; `main` also has the unreleased audit fixes described above):
-0. Decide when to release the audit fixes (a v1.0.4).
+Remaining (as of 26 December 2026; latest release v1.0.4; later commits on `main` change only documentation and tests):
 1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results. U7 (in-app update) part (b) is reported
-   done; parts (a), (c), (d), "settings and history kept" and (e), the new Cancel button, are still open. (e) needs a release after
-   v1.0.3.
+   done; parts (a), (c), (d), "settings and history kept" and (e), the Cancel button, are still open. All of them can be run now, by
+   updating a phone from v1.0.3 to v1.0.4.
 2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall: the 3 December fix
    was incomplete; fixed again on 13 December, see CI.md section 3.)
 3. Decide on the two suggestions from the external review that are not bug fixes: built-in mirrors for the VPN Gate server list (it
@@ -268,7 +276,7 @@ Legend: **Fixed** = changed and tested; **Mitigated** = reduced, not eliminated;
 | C5 honest 35 s | **Partly verified** | Engine proof in virtual time; watchdog on elapsed-realtime. Emulator: a country-bound success took 25-26 s from the tap (runs 22-23, includes the VPN consent dialog and a cold list), and a country-bound failure ended honestly at 32 s (run 21). Earlier any-country runs connected in 8-10 s. Wall-clock on a real phone and network: not measured. |
 | C6 reputation | **Fixed** (unit-tested) | |
 | C7 atomicity / ordering | **Fixed** | `PersistenceTest`: crash between temp write and commit keeps old file; 30 rounds x 400 racing saves always end on the newest. The old design reordered writes in 30/30 rounds. Keystore failure / power loss **NOT TESTED**. |
-| C8 lifecycle | **Fixed in two steps: v1.0.1, and on `main` (not released); not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. Since v1.0.1 the app is one process (manifest overlay, enforced in CI). That left one case: a tunnel that Android starts in a new process (Always-on VPN after a reboot, a service restart) still had no server on screen and no supervision. Fixed on `main` on 24 December. Not tested on a device (QA C10, S8). |
+| C8 lifecycle | **Fixed in two steps, v1.0.1 and v1.0.4; not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. Since v1.0.1 the app is one process (manifest overlay, enforced in CI). That left one case: a tunnel that Android starts in a new process (Always-on VPN after a reboot, a service restart) still had no server on screen and no supervision. Fixed in v1.0.4. Not tested on a device (QA C10, S8). |
 | C9 UX truthfulness | **Improved** | Three distinct failure reasons; picker states (loading / unavailable / stale / empty); chosen-but-empty country stays visible; screen-reader selectable rows. No TalkBack run. |
 | C10 documentation | **Updated** | README, docs/. |
 
@@ -326,7 +334,7 @@ The Quick Connect times in this table are the test script's, measured from the t
 Since run 61 the report also gives the app's own time ("Connected to ... in N s"), which in run 62 was 4-9 s on seven of the eight devices.
 
 ## 5. Test matrix
-* Engine unit tests (JVM): **171** on `main` (159 in v1.0.3), all passing. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
+* Engine unit tests (JVM): **172** on `main` (171 in v1.0.4), all passing. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
 * Real OpenVPN in CI: relay-identity 7/7 (OpenVPN 2.7.0, runs 19-23). tls-auth probe: 4/4 locally on 2.6.19 and **passed in CI (run 23, OpenVPN 2.7.0)** after its first CI run failed for a harness reason (the step ran Gradle as a different user than the previous root-owned step, and hid the error; fixed in `cfc4508`).
 * Live OpenVPN against VPN Gate (workflow `vpngate-check`): see section 3.
 * Emulator UI assertions: section 4.

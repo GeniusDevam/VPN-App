@@ -81,7 +81,7 @@ not public API), so the UI never claims a kill switch. By itself the app: keeps 
 | Failure / cancel / switching candidates (Best, worldwide) | not protected or protected by a test relay; no continuous protection | blocked while no VPN |
 | Reconnect inside the engine | interface persists | same |
 | Wi-Fi/cellular switch | engine reconnects; short gap possible | blocked in gap |
-| VPN process crash / app killed / reboot | not protected | blocked until the VPN is up again. Always-on restarts it with the last server; the app then supervises it and switches if that server is gone (after v1.0.3; before, it kept trying that one server) |
+| VPN process crash / app killed / reboot | not protected | blocked until the VPN is up again. Always-on restarts it with the last server; the app then supervises it and switches if that server is gone (since v1.0.4; before, it kept trying that one server) |
 | Per-app exclusions | those apps bypass | those apps are blocked only if outside the exclusion |
 
 Probe sockets are bound to the physical network, so every relay that is probed learns your real IP address (as connecting would, minus

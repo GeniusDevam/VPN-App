@@ -117,6 +117,23 @@ class UpdatesTest {
         assertIs<Updates.Decision.UpToDate>(Updates.decide(rel, man, s, 1064, cert, arm64))
     }
 
+    /** Exactly what a phone running v1.0.3 (build 1072) sees when it checks after v1.0.4 was published (the real files). */
+    @Test fun `a v1_0_3 install is offered the real v1_0_4 for its processor type`() {
+        val man = Updates.parseManifest(res("update-v1.0.4.json"))
+        val s = Updates.parseSums(res("SHA256SUMS-v1.0.4"))
+        val rel = Updates.releaseFromManifest(man)
+        assertEquals(s, man.files)
+        val d = Updates.decide(rel, man, s, installedCode = 1072, installedCertSha256 = cert, supportedAbis = arm64)
+        assertIs<Updates.Decision.Available>(d)
+        assertEquals("v1.0.4", d.tag)
+        assertEquals(1083L, d.versionCode)
+        assertEquals("https://github.com/GeniusDevam/VPN-App/releases/download/v1.0.4/VPN-App-arm64-v8a.apk", d.apk.url)
+        assertEquals("75cf19421efe8c851357e362e4824b12d412b7719d397a5be3331b4d19fae18b", d.sha256)
+        val file = Updates.DownloadedFile(d.sha256, 17237241, "io.github.geniusdevam.vpnapp", 1083, listOf(cert))
+        assertNull(Updates.verifyDownload(d, file, "io.github.geniusdevam.vpnapp", 1072, cert))
+        assertIs<Updates.Decision.UpToDate>(Updates.decide(rel, man, s, 1083, cert, arm64))
+    }
+
     /** Exactly what a phone running v1.0.2 (build 1064) sees when it checks after v1.0.3 was published (the real files). */
     @Test fun `a v1_0_2 install is offered the real v1_0_3 for its processor type`() {
         val man = Updates.parseManifest(res("update-v1.0.3.json"))
