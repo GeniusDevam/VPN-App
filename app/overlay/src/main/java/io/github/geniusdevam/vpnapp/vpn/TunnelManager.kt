@@ -249,6 +249,13 @@ class TunnelManager(
         if (Log.isLoggable(TAG, Log.DEBUG) && ENGINE_LOG_ALLOW.containsMatchIn(msg)) Log.d(TAG, "engine: " + IPV4.replace(msg, "$1.$2.x.x"))
         if (p == null) {
             if (pers != null && pers.cipher == null) (DATA_CHANNEL_RE.find(msg) ?: OUTGOING_RE.find(msg))?.let { pers.cipher = it.groupValues[1].uppercase() }
+            // The engine names the cipher a moment after it reports "connected". [connect] waits for that; a session that opened without
+            // it (one Android or [startPersistent] started) would otherwise be shown as "not verified" for as long as it lasts.
+            if (sessionServer != null && _state.value.cipher == null) {
+                (DATA_CHANNEL_RE.find(msg) ?: OUTGOING_RE.find(msg))?.let { m ->
+                    _state.update { it.copy(cipher = m.groupValues[1].uppercase(), cipherVerified = true) }
+                }
+            }
             classify(msg)?.let { why ->
                 val now = SystemClock.elapsedRealtime()
                 lastReason = why

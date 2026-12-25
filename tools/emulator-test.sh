@@ -334,6 +334,9 @@ onboard_done=""
 # At 200% font on a 320 dp phone the text is more than ten screens long, so allow many swipes and look again after the last one.
 for i in $(seq 1 30); do
   dump; xy=$(find_id onboarding_continue); [ -n "$xy" ] || xy=$(find_xy "I understand, continue")
+  # Only its upper edge may be on screen yet, with the middle behind Android's navigation bar: a tap there never reaches the app
+  # (run 79). Scroll on until it is clear of the bar; fully scrolled it always is.
+  if [ -n "$xy" ] && [ "${xy#* }" -gt $((H*95/100)) ] && [ "$i" -lt 25 ]; then swipe_up; continue; fi
   if [ -n "$xy" ]; then log "tap 'I understand, continue' at $xy (after $((i-1)) swipes)"; adb shell input tap $xy; onboard_done=yes; break; fi
   # (dump clears system "isn't responding" dialogs.) A slow-booting emulator can also leave another window in front: bring the
   # app back and carry on.

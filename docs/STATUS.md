@@ -35,6 +35,9 @@ Results with the fixed code:
   200%-font phone was INCONCLUSIVE: no server in Canada accepted the connection; Any country then connected, and Best Connect finished.
   Quick Connect took 5-19 s by the app's clock; in the slower runs the log shows a server that answered late or not at all.
   `lint` first failed because the Maven repository refused the download (HTTP 429) and passed when run again.
+* **CI run [#79](https://github.com/GeniusDevam/VPN-App/actions/runs/51749197017)** (`213726c`): the Android 16 phone FAILED because of the
+  test itself. It tapped the welcome screen's button while its middle was still behind Android's navigation bar, so the app never got
+  the tap. The test now scrolls on first.
 * **Local emulator** (Android 13): a VPN that Android had restarted was recognised within 5 s, three times, without the app being opened. After
   its server was cut off, the app began looking for another one by itself after 10 s and 29 s (two tries). Within 2 minutes it was connected
   to another server in the first try; in the second, none of the three servers it had tried by then accepted. When Android ended the
@@ -45,6 +48,9 @@ Results with the fixed code:
   first ended the app's process because the engine's own start-up code took over 20 s, and started it again a minute later. To keep the
   app from adding to that, its saved data is now loaded beside the start of the VPN service, not before it (after `17a7bce`): the engine
   started 0.2 s after the process, and the data was ready 2 s later.
+* **Left to Android:** in one of five such restarts, Android 13 never restarted the VPN service after the app's process was killed (it had
+  unbound the service just before it noticed the process was gone). The engine's keep-alive job covers that case, but it runs only every
+  15 minutes; when triggered by hand it brought the VPN back, and the app recognised it.
 
 The latest CI run on the app code of v1.0.3 read for this file, [#75](https://github.com/GeniusDevam/VPN-App/actions/runs/51521683665) (`756e46d`, 24 December 2026), is
 green, with no crash on any device. Seven of the 8 emulators passed all 11 checks, with Quick Connect in 4-6 s by the app's clock.
