@@ -1,0 +1,2 @@
+    versionCode=1084 targetSdk=37
+    versionName=1.0.1084-o2
