@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Session.init(application)
+        Session.warmList()
         setContent {
             VpnTheme {
                 // Stable ids for UI automation (the CI emulator tests find controls by id on every screen size); no visible change.
@@ -45,7 +46,21 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        handleIntent(intent)
+        // Only when the screen is opened afresh. When Android rebuilds it (after a rotation, or after the app's process ended) it hands
+        // over the old intent again, and the tile's "connect now" would then start another Quick Connect nobody asked for.
+        if (savedInstanceState == null) handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Alerts.appVisible = true
+        Alerts.clear(this)
+    }
+
+    // Not onStop: Android calls that up to seconds after the user left, and a VPN that ended in between went unreported.
+    override fun onPause() {
+        Alerts.appVisible = false
+        super.onPause()
     }
 
     override fun onNewIntent(intent: Intent) {

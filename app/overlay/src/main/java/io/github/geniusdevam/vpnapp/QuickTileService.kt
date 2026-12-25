@@ -24,6 +24,7 @@ class QuickTileService : TileService() {
 
     override fun onStartListening() {
         Session.init(application)
+        Session.warmList()
         val sc = CoroutineScope(Dispatchers.Main)
         scope = sc
         sc.launch { Session.ui.collect { render(it) } }

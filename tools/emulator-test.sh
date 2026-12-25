@@ -396,6 +396,26 @@ fi
 tap_text "Home" || true; sleep 2; dump
 has_text "Quick Connect" || { adb shell am start -n $PKG/.MainActivity >/dev/null; sleep 5; }
 
+# ---- worldwide search: its consent dialog can be used on this screen ---------------------------------------------------
+# The box that must be ticked is the last line of a long text. The dialog did not scroll, so with large text (or in landscape) the box
+# was cut off and the search could not be started at all. Nothing is started here: the dialog is cancelled.
+log "worldwide search dialog"
+if tap_scrolling re '^Start…$'; then
+  sleep 2; box=""
+  for i in $(seq 1 12); do
+    dump; has_text "I understand and want to run" && { box=yes; break; }
+    # Small swipes around the middle of the screen, inside the dialog on every device; at 200% font the text is several screens long.
+    for _ in 1 2 3; do adb shell input swipe $((W/2)) $((H*58/100)) $((W/2)) $((H*42/100)) 250; done; sleep 1
+  done
+  shot 02e-worldwide-dialog
+  if [ -n "$box" ]; then ok "the worldwide search dialog can be scrolled to its confirmation box"
+  else hard "the confirmation box of the worldwide search dialog cannot be reached"; fi
+  tap_text "Cancel" || adb shell input keyevent KEYCODE_BACK
+  sleep 1
+else
+  shot 02e-worldwide-missing; hard "could not find the worldwide search Start button"
+fi
+
 # ---- A2/D3: the real country picker, in the real UI ----------------------------------------------------------------
 log "country picker"
 CHOSEN=""
@@ -510,6 +530,19 @@ if [ "$result" = "connected" ]; then
   sleep 5
   echo "mem_app_pss_kb=$(pss_kb $PKG)" >> "$OUT/result.txt"
   echo "mem_vpn_pss_kb=$(pss_kb $PKG:openvpn)" >> "$OUT/result.txt"
+fi
+
+# ---- what the app has stored after a connection is unreadable ----------------------------------------------------------
+# Upstream's engine used to leave the last server's profile (with the list of apps that skip the VPN) and its log as plain files.
+# Looking needs root, which the emulator images give through "su 0"; without it the check is skipped.
+if [ "$result" = "connected" ]; then
+  if [ "$(adb shell su 0 id -u 2>/dev/null | tr -d '\r')" = 0 ]; then
+    n=$(adb shell su 0 "find /data/data/$PKG/files -type f | wc -l" 2>/dev/null | tr -d '\r ')
+    plain=$(adb shell su 0 "grep -rlE 'BEGIN CERTIFICATE|opengw|mAllowedAppsVpn|AF_INET' /data/data/$PKG/files /data/data/$PKG/cache /data/data/$PKG/shared_prefs 2>/dev/null" 2>/dev/null | tr -d '\r' | sed 's#.*/##' | tr '\n' ' ')
+    if [ -n "$plain" ]; then hard "server data is stored unencrypted in: $plain"
+    elif [ "${n:-0}" -ge 3 ] 2>/dev/null; then ok "none of the app's stored files contains readable server data"
+    else log "storage check skipped: could not list the app's files (n='${n:-}')"; fi
+  else log "storage check skipped: no root on this image"; fi
 fi
 
 # ---- explicit disconnect must stay disconnected (B5, live) ----------------------------------------------------------

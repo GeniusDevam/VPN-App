@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -93,7 +95,8 @@ private fun WorldwideConsent(dataMb: Int, allowMetered: Boolean, resume: Boolean
         onDismissRequest = onDismiss,
         title = { Text(if (resume) "Resume worldwide search?" else "Start worldwide search?") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Scrolls: in landscape or with large text this is taller than the screen, and the box that must be ticked comes last.
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("• Time: typically 10 to 45 minutes. It stops earlier if more testing stops helping.", style = MaterialTheme.typography.bodySmall)
                 Text("• Data: up to $dataMb MB for speed tests, plus small probes to hundreds of servers. Pick the budget:", style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

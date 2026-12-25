@@ -64,4 +64,9 @@ replace_line() { # file, exact line, replacement
 replace_line OpenVPNService.java \
   "        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.M  || (!foregroundNotificationVisible())) {" \
   "        if (true) { // vpnapp: always go foreground on start (see tools/prepare.sh, step 5)"
+# 6. Upstream keeps a copy of the engine's log (server addresses, connection times) in the app's cache folder, unencrypted, so that its
+#    own log window survives a restart. This app has no such window, and what it stores is meant to be encrypted: no copy is written.
+replace_line StatusListener.java \
+  "                    VpnStatus.initLogCache(mCacheDir);" \
+  "                    // vpnapp: the log is kept in memory only (see tools/prepare.sh, step 6)"
 echo "build tree ready: $BUILD @ $REF"

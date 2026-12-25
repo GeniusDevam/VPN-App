@@ -32,6 +32,7 @@
     </queries>
 
     <application
+        android:name="io.github.geniusdevam.vpnapp.App"
         android:label="@string/vpnapp_name"
         android:theme="@style/VpnAppTheme"
         android:allowBackup="false"
@@ -40,7 +41,7 @@
         android:usesCleartextTraffic="false"
         android:resizeableActivity="true"
         android:banner="@drawable/vpnapp_banner"
-        tools:replace="android:label,android:theme,android:allowBackup,android:usesCleartextTraffic,android:resizeableActivity,android:banner"
+        tools:replace="android:name,android:label,android:theme,android:allowBackup,android:usesCleartextTraffic,android:resizeableActivity,android:banner"
         tools:ignore="AllowBackup,GoogleAppIndexingWarning">
 
         <activity

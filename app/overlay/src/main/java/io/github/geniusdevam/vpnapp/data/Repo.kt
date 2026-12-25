@@ -10,6 +10,7 @@ import io.github.geniusdevam.vpnapp.engine.EndpointInfo
 import io.github.geniusdevam.vpnapp.engine.LatestWinsWriter
 import io.github.geniusdevam.vpnapp.engine.ListingStats
 import io.github.geniusdevam.vpnapp.engine.OptimizeFor
+import io.github.geniusdevam.vpnapp.engine.SavedSession
 import io.github.geniusdevam.vpnapp.engine.Scope
 import io.github.geniusdevam.vpnapp.engine.Server
 import io.github.geniusdevam.vpnapp.engine.ServerLedger
@@ -70,6 +71,7 @@ private fun decodeScope(s: String?): Scope = if (s.isNullOrEmpty() || s == "*") 
  *  - "ledger"  the permanent per-server history (see [ServerLedger] for the seven-day absence rule)
  *  - "servers" the directory pool (relays seen in recent listings) and directory diagnostics
  *  - "search"  the last worldwide search
+ *  - "session" the server of the current connection (see [SavedSession]); emptied by a disconnect
  * Older installs kept reputation/latency/throughput inside "state"; they are imported once, so updating loses nothing.
  */
 object Repo {
@@ -81,6 +83,7 @@ object Repo {
     private val ledgerWriter by lazy { writer("ledger") }
     private val poolWriter by lazy { writer("servers") }
     private val searchWriter by lazy { writer("search") }
+    private val sessionWriter by lazy { writer("session") }
     private var inited = false
 
     /** Success/failure history, reputation, latency and throughput priors. Never sent anywhere. */
@@ -101,6 +104,10 @@ object Repo {
 
     private val _lastSearch = MutableStateFlow<SavedSearch?>(null)
     val lastSearch: StateFlow<SavedSearch?> = _lastSearch
+
+    /** The server the engine was last started with; survives the app's process (see [SavedSession]). */
+    @Volatile var lastSession: SavedSession? = null
+        private set
 
     @Volatile var serversFetchedAt: Long = 0L
         private set
@@ -135,7 +142,15 @@ object Repo {
             }
         }
         SecureVault.read(ctx, "search")?.let { b -> runCatching { _lastSearch.value = searchFromJson(JSONObject(String(b))) } }
+        SecureVault.read(ctx, "session")?.let { b -> runCatching { lastSession = Codec.sessionFromJson(JSONObject(String(b))) } }
         refreshServerList()
+    }
+
+    // ------------------------------------------------------------------ session
+
+    fun saveSession(s: SavedSession?) {
+        lastSession = s
+        sessionWriter.submit { (s?.let { Codec.sessionToJson(it) } ?: JSONObject()).toString().toByteArray() }
     }
 
     // ------------------------------------------------------------------ settings

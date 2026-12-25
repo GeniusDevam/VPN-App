@@ -63,6 +63,8 @@ data class ServerRecord(
     // reputation (blocking) state
     val consecutiveFailures: Int = 0,
     val blockedUntilMs: Long = 0,
+    /** The current block was set by the user ("Report & avoid"), not by a failure. */
+    val blockedByUser: Boolean = false,
     val penaltyFailures: Int = 0,
     val networks: Map<String, NetStats> = emptyMap(),
 ) {
@@ -167,14 +169,18 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
 
     /**
      * Versions up to 1.0.0 treated AUTH_FAILED as a security failure and set the relay aside for 7 days. It is a transient refusal on
-     * VPN Gate (see [FailureKind.AUTH]), so such long blocks are lifted. A block the user asked for ("Report & avoid") is kept: it is
-     * not recorded with an AUTH failure.
+     * VPN Gate (see [FailureKind.AUTH]), so such long blocks are lifted. A block the user asked for ("Report & avoid") is always kept,
+     * also on a relay whose last failure happened to be AUTH. Versions 1.0.1 to 1.0.3 did not save who set a block, so for those it is
+     * told by its start: 1.0.0 blocked at the moment of the failure, the user some time later.
      */
     private fun releaseAuthBlocks() {
         val now = wall.nowMs()
         for (e in records.entries) {
             val r = e.value
-            if (r.lastFailure == FailureKind.AUTH && r.blockedUntilMs - now > SOFT_BLOCK_MS) {
+            if (r.blockedByUser || r.lastFailure != FailureKind.AUTH) continue
+            val blockedAt = r.blockedUntilMs - HARD_BLOCK_MS
+            val setByTheFailure = r.lastFailureAt == null || kotlin.math.abs(blockedAt - r.lastFailureAt) <= SAME_EVENT_MS
+            if (setByTheFailure && r.blockedUntilMs - now > SOFT_BLOCK_MS) {
                 e.setValue(r.copy(blockedUntilMs = 0, consecutiveFailures = 0))
             }
         }
@@ -327,9 +333,10 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
             val until = when {
                 hard -> now + HARD_BLOCK_MS
                 consecutive >= 2 -> now + SOFT_BLOCK_MS
-                else -> e.blockedUntilMs
+                else -> 0L
             }
-            e.copy(consecutiveFailures = consecutive, blockedUntilMs = until, penaltyFailures = e.penaltyFailures + 1)
+            // Never shortens a block that is already longer.
+            e.copy(consecutiveFailures = consecutive, blockedUntilMs = maxOf(e.blockedUntilMs, until), penaltyFailures = e.penaltyFailures + 1)
         }
     }
 
@@ -339,11 +346,14 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
     }
 
     /** User tapped "Report & avoid". */
-    @Synchronized fun blockLong(serverId: String) = recordFailure(serverId, hard = true)
+    @Synchronized fun blockLong(serverId: String) {
+        recordFailure(serverId, hard = true)
+        upd(serverId) { it.copy(blockedByUser = true) }
+    }
 
     @Synchronized fun unblock(serverId: String) {
         val e = records[serverId] ?: return
-        records[serverId] = e.copy(consecutiveFailures = 0, blockedUntilMs = 0, penaltyFailures = 0)
+        records[serverId] = e.copy(consecutiveFailures = 0, blockedUntilMs = 0, blockedByUser = false, penaltyFailures = 0)
     }
 
     companion object {
@@ -351,6 +361,8 @@ class ServerLedger(private val wall: WallClock = WallClock { System.currentTimeM
         const val OBSERVATION_CAP_MS = 36L * 3_600_000
         const val SOFT_BLOCK_MS = 30L * 60_000
         const val HARD_BLOCK_MS = 7L * 24 * 3_600_000
+        /** A block and a failure recorded this close together are the same event (see [releaseAuthBlocks]). */
+        private const val SAME_EVENT_MS = 2_000L
         const val MAX_NETWORKS = 8
         const val PRIOR_HALF_LIFE_MS = 3L * 24 * 3_600_000
         const val MIN_PRIOR_WEIGHT = 0.05

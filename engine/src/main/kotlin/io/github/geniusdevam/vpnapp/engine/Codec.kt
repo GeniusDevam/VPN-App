@@ -36,7 +36,7 @@ object Codec {
                 .put("tr", r.lastTransport?.name ?: JSONObject.NULL)
                 .put("sc", r.sessionCount).put("st", r.totalSessionMs).put("ud", r.unexpectedDisconnects).put("sl", r.lastSessionMs ?: JSONObject.NULL)
                 .put("dr", r.drops).put("dra", r.lastDropAt ?: JSONObject.NULL).put("ds", r.dropScore).put("dsa", r.dropScoreAt)
-                .put("cf", r.consecutiveFailures).put("bu", r.blockedUntilMs).put("pf", r.penaltyFailures)
+                .put("cf", r.consecutiveFailures).put("bu", r.blockedUntilMs).put("ub", r.blockedByUser).put("pf", r.penaltyFailures)
                 .put("net", nets))
         }
         return JSONObject().put("v", LEDGER_VERSION).put("obs", s.lastObservationAt ?: JSONObject.NULL).put("rec", arr)
@@ -74,7 +74,8 @@ object Codec {
                 lastSessionMs = j.optLongOrNull("sl"),
                 drops = j.optInt("dr"), lastDropAt = j.optLongOrNull("dra"), dropScore = j.optDouble("ds", 0.0).takeIf { it.isFinite() && it >= 0 } ?: 0.0,
                 dropScoreAt = j.optLong("dsa"),
-                consecutiveFailures = j.optInt("cf"), blockedUntilMs = j.optLong("bu"), penaltyFailures = j.optInt("pf"),
+                consecutiveFailures = j.optInt("cf"), blockedUntilMs = j.optLong("bu"), blockedByUser = j.optBoolean("ub"),
+                penaltyFailures = j.optInt("pf"),
                 networks = nets,
             ))
         }
@@ -108,6 +109,17 @@ object Codec {
         }
         return LedgerSnapshot(map.values.toList(), null)
     }
+
+    // ---- last session ----
+    fun sessionToJson(s: SavedSession): JSONObject = JSONObject()
+        .put("id", s.profileId).put("s", serverToJson(s.server))
+        .put("sc", when (val c = s.scope) { null -> JSONObject.NULL; Scope.Any -> "*"; is Scope.Country -> c.iso })
+
+    /** Null for an empty or damaged record. */
+    fun sessionFromJson(o: JSONObject): SavedSession? = try {
+        val scope = when (val c = o.optStr("sc")) { null -> null; "*" -> Scope.Any; else -> Scope.Country(c) }
+        SavedSession(o.getString("id"), serverFromJson(o.getJSONObject("s")), scope)
+    } catch (_: Exception) { null }
 
     // ---- directory pool ----
     fun serverToJson(s: Server): JSONObject = JSONObject()

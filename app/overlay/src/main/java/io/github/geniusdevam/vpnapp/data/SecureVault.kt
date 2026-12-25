@@ -52,15 +52,22 @@ object SecureVault {
         return out
     }
 
+    /** Encrypts and stores [data]. */
+    @Synchronized
+    fun write(ctx: Context, name: String, data: ByteArray) {
+        // fsync'd temp file + atomic rename: the previous file is never deleted first (finding C7).
+        AtomicFiles.replace(file(ctx, name), encrypt(name, data))
+    }
+
     /**
-     * Encrypts and stores [data]. If the Keystore key cannot be used (some devices lose or corrupt Keystore entries, for example
+     * Encrypts [data], bound to [name]. If the Keystore key cannot be used (some devices lose or corrupt Keystore entries, for example
      * after a system update), writing would otherwise fail for good and nothing would be saved until the app's data was cleared.
      * So after a second failed attempt the key is replaced. Files written under the old key were unreadable already (they read as
      * missing), and this key protects only the app's own settings and history, never anything a user typed in.
      */
     @Synchronized
-    fun write(ctx: Context, name: String, data: ByteArray) {
-        val out = try {
+    fun encrypt(name: String, data: ByteArray): ByteArray =
+        try {
             seal(name, data)
         } catch (e: Exception) {
             if (!isKeyFailure(e)) throw e
@@ -72,9 +79,6 @@ object SecureVault {
                 seal(name, data)
             }
         }
-        // fsync'd temp file + atomic rename: the previous file is never deleted first (finding C7).
-        AtomicFiles.replace(file(ctx, name), out)
-    }
 
     /** Keystore and cipher-setup failures (the key or the Keystore entry), as opposed to I/O problems. */
     private fun isKeyFailure(e: Exception) = e is java.security.GeneralSecurityException || e is java.security.ProviderException
@@ -92,8 +96,16 @@ object SecureVault {
     fun read(ctx: Context, name: String): ByteArray? {
         return try {
             val f = file(ctx, name)
-            if (!f.exists()) return null
-            val raw = f.readBytes()
+            if (!f.exists()) null else decrypt(name, f.readBytes())
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** What [encrypt] made of a content, back in the clear. Null if it is damaged, was made for another name, or the key is gone. */
+    @Synchronized
+    fun decrypt(name: String, raw: ByteArray): ByteArray? {
+        return try {
             val ivLen = raw[0].toInt()
             val c = Cipher.getInstance("AES/GCM/NoPadding")
             c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, raw, 1, ivLen))

@@ -9,6 +9,23 @@ interface Catalog {
     suspend fun servers(maxAgeMs: Long, fetchTimeoutMs: Long): List<Server>
 }
 
+/**
+ * The server list for an automatic switch. The tunnel is down at that moment, and a download would go through it: it could only time
+ * out, adding seconds to the outage and a false "refresh failed" to the server list. So the saved list is used as it is, and only an
+ * empty one is downloaded. (Probing finds out which of the saved servers still answer.)
+ */
+class SavedFirstCatalog(private val saved: () -> List<Server>, private val download: Catalog) : Catalog {
+    override suspend fun servers(maxAgeMs: Long, fetchTimeoutMs: Long): List<Server> =
+        saved().ifEmpty { download.servers(maxAgeMs, fetchTimeoutMs) }
+}
+
+/**
+ * The profile the engine was last started with, saved so that the app recognises the tunnel when Android starts the engine again
+ * without the app: Always-on VPN after a reboot, or the service restarted after the app's process ended. [scope] is what the user had
+ * asked for (null: not known), so that an automatic switch stays inside it.
+ */
+data class SavedSession(val profileId: String, val server: Server, val scope: Scope?)
+
 interface LatencyProber {
     /** One round-trip measurement. Must return within about [timeoutMs]. Never throws for network errors. */
     suspend fun probe(server: Server, timeoutMs: Long): ProbeSample
@@ -90,6 +107,8 @@ enum class DropReason(val countsAgainstRelay: Boolean) {
     NETWORK_CHANGE(false),
     /** The phone had no network at all. */
     NO_NETWORK(false),
+    /** Android took the VPN away: another VPN app was started, or the user ended the VPN in Android's own settings. */
+    REVOKED(false),
     /** The relay refused the reconnection (AUTH_FAILED); the engine retries it. */
     REFUSED(true),
     OTHER(true),

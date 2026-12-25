@@ -129,6 +129,70 @@ class RunCoordinatorTest {
         assertEquals(listOf("tap", "tap body", "tap ended", "switch", "switch body"), shown)
     }
 
+    /**
+     * Connect tapped right after Disconnect. The run waits for the disconnect; when that finished, its "show as disconnected" step used
+     * to wipe the waiting run off the screen, which then connected (or speed-tested for minutes) unseen and without its service.
+     */
+    @Test fun aFinishingDisconnectDoesNotHideTheRunStartedAfterIt() = runTest {
+        val (c, rec, _) = setup()
+        rec.currentServerId = "prev"
+        var shown: String? = null
+        c.disconnect { shown = null }
+        assertTrue(c.start({ shown = "run" }) { rec.connect(next, 10_000) })
+        advanceTimeBy(1_000) // the disconnect is done, the run is connecting
+        assertEquals("run", shown)
+    }
+
+    /** Cancelled while it still waits for the disconnect, the run's body never starts; the run must leave the screen all the same. */
+    @Test fun aRunCancelledBeforeItsBodyStartsStillEnds() = runTest {
+        val (c, rec, _) = setup()
+        var shown: String? = null
+        var bodyRan = false
+        c.disconnect { shown = null }
+        c.start({ shown = "run" }, { shown = null }) { bodyRan = true; rec.connect(next, 10_000) }
+        c.cancel(); advanceTimeBy(1_000)
+        assertFalse(bodyRan)
+        assertNull(shown)
+        assertFalse(c.isRunning)
+    }
+
+    /** onEnded comes once, after the clean-up, and not at all when a newer command owns the screen. */
+    @Test fun onEndedComesAfterTheCleanUpAndOnlyForTheLatestCommand() = runTest {
+        val (c, rec, _) = setup()
+        rec.currentServerId = "prev"
+        val log = ArrayList<String>()
+        c.start({ log.add("shown 1") }, { log.add("ended 1 at ${rec.currentServerId}") }, body(rec, prev)); advanceTimeBy(500)
+        c.cancel(); advanceTimeBy(10_000)
+        assertEquals(listOf("shown 1", "ended 1 at prev"), log)
+        c.start({ log.add("shown 2") }, { log.add("ended 2") }, body(rec, prev)); advanceTimeBy(500)
+        c.disconnect { log.add("disconnected") }
+        assertTrue(c.start({ log.add("shown 3") }, { log.add("ended 3") }) { rec.connect(next, 10_000) })
+        advanceTimeBy(30_000)
+        assertEquals(listOf("shown 1", "ended 1 at prev", "shown 2", "shown 3", "ended 3"), log)
+        assertEquals("next", rec.currentServerId)
+    }
+
+    @Test fun aDisconnectThatIsTheLastCommandUpdatesTheScreen() = runTest {
+        val (c, rec, _) = setup()
+        var shown: String? = "run"
+        c.start(body(rec, prev)); advanceTimeBy(500)
+        c.disconnect { shown = null }; advanceTimeBy(30_000)
+        assertNull(shown)
+    }
+
+    /** After a cancel the run is still reconnecting the previous server. A second run beside it would fight over the one tunnel. */
+    @Test fun noRunStartsWhileACancelledOneIsStillCleaningUp() = runTest {
+        val (c, rec, _) = setup()
+        rec.currentServerId = "prev"
+        c.start(body(rec, prev)); advanceTimeBy(500)
+        c.cancel(); advanceTimeBy(500) // now reconnecting `prev`
+        assertTrue(c.isRunning)
+        assertFalse(c.start(body(rec, null)), "a second run started during the clean-up: ${rec.events}")
+        advanceTimeBy(10_000)
+        assertFalse(c.isRunning)
+        assertTrue(c.start(body(rec, null)))
+    }
+
     /** Random command streams: after the last disconnect completes, nothing issued earlier may reconnect anything. */
     @Test fun randomInterleavingsNeverReconnectAfterADisconnect() {
         repeat(500) { seed ->

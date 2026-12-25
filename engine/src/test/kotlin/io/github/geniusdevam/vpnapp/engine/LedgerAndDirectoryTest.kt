@@ -141,6 +141,61 @@ class LedgerAndDirectoryTest {
         assertEquals(snap.records.sortedBy { it.id }, back.records.sortedBy { it.id })
     }
 
+    /**
+     * "Report & avoid" on a relay whose last failure was a refused login. Loading the history lifts the 7-day blocks that version 1.0.0
+     * set for refused logins, and used to take the user's own block for one of those: the relay was back after a restart.
+     */
+    @Test fun aRelayTheUserAvoidsStaysAvoidedAfterARestart() {
+        val l = ledger()
+        l.connectFailed("a", "fp", FailureKind.AUTH, 5); l.recordFailure("a", hard = false)
+        now += 60_000
+        l.blockLong("a")
+        val restarted = ledger().also { it.restore(Codec.ledgerFromJson(JSONObject(Codec.ledgerToJson(l.snapshot()).toString()))) }
+        assertTrue(restarted.isBlocked("a"), "the user's block was lifted by a restart")
+        now += 6 * 24 * 3_600_000L
+        assertTrue(restarted.isBlocked("a"))
+        restarted.unblock("a")
+        assertFalse(restarted.isBlocked("a"))
+    }
+
+    /** The same for a block set by versions 1.0.1 to 1.0.3, whose history does not say who set it: it began long after the failure. */
+    @Test fun aUserBlockSavedByAnEarlierVersionIsKept() {
+        val l = ledger()
+        l.connectFailed("a", "fp", FailureKind.AUTH, 5)
+        now += 60_000
+        l.blockLong("a")
+        val json = JSONObject(Codec.ledgerToJson(l.snapshot()).toString())
+        json.getJSONArray("rec").getJSONObject(0).remove("ub")
+        val updated = ledger().also { it.restore(Codec.ledgerFromJson(json)) }
+        assertTrue(updated.isBlocked("a"))
+    }
+
+    /** What the lifting is for: 1.0.0 set the block at the very moment of the refused login. */
+    @Test fun blocksThatVersion100SetForRefusedLoginsAreStillLifted() {
+        val l = ledger()
+        l.recordFailure("a", hard = true); now += 3; l.connectFailed("a", "fp", FailureKind.AUTH, 5)
+        val updated = ledger().also { it.restore(l.snapshot()) }
+        assertFalse(updated.isBlocked("a"))
+    }
+
+    @Test fun savedSessionRoundTripsAndDamageReadsAsNone() {
+        val server = srv("a").copy(config = "client\nremote 203.0.114.1 443\n")
+        for (scope in listOf(null, Scope.Any, Scope.Country("JP"))) {
+            val s = SavedSession("uuid-1", server, scope)
+            assertEquals(s, Codec.sessionFromJson(JSONObject(Codec.sessionToJson(s).toString())))
+        }
+        assertEquals(null, Codec.sessionFromJson(JSONObject()))
+        assertEquals(null, Codec.sessionFromJson(JSONObject("""{"id":"x","s":{"id":"a"}}""")))
+    }
+
+    @Test fun aLaterSoftFailureNeverShortensALongBlock() {
+        val l = ledger()
+        l.blockLong("a")
+        l.recordFailure("a", hard = false); l.recordFailure("a", hard = false)
+        now += 24 * 3_600_000L
+        assertTrue(l.isBlocked("a"), "two ordinary failures cut the 7-day block to 30 minutes")
+    }
+
     @Test fun legacyStateIsImportedSoUpdatesLoseNothing() {
         val rep = JSONObject("""{"old|id":[1,${now + 5000},3]}""")
         val lat = JSONObject("""{"old|id|abcd1234":[55.5,${now - 1000}]}""")

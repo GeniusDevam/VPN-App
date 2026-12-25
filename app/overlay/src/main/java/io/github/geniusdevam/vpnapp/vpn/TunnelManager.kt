@@ -16,6 +16,7 @@ import de.blinkt.openvpn.core.OpenVPNService
 import de.blinkt.openvpn.core.ProfileManager
 import de.blinkt.openvpn.core.VPNLaunchHelper
 import de.blinkt.openvpn.core.VpnStatus
+import de.blinkt.openvpn.core.keepVPNAlive
 import io.github.geniusdevam.vpnapp.data.Settings
 import io.github.geniusdevam.vpnapp.engine.CipherPolicy
 import io.github.geniusdevam.vpnapp.engine.ConfigSanitizer
@@ -72,9 +73,8 @@ data class LinkHealth(
 )
 
 /**
- * Drives the embedded OpenVPN engine (ics-openvpn). The engine itself runs in its own ":openvpn" process;
- * this class builds a profile from a sanitized config, starts it, and turns the engine's status callbacks
- * into suspend-friendly results.
+ * Drives the embedded OpenVPN engine (ics-openvpn), which runs in this app's process: builds a profile from a sanitized config,
+ * starts it, and turns the engine's status callbacks into suspend-friendly results.
  */
 class TunnelManager(
     private val app: Application,
@@ -109,6 +109,13 @@ class TunnelManager(
     /** A relay started with [startPersistent]: the engine keeps retrying it; the session opens when it connects. */
     private class Persistent(val server: Server, val uuid: String, val startedAt: Long) { @Volatile var cipher: String? = null }
     @Volatile private var persistent: Persistent? = null
+
+    /** Called just before the engine is started with a profile, so that the session can be recognised later (see [adopt]). */
+    @Volatile var onLaunch: ((server: Server, profileId: String) -> Unit)? = null
+    /** The server of a profile saved through [onLaunch] by an earlier process of this app, or null if it is not known. */
+    @Volatile var savedServer: ((profileId: String) -> Server?)? = null
+    /** The profile this app last started the engine with, at [launchedAt]. */
+    @Volatile private var launchedId: String? = null
 
     /** Completed when the engine reports that its process ended (state NOPROCESS); see [stopEngine]. */
     @Volatile private var engineExited: CompletableDeferred<Unit>? = null
@@ -186,7 +193,39 @@ class TunnelManager(
     /** The reason classified from a log line in the last few seconds, if any. */
     private fun recentReason(now: Long): DropReason? = lastReason?.takeIf { now - lastReasonAt < REASON_WINDOW_MS }
 
-    override fun setConnectedVPN(uuid: String?) {}
+    /** The engine is starting with the profile [uuid]. */
+    override fun setConnectedVPN(uuid: String?) {
+        if (uuid != null) adopt(uuid)
+    }
+
+    /**
+     * Android started the engine by itself, with the last profile: Always-on VPN after a reboot, the service restarted after the app's
+     * process ended, or upstream's keep-alive job (every 15 minutes with Always-on VPN). The engine then retries that one server for ever, and nobody watched it: no server on screen, no switch when
+     * the server is gone (with "Block connections without VPN" the phone stayed offline). So it is treated like a server started with
+     * [startPersistent]: the session opens when it connects, and until then the supervisor counts it as down.
+     */
+    private fun adopt(uuid: String) {
+        if (pending != null || persistent != null || sessionServer != null) return
+        val now = SystemClock.elapsedRealtime()
+        // The service can take up a start of this app's own a moment after the attempt was given up; [stopEngine] deals with that one.
+        if (uuid == launchedId && now - launchedAt < OWN_START_MS) return
+        val server = savedServer?.invoke(uuid) ?: return
+        persistent = Persistent(server, uuid, now)
+        _state.update { it.copy(server = server) }
+        _link.value = LinkHealth(server, now, DropReason.OTHER, 0)
+        dbg("adopted ${server.id}: started by Android")
+    }
+
+    private fun launch(server: Server, vp: VpnProfile) {
+        onLaunch?.invoke(server, vp.getUUIDString())
+        ProfileManager.setTemporaryProfile(app, vp)
+        launchedId = vp.getUUIDString()
+        launchedAt = SystemClock.elapsedRealtime()
+        VPNLaunchHelper.startOpenVpn(vp, app, "VPN App", true)
+    }
+
+    /** Upstream's message when Android takes the VPN away (OpenVPNService.onRevoke). */
+    private val revokedText by lazy { runCatching { app.getString(de.blinkt.openvpn.R.string.permission_revoked) }.getOrNull() }
 
     private fun dbg(msg: String) {
         if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, msg)
@@ -243,6 +282,7 @@ class TunnelManager(
             }
         }
         return when {
+            msg == revokedText -> DropReason.REVOKED
             msg.startsWith("Inactivity timeout") -> DropReason.KEEPALIVE_TIMEOUT
             msg.startsWith("Connection reset") -> DropReason.CONNECTION_RESET
             msg.startsWith("TLS Error") -> DropReason.TLS_ERROR
@@ -310,9 +350,7 @@ class TunnelManager(
         endSession(unexpected = false) // replacing a live tunnel is our own decision
         clearConnected()
         try {
-            ProfileManager.setTemporaryProfile(app, vp)
-            launchedAt = SystemClock.elapsedRealtime()
-            VPNLaunchHelper.startOpenVpn(vp, app, "VPN App", true)
+            launch(server, vp)
             val r = try {
                 withTimeoutOrNull(timeoutMs) { p.deferred.await() }
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -377,9 +415,7 @@ class TunnelManager(
         clearConnected()
         persistent = Persistent(server, vp.getUUIDString(), SystemClock.elapsedRealtime())
         _link.value = LinkHealth(server, SystemClock.elapsedRealtime(), DropReason.OTHER, 0)
-        ProfileManager.setTemporaryProfile(app, vp)
-        launchedAt = SystemClock.elapsedRealtime()
-        VPNLaunchHelper.startOpenVpn(vp, app, "VPN App", true)
+        launch(server, vp)
         return true
     }
 
@@ -404,6 +440,9 @@ class TunnelManager(
         _link.value = LinkHealth()
         stopEngine()
         clearConnected()
+        // With Always-on VPN, upstream leaves its keep-alive job scheduled when the engine stops, and the job would start the VPN again
+        // within 15 minutes. A disconnect that was asked for stays one.
+        try { keepVPNAlive.unscheduleKeepVPNAliveJobService(app) } catch (_: Exception) {}
     }
 
     // ---- helpers ----
@@ -552,6 +591,8 @@ class TunnelManager(
         /** How long after a launch the engine may still be taking it up (see [stopEngine]), and how often a stop is repeated meanwhile. */
         private const val LAUNCH_SETTLE_MS = 6_000L
         private const val STOP_RETRY_MS = 200L
+        /** An engine start this soon after the app's own last start is that start (see [adopt]). */
+        private const val OWN_START_MS = 20_000L
         /** OpenVPN's restart notice, e.g. "SIGUSR1[soft,ping-restart] received, process restarting". */
         private val SIGNAL_RE = Regex("""SIGUSR1\[soft,([a-z_-]+)\]""")
     }

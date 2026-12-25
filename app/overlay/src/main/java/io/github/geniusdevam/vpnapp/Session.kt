@@ -36,6 +36,8 @@ import io.github.geniusdevam.vpnapp.engine.QuickOutcome
 import io.github.geniusdevam.vpnapp.engine.Ranked
 import io.github.geniusdevam.vpnapp.engine.RunContext
 import io.github.geniusdevam.vpnapp.engine.RunCoordinator
+import io.github.geniusdevam.vpnapp.engine.SavedFirstCatalog
+import io.github.geniusdevam.vpnapp.engine.SavedSession
 import io.github.geniusdevam.vpnapp.engine.Scope
 import io.github.geniusdevam.vpnapp.engine.SearchControl
 import io.github.geniusdevam.vpnapp.engine.SearchOutcome
@@ -130,8 +132,12 @@ object Session {
     @Volatile private var userPausedSearch = false
     private var inited = false
 
-    /** The scope the user asked for when the current connection was made; a failover stays inside it. Not persisted. */
+    /** The scope the user asked for when the current connection was made; a failover stays inside it. Saved with the session. */
     @Volatile private var originScope: Scope? = null
+        set(value) { field = value; rememberSession() }
+    /** The profile the engine was last started with, as (server, profile id). */
+    @Volatile private var launched: Pair<Server, String>? = null
+    private var listWarmed = false
     private val supervisor = ConnectionSupervisor()
     private var seenFor: String? = null
     private var seenDrops = 0
@@ -152,6 +158,11 @@ object Session {
             Repo.ledger.sessionEnded(server.id, Networks.fingerprint(app), durationMs, unexpected)
             Repo.saveLearning()
         }
+        // For a tunnel that Android starts without the app (Always-on VPN after a reboot): see TunnelManager.adopt.
+        tunnel.onLaunch = { server, id -> launched = server to id; rememberSession() }
+        tunnel.savedServer = { id ->
+            Repo.lastSession?.takeIf { it.profileId == id }?.let { s -> launched = s.server to id; originScope = s.scope; s.server }
+        }
         coordinator = RunCoordinator(scope, tunnel)
         // Connection supervision: records every drop against the relay, and switches relays when one stops working or keeps
         // dropping. It reacts to each change of the link; a timer runs only while the tunnel is down (an up tunnel needs none,
@@ -165,9 +176,8 @@ object Session {
                 }
             }
         }
-        // Warm the server list so Quick Connect rarely has to wait for the download.
-        scope.launch { runCatching { catalog.servers(30L * 60_000, 20_000) } }
         scope.launch {
+            var wasConnected = false
             tunnel.state.collect { t ->
                 ui.update { s ->
                     val status = when (t.level) {
@@ -179,9 +189,29 @@ object Session {
                     // Byte counters tick every 2 s; they go to [rates] so the rest of the UI state (and screen) is untouched.
                     if (vpn == s.vpn) s else s.copy(vpn = vpn)
                 }
+                val connected = t.level == ConnectionStatus.LEVEL_CONNECTED
+                if (connected && !wasConnected) Alerts.clear(app)
+                wasConnected = connected
                 rates.value = Rates(t.rxRate, t.txRate)
             }
         }
+    }
+
+    /**
+     * Warms the server list, so Quick Connect rarely has to wait for the download. Called when the app or its tile comes on screen, not
+     * from [init]: Android also starts the app's process for other reasons, and those should contact nobody.
+     */
+    @Synchronized
+    fun warmList() {
+        if (listWarmed) return
+        listWarmed = true
+        refreshIfOld()
+    }
+
+    private fun refreshIfOld() { scope.launch { runCatching { catalog.servers(30L * 60_000, 20_000) } } }
+
+    private fun rememberSession() {
+        launched?.let { (server, id) -> Repo.saveSession(SavedSession(id, server, originScope)) }
     }
 
     val isRunning: Boolean get() = coordinator.isRunning
@@ -213,7 +243,10 @@ object Session {
 
     /** Explicit disconnect. Whatever is running is stopped, and nothing it was doing can reconnect afterwards. */
     fun disconnect() {
+        launched = null
         originScope = null
+        Repo.saveSession(null)
+        Alerts.clear(app)
         coordinator.disconnect { ui.update { it.copy(run = null, banner = Banner("Disconnected", false)) } }
     }
 
@@ -221,7 +254,10 @@ object Session {
         if (coordinator.isRunning) return
         // The run is shown only once the coordinator has accepted it (see RunCoordinator.start): a tap that loses to an automatic
         // switch starting at the same moment must leave the switch's progress alone.
-        val started = coordinator.start({ ui.update { it.copy(run = RunUi(mode, System.currentTimeMillis()), banner = null) } }) { h ->
+        val started = coordinator.start(
+            onAccepted = { ui.update { it.copy(run = RunUi(mode, System.currentTimeMillis()), banner = null) } },
+            onEnded = { ui.update { it.copy(run = null) } },
+        ) { h ->
             val previous = tunnel.state.value.server // read after any pending disconnect has completed
             try {
                 directIpNoVpn = if (previous == null && (mode == RunMode.BEST || mode == RunMode.WORLDWIDE)) {
@@ -250,12 +286,17 @@ object Session {
                 bestControl = null
                 searchControl = null
                 userPausedSearch = false
-                ui.update { it.copy(run = null) }
                 Repo.saveLearning()
             }
         }
-        if (started) RunService.start(app) // after the run is shown: the service stops itself when it finds no run
+        if (started) {
+            dbg("run $mode")
+            RunService.start(app) // after the run is shown: the service stops itself when it finds no run
+        }
     }
+
+    /** Only when the debug tag is switched on (never in normal use); no addresses. */
+    private fun dbg(msg: String) { if (Log.isLoggable("VPNAPP", Log.DEBUG)) Log.d("VPNAPP", msg) }
 
     private fun runContext(previous: Server?): RunContext = RunContext(
         userCountry = Networks.userCountry(app),
@@ -463,15 +504,29 @@ object Session {
         observe(l, now)
         val from = l.server ?: return
         if (coordinator.isRunning) return
+        if (l.engineStopped && l.lastDropReason == DropReason.REVOKED) {
+            // The user started another VPN app, or ended this VPN in Android's settings. That is a decision, not a failure: connecting
+            // again would take the VPN straight back from them.
+            ended("Android ended the VPN: another VPN app was started, or the VPN was turned off in Android's settings.")
+            tunnel.forgetStoppedSession()
+            return
+        }
         if (!Repo.settings.value.autoSwitch) {
             if (l.engineStopped) {
-                ui.update { it.copy(banner = Banner("The connection to ${from.id} ended unexpectedly. Automatic switching is off in Settings.", true)) }
+                ended("The connection to ${from.id} ended unexpectedly. Automatic switching is off in Settings.")
                 tunnel.forgetStoppedSession()
             }
             return
         }
         val reason = supervisor.check(now, Networks.physicalNetwork(app) != null) ?: return
         startSwitch(from, reason)
+    }
+
+    /** The VPN is down and stays down without the user having asked for it here: say so, also outside the app. */
+    private fun ended(why: String) {
+        dbg("ended: $why")
+        ui.update { it.copy(banner = Banner(why, true)) }
+        Alerts.vpnEnded(app, why)
     }
 
     /** Feeds what the tunnel did into the supervisor and the ledger (each drop is recorded once, against its relay). */
@@ -520,9 +575,12 @@ object Session {
             SwitchReason.NOT_RECOVERING -> "${from.id} stopped responding."
             SwitchReason.KEEPS_DROPPING -> "${from.id} kept dropping the connection."
         }
-        val started = coordinator.start({
-            ui.update { it.copy(run = RunUi(RunMode.SWITCH, System.currentTimeMillis()), banner = Banner("$why Switching to another server in ${placeName(target)}…", false)) }
-        }) { h ->
+        val started = coordinator.start(
+            onAccepted = {
+                ui.update { it.copy(run = RunUi(RunMode.SWITCH, System.currentTimeMillis()), banner = Banner("$why Switching to another server in ${placeName(target)}…", false)) }
+            },
+            onEnded = { ui.update { it.copy(run = null) } },
+        ) { h ->
             var ok = false
             try {
                 ok = runSwitch(from, target, why)
@@ -540,11 +598,14 @@ object Session {
                 ui.update { it.copy(banner = Banner("Something went wrong while switching: ${e.javaClass.simpleName}", true)) }
             } finally {
                 supervisor.switched(ok, SystemClock.elapsedRealtime())
-                ui.update { it.copy(run = null) }
                 Repo.saveLearning()
+                if (ok) refreshIfOld() // through the new tunnel, so that the next switch has a recent list
             }
         }
-        if (started) RunService.start(app) // after the run is shown: the service stops itself when it finds no run
+        if (started) {
+            dbg("run SWITCH from ${from.id}: $reason, last drop ${tunnel.link.value.lastDropReason}")
+            RunService.start(app) // after the run is shown: the service stops itself when it finds no run
+        }
     }
 
     /**
@@ -575,7 +636,7 @@ object Session {
     private suspend fun runSwitch(from: Server, target: Scope, why: String): Boolean {
         val st = Repo.settings.value
         val engine = QuickConnectEngine(
-            catalog, prober(), tunnel, Repo.ledger, Repo.ledger,
+            SavedFirstCatalog(Repo::pooledServers, catalog), prober(), tunnel, Repo.ledger, Repo.ledger,
             clock = wallClock, cfg = QuickConfig(mode = st.encryption), recorder = Repo.ledger,
         )
         val ctx = runContext(previous = null).copy(avoid = setOf(from.id))
@@ -596,6 +657,7 @@ object Session {
                         true,
                     ))
                 }
+                if (!kept) Alerts.vpnEnded(app, "$why No other server in ${placeName(target)} answered.")
                 false
             }
         }
@@ -612,7 +674,7 @@ object Session {
             is GateResult.Open -> Unit
             is GateResult.Refused -> {
                 tunnel.disconnect()
-                ui.update { it.copy(banner = Banner("Could not restore your previous connection: ${g.result.error ?: "failed"}.", true)) }
+                ended("Could not restore your previous connection: ${g.result.error ?: "failed"}.")
             }
         }
     }

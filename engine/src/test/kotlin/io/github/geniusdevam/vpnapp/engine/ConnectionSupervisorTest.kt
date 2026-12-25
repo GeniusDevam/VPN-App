@@ -111,7 +111,7 @@ class ConnectionSupervisorTest {
         val now = 10L * 24 * 3_600_000
         val l = ServerLedger { now }
         l.connectFailed("refused", "fp", FailureKind.AUTH, 5)
-        l.blockLong("refused") // what 1.0.0 did for AUTH_FAILED
+        l.recordFailure("refused", hard = true) // what 1.0.0 did for AUTH_FAILED
         l.blockLong("reported") // the user's "Report & avoid"
         val back = ServerLedger { now }.also { it.restore(Codec.ledgerFromJson(Codec.ledgerToJson(l.snapshot()))) }
         kotlin.test.assertFalse(back.isBlocked("refused"))

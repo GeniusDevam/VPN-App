@@ -22,6 +22,21 @@ class QuickConnectEngineTest {
         assertTrue(testScheduler.currentTime < 12_000, "took ${testScheduler.currentTime} ms")
     }
 
+    /** An automatic switch: the tunnel is down, so a list download through it would hang for its whole time limit. */
+    @Test fun aSwitchUsesTheSavedListInsteadOfWaitingForADownload() = runTest {
+        val servers = listOf(srv("a"), srv("b"))
+        val slow = FakeCatalog(servers, delayMs = 4_000)
+        suspend fun time(catalog: Catalog): Long {
+            val t0 = testScheduler.currentTime
+            val e = QuickConnectEngine(catalog, FakeProber { 10.0 }, FakeTunnel(), clock = clock())
+            assertIs<QuickOutcome.Connected>(e.run(Scope.Any, RunContext(avoid = setOf("a"))))
+            return testScheduler.currentTime - t0
+        }
+        val withDownload = time(slow)
+        assertEquals(withDownload - 4_000, time(SavedFirstCatalog({ servers }, slow)))
+        assertEquals(withDownload, time(SavedFirstCatalog({ emptyList() }, slow)), "with nothing saved, the list is still downloaded")
+    }
+
     @Test fun neverConnectsOutsideSelectedCountry() = runTest {
         val servers = (1..30).map { srv("s$it", if (it % 2 == 0) "JP" else "KR") } + srv("fast-us", "US")
         val tunnel = FakeTunnel()
