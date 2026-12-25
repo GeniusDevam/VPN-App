@@ -32,7 +32,8 @@ search, and the last session. Up to v1.0.3 two files of the upstream engine did 
 backups are off, but it contradicted the app's own statement. Now the profile is encrypted with the same key, no log is written, and
 the old files are removed. If the Keystore fails, the profile is not saved at all rather than saved in the clear. What remains readable
 says nothing about use: an install time, a random profile number, and Android's own bookkeeping. The emulator test searches the app's
-files for readable server data after a connection.
+files for readable server data after a connection. Contents are encrypted in 32 KB pieces: up to v1.0.3, anything above 64 KB (the
+server list) was cut short by the Keystore cipher of older Android versions and could not be read back.
 
 ## B5 follow-up
 The Quick Connect watchdog-timeout path and the generic-exception path used to restore the previous connection without asking the

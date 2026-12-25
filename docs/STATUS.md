@@ -12,7 +12,7 @@ INCONCLUSIVE: the CI network could not load the server list. This is the first r
 reports that the in-app update from v1.0.2 to v1.0.3 worked on their phone (21 December 2026),** the first in-app update on a real
 device (QA test U7, part (b)). Whether settings and history were kept was not reported; the other parts of U7 were not run.
 
-**Code audit of v1.0.3 (24 December 2026): seven problems, and three more found while fixing them. Fixed on `main`, not released yet.**
+**Code audit of v1.0.3 (24 December 2026): seven problems, and four more found while fixing them. Fixed on `main`, not released yet.**
 "Shown by" says how each was reproduced on the old code: "emulator" is a local Android 13 emulator running the released v1.0.3 against
 live relays, "unit test" a new test that fails on the old code.
 
@@ -27,6 +27,7 @@ live relays, "unit test" a new test that fails on the old code.
 | The worldwide search dialog did not scroll: in landscape or at large font sizes its warnings and the box that must be ticked were cut off | emulator, landscape | it scrolls; checked on every emulator |
 | An automatic switch first waited 4 s for a list download through the dead tunnel | emulator: 4.1 s | it uses the saved list at once (0.03 s on the same emulator) and refreshes it after the switch (unit test) |
 | The Quick Settings tile opens the app with a "connect now" instruction, which Android replays when it rebuilds the screen after the app's process ended: opening the app could start a Quick Connect nobody asked for (found while fixing) | emulator | the instruction counts only when the screen is opened afresh |
+| On older Android versions the saved server list was cut short on every save: given more than 64 KB at once, their Keystore cipher returns only the first and the last block. The list was lost at every restart and quietly downloaded again, so nobody noticed unless VPN Gate was slow; a saved server history above 64 KB would have been lost for good (found while fixing) | Android 7.0 emulator: 93 KB saved instead of about 1 MB, no list after a restart; the same effect on 6.0 and 8.0 in CI | everything is encrypted and decrypted in 32 KB pieces (`SecureVault.inPieces`) |
 
 Results with the fixed code:
 * **CI run [#78](https://github.com/GeniusDevam/VPN-App/actions/runs/51712493756)** (`17a7bce`, 25 December 2026): seven of the 8
@@ -38,6 +39,11 @@ Results with the fixed code:
 * **CI run [#79](https://github.com/GeniusDevam/VPN-App/actions/runs/51749197017)** (`213726c`): the Android 16 phone FAILED because of the
   test itself. It tapped the welcome screen's button while its middle was still behind Android's navigation bar, so the app never got
   the tap. The test now scrolls on first.
+* **CI run [#80](https://github.com/GeniusDevam/VPN-App/actions/runs/51751277471)** (`03721cb`): green, no crash; 5 of the 8 emulators
+  PASS. No server in Finland answered the 200%-font phone. Android 6.0 and 8.0 (and 6.0, 7.0 and 8.0 in run #79) reported that the
+  server list could not be loaded right after the app was restarted. The test counted that as INCONCLUSIVE, but it was the cut-short
+  list in the last row above. The test now fails when a list that was loaded is gone after a restart, and checks the saved file's size.
+  With the fix, the Android 7.0 emulator saved 1,076,491 bytes and had its list after two restarts without a network.
 * **Local emulator** (Android 13): a VPN that Android had restarted was recognised within 5 s, three times, without the app being opened. After
   its server was cut off, the app began looking for another one by itself after 10 s and 29 s (two tries). Within 2 minutes it was connected
   to another server in the first try; in the second, none of the three servers it had tried by then accepted. When Android ended the

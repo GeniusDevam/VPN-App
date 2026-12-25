@@ -421,7 +421,7 @@ fi
 
 # ---- A2/D3: the real country picker, in the real UI ----------------------------------------------------------------
 log "country picker"
-CHOSEN=""
+CHOSEN=""; LIST_LOADED=""
 if tap_scrolling id quick_chip; then
   sleep 2; dump
   if has_text "Choose a country"; then ok "Quick country picker opens"; else hard "tapping the Quick country chip did not open the picker"; fi
@@ -435,6 +435,7 @@ if tap_scrolling id quick_chip; then
   shot 02b-picker
   case "$state" in
     loaded)
+      LIST_LOADED=yes
       ok "picker reports a loaded server list"
       # A system permission prompt (e.g. an emulator keyboard asking for contacts) would swallow the tap: dismiss it and say so.
       dump; if has_text "^Allow .* to access"; then log "system permission prompt over the picker: deny it"; tap_text "DENY|Deny" || true; sleep 1; fi
@@ -496,6 +497,10 @@ case "$result" in
     text_nth "could not be loaded|no usable servers|No server in|Could not connect|none fit your settings" 1 > "$OUT/quick-failure-text.txt"
     if [ "$(instant_rejects)" = yes ]; then
       hard "every connection attempt failed instantly, before any network round trip: the app rejected the profiles itself"
+    elif [ -n "$LIST_LOADED" ] && grep -q "server list could not be loaded" "$OUT/quick-failure-text.txt"; then
+      # The app was restarted between the picker and this attempt. The list it had must have been saved, whatever VPN Gate does now.
+      # (Counted as INCONCLUSIVE in runs 79 and 80, this was a real loss of the saved list on Android 6 to 8.)
+      hard "the server list was loaded before the app was restarted and is gone after it"
     else
       infra "Quick Connect failed honestly: $(cat "$OUT/quick-failure-text.txt" | cut -c1-120)"
     fi
@@ -543,7 +548,13 @@ if [ "$result" = "connected" ]; then
     n=$(adb shell su 0 "find /data/data/$PKG/files -type f | wc -l" 2>/dev/null | tr -d '\r ')
     plain=$(adb shell su 0 "grep -rlE 'BEGIN CERTIFICATE|opengw|mAllowedAppsVpn|AF_INET' /data/data/$PKG/files /data/data/$PKG/cache /data/data/$PKG/shared_prefs 2>/dev/null" 2>/dev/null | tr -d '\r' | sed 's#.*/##' | tr '\n' ' ')
     if [ -n "$plain" ]; then hard "server data is stored unencrypted in: $plain"
-    elif [ "${n:-0}" -ge 3 ] 2>/dev/null; then ok "none of the app's stored files contains readable server data"
+    elif [ "${n:-0}" -ge 3 ] 2>/dev/null; then
+      ok "none of the app's stored files contains readable server data"
+      # VPN Gate's list (90 servers and more, about 10 KB each) takes far more than two 64 KB blocks. That is all older Keystore
+      # versions return of a content encrypted in one go, so a file this small was cut short and cannot be read again.
+      sz=$(adb shell su 0 "wc -c < /data/data/$PKG/files/vault/servers.bin" 2>/dev/null | tr -cd '0-9')
+      if [ "${sz:-0}" -gt 200000 ]; then ok "the saved server list is complete ($((sz / 1024)) KB)"
+      else hard "the saved server list is cut short (${sz:-0} bytes)"; fi
     else log "storage check skipped: could not list the app's files (n='${n:-}')"; fi
   else log "storage check skipped: no root on this image"; fi
 fi

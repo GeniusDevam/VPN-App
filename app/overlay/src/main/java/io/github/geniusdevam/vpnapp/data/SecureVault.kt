@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import io.github.geniusdevam.vpnapp.engine.AtomicFiles
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -18,6 +19,7 @@ import javax.crypto.spec.GCMParameterSpec
  */
 object SecureVault {
     private const val ALIAS = "vpnapp_vault_v1"
+    private const val PIECE = 32 * 1024
 
     private fun key(): SecretKey {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -43,13 +45,29 @@ object SecureVault {
         val c = Cipher.getInstance("AES/GCM/NoPadding")
         c.init(Cipher.ENCRYPT_MODE, key())
         c.updateAAD(name.toByteArray())
-        val ct = c.doFinal(data)
+        val ct = c.inPieces(data, 0)
         val iv = c.iv
         val out = ByteArray(1 + iv.size + ct.size)
         out[0] = iv.size.toByte()
         System.arraycopy(iv, 0, out, 1, iv.size)
         System.arraycopy(ct, 0, out, 1 + iv.size, ct.size)
         return out
+    }
+
+    /**
+     * Puts [data] from [from] on through the cipher in pieces of [PIECE] bytes. Given more than 64 KB at once, the Keystore ciphers of
+     * older Android versions (measured on 7.0) return only the first and the last 64 KB block of the result, without an error. Up to
+     * v1.0.3 the saved server list (about 1 MB) was therefore cut short on every save there and could not be read after a restart.
+     */
+    private fun Cipher.inPieces(data: ByteArray, from: Int): ByteArray {
+        val out = ByteArrayOutputStream(data.size - from + 16)
+        var at = from
+        while (data.size - at > PIECE) {
+            update(data, at, PIECE)?.let { out.write(it) }
+            at += PIECE
+        }
+        doFinal(data, at, data.size - at)?.let { out.write(it) }
+        return out.toByteArray()
     }
 
     /** Encrypts and stores [data]. */
@@ -110,7 +128,7 @@ object SecureVault {
             val c = Cipher.getInstance("AES/GCM/NoPadding")
             c.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, raw, 1, ivLen))
             c.updateAAD(name.toByteArray())
-            c.doFinal(raw, 1 + ivLen, raw.size - 1 - ivLen)
+            c.inPieces(raw, 1 + ivLen)
         } catch (_: Exception) {
             null
         }
