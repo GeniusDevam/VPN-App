@@ -12,8 +12,41 @@ INCONCLUSIVE: the CI network could not load the server list. This is the first r
 reports that the in-app update from v1.0.2 to v1.0.3 worked on their phone (21 December 2026),** the first in-app update on a real
 device (QA test U7, part (b)). Whether settings and history were kept was not reported; the other parts of U7 were not run.
 
-Since the release, `main` has changed only in documentation and in the updater's unit test; the app code is that of v1.0.3. Its latest
-CI run read for this file, [#75](https://github.com/GeniusDevam/VPN-App/actions/runs/51521683665) (`756e46d`, 24 December 2026), is
+**Code audit of v1.0.3 (24 December 2026): seven problems, and three more found while fixing them. Fixed on `main`, not released yet.**
+"Shown by" says how each was reproduced on the old code: "emulator" is a local Android 13 emulator running the released v1.0.3 against
+live relays, "unit test" a new test that fails on the old code.
+
+| Problem in v1.0.3 | Shown by | Change |
+|---|---|---|
+| When Android itself started the VPN (Always-on VPN after a reboot, or the service restarted after the app's process ended), nothing supervised it: no server name on screen, and no switch when the server was gone. With "Block connections without VPN" the phone stayed offline until the app was opened and reconnected | emulator: the app's process ended, Android restarted the VPN, its server was cut off; nothing happened for 2.5 minutes, until the app was opened | the app's logic starts with its process (`App.kt`); the last session is saved (encrypted) and recognised (`TunnelManager.adopt`), then supervised like any other. With Always-on, upstream's keep-alive job can no longer undo an explicit disconnect |
+| The engine left the last server's profile (including the apps that skip the VPN) and its log unencrypted in the app's private storage, although the app says that everything it stores is encrypted | emulator: both files readable after one connection | the profile is encrypted with the app's Keystore key (`ProfileEncryption.java`), the log is no longer written to storage (`tools/prepare.sh`, step 6), and files left by earlier versions are removed at the first start |
+| When Android ended the VPN because another VPN app was started, or the user turned it off in Android's settings, the automatic switch took the VPN back within seconds (found while fixing) | emulator: a new tunnel about 6 s later | recognised as the user's decision (`DropReason.REVOKED`): the app stays disconnected and says why |
+| The VPN could end without the user noticing: only a banner inside the app said so | code | a notification, "The VPN is off", when the app is not on screen |
+| "Report & avoid" was undone by a restart if the server's last failure was a refused login; two ordinary failures also cut the 7-day block to 30 minutes | unit tests | who set a block is saved; a block is never shortened (4 unit tests) |
+| Connect tapped right after Disconnect ran unseen: the finishing disconnect wiped the new run off the screen and stopped its foreground service. A run could also start while a cancelled one was still reconnecting the previous server (found while fixing) | unit tests | the screen belongs to the latest command (`RunCoordinator`, 5 unit tests) |
+| The worldwide search dialog did not scroll: in landscape or at large font sizes its warnings and the box that must be ticked were cut off | emulator, landscape | it scrolls; checked on every emulator |
+| An automatic switch first waited 4 s for a list download through the dead tunnel | emulator: 4.1 s | it uses the saved list at once (0.03 s on the same emulator) and refreshes it after the switch (unit test) |
+| The Quick Settings tile opens the app with a "connect now" instruction, which Android replays when it rebuilds the screen after the app's process ended: opening the app could start a Quick Connect nobody asked for (found while fixing) | emulator | the instruction counts only when the screen is opened afresh |
+
+Results with the fixed code:
+* **CI run [#78](https://github.com/GeniusDevam/VPN-App/actions/runs/51712493756)** (`17a7bce`, 25 December 2026): seven of the 8
+  emulators PASS, no crash on any device. The two new checks (the worldwide dialog can be used; no stored file holds readable server
+  data) passed wherever they ran: the dialog on all 8, the storage check on 7 (the TV image gives no root, which it needs). The
+  200%-font phone was INCONCLUSIVE: no server in Canada accepted the connection; Any country then connected, and Best Connect finished.
+  Quick Connect took 5-19 s by the app's clock; in the slower runs the log shows a server that answered late or not at all.
+  `lint` first failed because the Maven repository refused the download (HTTP 429) and passed when run again.
+* **Local emulator** (Android 13): a VPN that Android had restarted was recognised within 5 s, three times, without the app being opened. After
+  its server was cut off, the app began looking for another one by itself after 10 s and 29 s (two tries). Within 2 minutes it was connected
+  to another server in the first try; in the second, none of the three servers it had tried by then accepted. When Android ended the
+  VPN, it stayed off and the notification appeared. Files left by v1.0.3 were removed at the first start.
+* **A reboot with Always-on VPN and "Block connections without VPN"** (same emulator, once): Android started the VPN by itself and the app
+  recognised it without being opened. Its old server no longer answered. The app tried others and was connected to a new one on its third
+  round, about 5 minutes after recognising the VPN (the rounds are spaced 1, 2, 4 ... minutes apart). This emulator was very slow: Android
+  first ended the app's process because the engine's own start-up code took over 20 s, and started it again a minute later. To keep the
+  app from adding to that, its saved data is now loaded beside the start of the VPN service, not before it (after `17a7bce`): the engine
+  started 0.2 s after the process, and the data was ready 2 s later.
+
+The latest CI run on the app code of v1.0.3 read for this file, [#75](https://github.com/GeniusDevam/VPN-App/actions/runs/51521683665) (`756e46d`, 24 December 2026), is
 green, with no crash on any device. Seven of the 8 emulators passed all 11 checks, with Quick Connect in 4-6 s by the app's clock.
 The 200%-font phone was INCONCLUSIVE: no server in France accepted the connection, and the retry with Any country also found no
 working server in its time limit (of 4 relays tried, 1 refused the login and 3 timed out). Best Connect was therefore not tested on
@@ -156,7 +189,8 @@ Done (25 November 2026): delete the old `latest` release (build #17); GitHub env
 the release key; publish v1.0.0; switch the default branch to `main`. The `emulator-results` and `compat-results` branches are now
 replaced by a single redacted commit on every run, so the old unredacted commits are no longer reachable from them.
 
-Remaining (as of 24 December 2026; latest release v1.0.3; later commits on `main` change only documentation and tests):
+Remaining (as of 24 December 2026; latest release v1.0.3; `main` also has the unreleased audit fixes described above):
+0. Decide when to release the audit fixes (a v1.0.4).
 1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results. U7 (in-app update) part (b) is reported
    done; parts (a), (c), (d), "settings and history kept" and (e), the new Cancel button, are still open. (e) needs a release after
    v1.0.3.
@@ -219,7 +253,7 @@ Legend: **Fixed** = changed and tested; **Mitigated** = reduced, not eliminated;
 | C5 honest 35 s | **Partly verified** | Engine proof in virtual time; watchdog on elapsed-realtime. Emulator: a country-bound success took 25-26 s from the tap (runs 22-23, includes the VPN consent dialog and a cold list), and a country-bound failure ended honestly at 32 s (run 21). Earlier any-country runs connected in 8-10 s. Wall-clock on a real phone and network: not measured. |
 | C6 reputation | **Fixed** (unit-tested) | |
 | C7 atomicity / ordering | **Fixed** | `PersistenceTest`: crash between temp write and commit keeps old file; 30 rounds x 400 racing saves always end on the newest. The old design reordered writes in 30/30 rounds. Keystore failure / power loss **NOT TESTED**. |
-| C8 lifecycle | **Fixed (released in v1.0.1), not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. The app is now one process (manifest overlay, enforced in CI), so that split cannot happen. Not tested on a device (QA C10). |
+| C8 lifecycle | **Fixed in two steps: v1.0.1, and on `main` (not released); not device-tested** | Tile and service logic reviewed. The UI process could be killed while the VPN process lived on, losing the server and cipher shown on screen. Since v1.0.1 the app is one process (manifest overlay, enforced in CI). That left one case: a tunnel that Android starts in a new process (Always-on VPN after a reboot, a service restart) still had no server on screen and no supervision. Fixed on `main` on 24 December. Not tested on a device (QA C10, S8). |
 | C9 UX truthfulness | **Improved** | Three distinct failure reasons; picker states (loading / unavailable / stale / empty); chosen-but-empty country stays visible; screen-reader selectable rows. No TalkBack run. |
 | C10 documentation | **Updated** | README, docs/. |
 
@@ -277,12 +311,12 @@ The Quick Connect times in this table are the test script's, measured from the t
 Since run 61 the report also gives the app's own time ("Connected to ... in N s"), which in run 62 was 4-9 s on seven of the eight devices.
 
 ## 5. Test matrix
-* Engine unit tests (JVM): **160** on `main` (159 in v1.0.3), all passing in CI. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
+* Engine unit tests (JVM): **171** on `main` (159 in v1.0.3), all passing. Added during hardening: persistence 7, pool/failure reasons 8+5, record summary 7, tls-auth probe 6.
 * Real OpenVPN in CI: relay-identity 7/7 (OpenVPN 2.7.0, runs 19-23). tls-auth probe: 4/4 locally on 2.6.19 and **passed in CI (run 23, OpenVPN 2.7.0)** after its first CI run failed for a harness reason (the step ran Gradle as a different user than the previous root-owned step, and hid the error; fixed in `cfc4508`).
 * Live OpenVPN against VPN Gate (workflow `vpngate-check`): see section 3.
 * Emulator UI assertions: section 4.
 * Documentation: README, PLAN.md (status table and dated notes on every superseded passage), SECURITY, DIRECTORY, AUDIT and RELEASE_SIGNING were updated to match; the plan's original text is kept and annotated.
-* Not covered: country picker with zero or stale directory in the UI (engine state logic is unit-tested, the screens are not), worldwide search, Quick Settings tile, notification actions, process recreation with the VPN up, network switching, screen-off, Doze, Always-on / lockdown, split tunnelling, IPv6/DNS leaks, downloading and installing an update (done once by the maintainer, U7 (b)), TalkBack.
+* Not covered: country picker with zero or stale directory in the UI (engine state logic is unit-tested, the screens are not), worldwide search, Quick Settings tile, notification actions, process recreation with the VPN up and Always-on VPN (tried once on a local emulator, not in CI), network switching, screen-off, Doze, split tunnelling, IPv6/DNS leaks, downloading and installing an update (done once by the maintainer, U7 (b)), TalkBack.
 
 ## 6. Physical-device testing
 The full plan, with procedures, pass criteria, evidence to collect and a results table, is [docs/MANUAL_QA.md](MANUAL_QA.md).

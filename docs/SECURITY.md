@@ -25,6 +25,15 @@ design (one coroutine per save behind a Mutex) reordered writes in 30 of 30 roun
 `PersistenceTest` (crash between temp write and commit keeps the old content; 30 rounds x 400 racing submissions end on the newest).
 Not tested: Android Keystore failures and power loss on a real device (the JVM tests cannot exercise `SecureVault`'s key handling).
 
+**What is stored, and how.** Everything goes through `SecureVault` (AES-256-GCM, Keystore key): settings, history, server list, last
+search, and the last session. Up to v1.0.3 two files of the upstream engine did not: the last server's profile
+(`files/temporary-vpn-profile.vp`, which includes the list of apps that skip the VPN) and a copy of the engine's log
+(`cache/logcache.dat`, with server addresses and times). Other apps cannot read either, since they are in the app's private storage and
+backups are off, but it contradicted the app's own statement. Now the profile is encrypted with the same key, no log is written, and
+the old files are removed. If the Keystore fails, the profile is not saved at all rather than saved in the clear. What remains readable
+says nothing about use: an install time, a random profile number, and Android's own bookkeeping. The emulator test searches the app's
+files for readable server data after a connection.
+
 ## B5 follow-up
 The Quick Connect watchdog-timeout path and the generic-exception path used to restore the previous connection without asking the
 coordinator whether an explicit disconnect had happened since. Both are now epoch-guarded, and the post-timeout restore is
@@ -71,7 +80,7 @@ not public API), so the UI never claims a kill switch. By itself the app: keeps 
 | Failure / cancel / switching candidates (Best, worldwide) | not protected or protected by a test relay; no continuous protection | blocked while no VPN |
 | Reconnect inside the engine | interface persists | same |
 | Wi-Fi/cellular switch | engine reconnects; short gap possible | blocked in gap |
-| VPN process crash / app killed / reboot | not protected | blocked (Always-on restarts it) |
+| VPN process crash / app killed / reboot | not protected | blocked until the VPN is up again. Always-on restarts it with the last server; the app then supervises it and switches if that server is gone (after v1.0.3; before, it kept trying that one server) |
 | Per-app exclusions | those apps bypass | those apps are blocked only if outside the exclusion |
 
 Probe sockets are bound to the physical network, so every relay that is probed learns your real IP address (as connecting would, minus

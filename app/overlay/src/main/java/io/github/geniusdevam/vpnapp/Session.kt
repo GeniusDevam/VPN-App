@@ -149,6 +149,7 @@ object Session {
     @Synchronized
     fun init(application: Application) {
         if (inited) return
+        val t0 = SystemClock.elapsedRealtime()
         inited = true
         app = application
         io.github.geniusdevam.vpnapp.net.LegacyTls.init(app)
@@ -195,6 +196,8 @@ object Session {
                 rates.value = Rates(t.rxRate, t.txRate)
             }
         }
+        tunnel.adoptRunning()
+        dbg("ready after ${SystemClock.elapsedRealtime() - t0} ms")
     }
 
     /**

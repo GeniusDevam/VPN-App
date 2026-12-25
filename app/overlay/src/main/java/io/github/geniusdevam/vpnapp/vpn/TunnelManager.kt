@@ -204,6 +204,7 @@ class TunnelManager(
      * the server is gone (with "Block connections without VPN" the phone stayed offline). So it is treated like a server started with
      * [startPersistent]: the session opens when it connects, and until then the supervisor counts it as down.
      */
+    @Synchronized
     private fun adopt(uuid: String) {
         if (pending != null || persistent != null || sessionServer != null) return
         val now = SystemClock.elapsedRealtime()
@@ -214,6 +215,13 @@ class TunnelManager(
         _state.update { it.copy(server = server) }
         _link.value = LinkHealth(server, now, DropReason.OTHER, 0)
         dbg("adopted ${server.id}: started by Android")
+    }
+
+    /** For an engine that Android started before this object was listening: catches up on what was missed. */
+    fun adoptRunning() {
+        if (!VpnStatus.isVPNActive()) return
+        adopt(VpnStatus.getLastConnectedVPNProfile() ?: return)
+        if (persistent != null) onLevel(_state.value.level) // it may be connected already
     }
 
     private fun launch(server: Server, vp: VpnProfile) {
