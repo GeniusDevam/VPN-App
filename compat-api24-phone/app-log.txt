@@ -1,0 +1,349 @@
+12-27 17:07:16.849  1639  2172 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000 on display 0
+12-27 17:07:16.870  1639  1650 I ActivityManager: Start proc 4053:io.github.geniusdevam.vpnapp/u0a78 for activity io.github.geniusdevam.vpnapp/.MainActivity
+12-27 17:07:16.944  4053  4053 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-1/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.vpnapp-1/lib/x86_64, /data/app/io.github.geniusdevam.vpnapp-1/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-27 17:07:17.006  4053  4070 D VPNAPP  : ready after 28 ms
+12-27 17:07:17.537  1639  1660 I ActivityManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +678ms
+12-27 17:07:17.571  1639  1660 I WindowManager: Destroying surface Surface(name=Starting io.github.geniusdevam.vpnapp) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-27 17:07:18.972  4053  4058 I art     : Compiler allocated 4MB to compile io.github.geniusdevam.vpnapp.engine.SanitizeResult io.github.geniusdevam.vpnapp.engine.ConfigSanitizer.sanitize(java.lang.String, io.github.geniusdevam.vpnapp.engine.EncryptionMode, java.lang.String, io.github.geniusdevam.vpnapp.engine.ServerAuthPolicy)
+12-27 17:07:18.979  4053  4058 I art     : Compiler allocated 4MB to compile io.github.geniusdevam.vpnapp.engine.SanitizeResult io.github.geniusdevam.vpnapp.engine.ConfigSanitizer.sanitize(java.lang.String, io.github.geniusdevam.vpnapp.engine.EncryptionMode, java.lang.String, io.github.geniusdevam.vpnapp.engine.ServerAuthPolicy)
+12-27 17:07:22.799  4053  4089 D ProfileInstaller: Installing profile for io.github.geniusdevam.vpnapp
+12-27 17:08:00.417  4053  4058 I art     : Compiler allocated 5MB to compile void io.github.geniusdevam.vpnapp.ui.UpdateSectionKt.UpdateSection(androidx.compose.runtime.Composer, int)
+12-27 17:08:51.081  1639  2170 I ActivityManager: Force stopping io.github.geniusdevam.vpnapp appid=10078 user=0: from pid 4984
+12-27 17:08:51.081  1639  2170 I ActivityManager: Killing 4053:io.github.geniusdevam.vpnapp/u0a78 (adj 0): stop io.github.geniusdevam.vpnapp
+12-27 17:08:51.085  1639  2170 W ActivityManager: Force removing ActivityRecord{9d4ebf7 u0 io.github.geniusdevam.vpnapp/.MainActivity t5}: app died, no saved state
+12-27 17:08:51.089  1639  2170 I WindowManager: Destroying surface Surface(name=io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.removeLocked:1456 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2484 com.android.server.wm.WindowManagerService.removeWindowLocked:2442 com.android.server.wm.WindowManagerService.removeWindowLocked:2311 com.android.server.wm.AppWindowToken.removeAllWindows:530 com.android.server.wm.AppWindowToken.removeAppFromTaskLocked:326 
+12-27 17:08:53.197  1639  2172 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000 on display 0
+12-27 17:08:53.212  1639  3764 I ActivityManager: Start proc 5007:io.github.geniusdevam.vpnapp/u0a78 for activity io.github.geniusdevam.vpnapp/.MainActivity
+12-27 17:08:53.248  5007  5007 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.os.StrictMode$OnThreadViolationListener" on path: DexPathList[[zip file "/data/app/io.github.geniusdevam.vpnapp-1/base.apk"],nativeLibraryDirectories=[/data/app/io.github.geniusdevam.vpnapp-1/lib/x86_64, /data/app/io.github.geniusdevam.vpnapp-1/base.apk!/lib/x86_64, /system/lib64, /vendor/lib64]]
+12-27 17:08:53.458  5007  5023 D VPNAPP  : ready after 160 ms
+12-27 17:08:54.026  1639  1660 I ActivityManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +826ms
+12-27 17:08:54.054  1639  1660 I WindowManager: Destroying surface Surface(name=Starting io.github.geniusdevam.vpnapp) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-27 17:08:58.770  5007  5030 D ProfileInstaller: Skipping profile installation for io.github.geniusdevam.vpnapp
+12-27 17:09:14.679  1639  2155 W AppOps  : Bad call: specified package io.github.geniusdevam.vpnapp under uid 10029 but it is really 10078
+12-27 17:09:20.291  1639  2187 I Vpn     : Switched from [Legacy VPN] to io.github.geniusdevam.vpnapp
+12-27 17:09:20.360  5007  5007 D VPNAPP  : run QUICK
+12-27 17:09:20.386  5007  5024 D VPNAPP  : phase LOADING_SERVERS 
+12-27 17:09:20.387  5007  5024 D VPNAPP  : phase SCANNING 49
+12-27 17:09:20.524  5007  5256 D VPNAPP  : probed 0/49
+12-27 17:09:21.036  5007  5228 D VPNAPP  : probed 0/49
+12-27 17:09:21.544  5007  5257 D VPNAPP  : probed 35/49
+12-27 17:09:21.953  5007  5234 D VPNAPP  : probed 35/49
+12-27 17:09:21.955  5007  5234 D VPNAPP  : phase CONNECTING 
+12-27 17:09:21.956  5007  5234 D VPNAPP  : connecting #1
+12-27 17:09:22.056  5007  5012 I art     : Compiler allocated 4MB to compile io.github.geniusdevam.vpnapp.engine.SanitizeResult io.github.geniusdevam.vpnapp.engine.ConfigSanitizer.sanitize(java.lang.String, io.github.geniusdevam.vpnapp.engine.EncryptionMode, java.lang.String, io.github.geniusdevam.vpnapp.engine.ServerAuthPolicy)
+12-27 17:09:22.059  5007  5234 D VPNAPP  : connect vpn973440794 TCP
+12-27 17:09:22.070  5007  5012 I art     : Compiler allocated 4MB to compile io.github.geniusdevam.vpnapp.engine.SanitizeResult io.github.geniusdevam.vpnapp.engine.ConfigSanitizer.sanitize(java.lang.String, io.github.geniusdevam.vpnapp.engine.EncryptionMode, java.lang.String, io.github.geniusdevam.vpnapp.engine.ServerAuthPolicy)
+12-27 17:09:22.103  5270  5270 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:09:22.144  5007  5269 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:09:22.144  5007  5269 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:09:23.913  5007  5269 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:09:24.060  5007  5269 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:09:25.953  1639  2145 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:09:25.955  5007  5269 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:09:25.956  5007  5269 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:09:25.956  5007  5269 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:09:25.964  5007  5248 D VPNAPP  : connect vpn973440794 -> up
+12-27 17:11:08.651  5007  5007 D VPNAPP  : run BEST
+12-27 17:11:08.841  5007  5248 D VPNAPP  : phase LOADING_SERVERS 
+12-27 17:11:15.555  5007  5025 D VPNAPP  : phase SCANNING 97
+12-27 17:11:15.682  5007  5248 D VPNAPP  : probed 0/97
+12-27 17:11:16.189  5007  6226 D VPNAPP  : probed 20/97
+12-27 17:11:16.697  5007  6224 D VPNAPP  : probed 43/97
+12-27 17:11:17.205  5007  6218 D VPNAPP  : probed 64/97
+12-27 17:11:17.714  5007  6201 D VPNAPP  : probed 67/97
+12-27 17:11:18.222  5007  6223 D VPNAPP  : probed 67/97
+12-27 17:11:18.732  5007  6207 D VPNAPP  : probed 67/97
+12-27 17:11:19.240  5007  6214 D VPNAPP  : probed 77/97
+12-27 17:11:19.749  5007  6226 D VPNAPP  : probed 87/97
+12-27 17:11:20.055  5007  6217 D VPNAPP  : probed 97/97
+12-27 17:11:20.057  5007  6217 D VPNAPP  : phase SCANNING refine 48
+12-27 17:11:20.177  5007  6192 D VPNAPP  : probed 0/48
+12-27 17:11:20.686  5007  6199 D VPNAPP  : probed 0/48
+12-27 17:11:21.195  5007  6197 D VPNAPP  : probed 48/48
+12-27 17:11:21.197  5007  6197 D VPNAPP  : probed 48/48
+12-27 17:11:21.200  5007  6197 D VPNAPP  : phase SPEED_TESTING 
+12-27 17:11:21.212  5007  6197 D VPNAPP  : connect vpn278844794 TCP
+12-27 17:11:21.241  6233  6233 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:11:21.280  5007  6232 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:11:21.280  5007  6232 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:11:22.482  5007  6232 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:11:22.484  5007  6232 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:11:22.485  5007  6232 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:11:22.492  5007  6232 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:11:22.492  5007  6232 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:11:22.492  5007  6232 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:11:22.492  5007  6232 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:11:22.542  5007  6232 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:11:23.793  1639  2170 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:11:23.795  5007  6232 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:11:23.795  5007  6232 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:11:23.795  5007  6232 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:11:23.804  5007  6211 D VPNAPP  : connect vpn278844794 -> up
+12-27 17:11:34.943  5007  6194 D VPNAPP  : leaderboard tested=1/10
+12-27 17:11:34.951  5007  6194 D VPNAPP  : connect vpn290313208 TCP
+12-27 17:11:36.090  6390  6390 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:11:36.112  5007  6389 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:11:36.112  5007  6389 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:11:37.561  5007  6389 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:11:37.709  5007  6389 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:11:38.903  5007  6194 D VPNAPP  : connect vpn290313208 -> AUTH
+12-27 17:11:39.405  5007  5012 I art     : Compiler allocated 7MB to compile java.lang.Object io.github.geniusdevam.vpnapp.engine.BestConnectEngine.attempt(io.github.geniusdevam.vpnapp.engine.Scope, io.github.geniusdevam.vpnapp.engine.RunContext, io.github.geniusdevam.vpnapp.engine.BestControl, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation)
+12-27 17:11:39.406  5007  6205 D VPNAPP  : connect vpn986723868 TCP
+12-27 17:11:39.424  6416  6416 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:11:39.465  5007  6415 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:11:39.465  5007  6415 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:11:41.685  5007  6415 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:11:41.866  5007  6415 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:11:43.231  1639  2145 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:11:43.233  5007  6415 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:11:43.233  5007  6415 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:11:43.233  5007  6415 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:11:43.242  5007  6205 D VPNAPP  : connect vpn986723868 -> up
+12-27 17:12:17.912  5007  6222 D VPNAPP  : leaderboard tested=2/10
+12-27 17:12:17.919  5007  6222 D VPNAPP  : connect vpn450394742 UDP
+12-27 17:12:19.088  6780  6780 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:12:19.122  5007  6779 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:12:19.122  5007  6779 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:12:32.959  5007  6222 D VPNAPP  : connect vpn450394742 -> timeout after 15000ms
+12-27 17:12:33.379  5007  6222 D VPNAPP  : connect vpn973440794 TCP
+12-27 17:12:33.396  6846  6846 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:12:33.424  5007  6845 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:12:33.424  5007  6845 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:12:34.904  5007  6845 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:12:34.904  5007  6845 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:12:34.904  5007  6845 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:12:34.905  5007  6845 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:12:34.905  5007  6845 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:12:34.905  5007  6845 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:12:34.905  5007  6845 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:12:35.064  5007  6845 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:12:36.821  1639  2155 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:12:36.824  5007  6845 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:12:36.824  5007  6845 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:12:36.824  5007  6845 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:12:36.832  5007  6206 D VPNAPP  : connect vpn973440794 -> up
+12-27 17:13:00.675  5007  6189 D VPNAPP  : leaderboard tested=3/10
+12-27 17:13:00.680  5007  6189 D VPNAPP  : connect public-vpn-187 TCP
+12-27 17:13:01.793  7057  7057 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:13:01.828  5007  7056 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:01.828  5007  7056 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:13:03.164  5007  7056 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:03.164  5007  7056 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:03.164  5007  7056 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:03.165  5007  7056 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:03.165  5007  7056 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:03.165  5007  7056 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:03.165  5007  7056 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:03.276  5007  7056 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:13:10.818  5007  6189 D VPNAPP  : connect public-vpn-187 -> AUTH
+12-27 17:13:11.257  5007  6189 D VPNAPP  : connect public-vpn-58 TCP
+12-27 17:13:11.278  7084  7084 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:13:11.306  5007  7083 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:11.306  5007  7083 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:12.670  5007  7083 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:12.781  5007  7083 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:13:19.616  5007  6222 D VPNAPP  : connect public-vpn-58 -> AUTH
+12-27 17:13:20.047  5007  6222 D VPNAPP  : connect public-vpn-223 TCP
+12-27 17:13:20.066  7172  7172 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:13:20.099  5007  7171 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:20.099  5007  7171 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:13:21.473  5007  7171 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:21.473  5007  7171 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:21.474  5007  7171 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:21.474  5007  7171 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:21.474  5007  7171 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:21.474  5007  7171 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:21.474  5007  7171 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:21.585  5007  7171 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:13:24.653  1639  3764 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:13:24.653  5007  7171 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:13:24.654  5007  7171 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:13:24.654  5007  7171 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:13:24.667  5007  6189 D VPNAPP  : connect public-vpn-223 -> up
+12-27 17:13:34.789  5007  6227 D VPNAPP  : connect public-vpn-139 TCP
+12-27 17:13:35.892  7389  7389 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:13:35.929  5007  7388 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:35.930  5007  7388 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:13:37.288  5007  7388 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:37.288  5007  7388 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:37.288  5007  7388 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:37.289  5007  7388 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:37.289  5007  7388 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:37.289  5007  7388 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:37.290  5007  7388 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:37.402  5007  7388 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:44.401  5007  6227 D VPNAPP  : connect public-vpn-139 -> AUTH
+12-27 17:13:44.839  5007  6227 D VPNAPP  : connect vpn339081424 TCP
+12-27 17:13:44.858  7440  7440 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:13:44.878  5007  7439 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:44.882  5007  7439 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:13:46.296  5007  7439 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:46.297  5007  7439 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:46.297  5007  7439 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:46.297  5007  7439 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:46.297  5007  7439 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:46.297  5007  7439 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:46.297  5007  7439 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:46.423  5007  7439 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:13:47.736  1639  2172 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:13:47.737  5007  7439 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:13:47.737  5007  7439 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:13:47.737  5007  7439 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:13:47.747  5007  6204 D VPNAPP  : connect vpn339081424 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:55.447  5007  6205 D VPNAPP  : leaderboard tested=4/10
+12-27 17:13:55.448  5007  6205 D VPNAPP  : phase CONFIRMING 
+12-27 17:13:55.473  5007  6205 D VPNAPP  : connect vpn339081424 TCP
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:56.590  7578  7578 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:13:56.627  5007  7577 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:56.627  5007  7577 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:58.053  5007  7577 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:58.055  5007  7577 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:58.055  5007  7577 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:58.055  5007  7577 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:58.055  5007  7577 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:58.055  5007  7577 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:58.055  5007  7577 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:58.177  5007  7577 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:13:59.496  1639  2170 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:13:59.498  5007  7577 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:13:59.498  5007  7577 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:13:59.498  5007  7577 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:13:59.508  5007  6205 D VPNAPP  : connect vpn339081424 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:14:07.384  5007  6205 D VPNAPP  : connect vpn278844794 TCP
+12-27 17:14:08.479  7688  7688 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:14:08.509  5007  7687 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:14:08.509  5007  7687 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:14:09.687  5007  7687 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:14:09.687  5007  7687 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:14:09.688  5007  7687 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:14:09.688  5007  7687 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:14:09.688  5007  7687 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:14:09.688  5007  7687 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:14:09.688  5007  7687 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:14:09.735  5007  7687 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:14:11.144  1639  1928 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:14:11.145  5007  7687 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:14:11.145  5007  7687 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:14:11.145  5007  7687 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:14:11.155  5007  6222 D VPNAPP  : connect vpn278844794 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:14:17.844  5007  6205 D VPNAPP  : connect vpn973440794 TCP
+12-27 17:14:18.933  7826  7826 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:14:18.969  5007  7825 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:14:18.970  5007  7825 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:14:20.349  5007  7825 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:14:20.349  5007  7825 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:14:20.349  5007  7825 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:14:20.349  5007  7825 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:14:20.349  5007  7825 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:14:20.349  5007  7825 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:14:20.350  5007  7825 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:14:20.480  5007  7825 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:14:22.370  1639  2145 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:14:22.370  5007  7825 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:14:22.371  5007  7825 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:14:22.371  5007  7825 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:14:22.381  5007  6205 D VPNAPP  : connect vpn973440794 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:14:40.281  5007  6227 D VPNAPP  : leaderboard tested=4/10
+12-27 17:14:40.281  5007  6227 D VPNAPP  : phase CONNECTING 
+12-27 17:14:40.282  5007  6227 D VPNAPP  : connecting #1
+12-27 17:14:40.288  5007  6227 D VPNAPP  : connect vpn278844794 TCP
+12-27 17:14:41.400  8046  8046 W linker  : /data/data/io.github.geniusdevam.vpnapp/cache/c_pie_openvpn.x86_64: unsupported flags DT_FLAGS_1=0x8000001
+12-27 17:14:41.432  5007  8045 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:14:41.432  5007  8045 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:14:42.600  5007  8045 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:14:42.601  5007  8045 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:14:42.601  5007  8045 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:14:42.601  5007  8045 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:14:42.602  5007  8045 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:14:42.602  5007  8045 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:14:42.602  5007  8045 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:14:42.650  5007  8045 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:14:43.931  1639  1916 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:14:43.939  5007  8045 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:14:43.939  5007  8045 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:14:43.939  5007  8045 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:14:43.945  5007  6227 D VPNAPP  : connect vpn278844794 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]

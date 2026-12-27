@@ -1,0 +1,954 @@
+12-27 17:07:01.450  1769  1769 V installd: DexInv: --- END '/data/app/io.github.geniusdevam.vpnapp-2sHXcQVenWLAN8U-iSR4Dw==/base.apk' (success) ---
+12-27 17:07:01.946  2046  4281 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-27 17:07:01.947  2046  3324 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-27 17:07:01.970  2486  4069 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-27 17:07:01.987  2486  4069 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android:[data]@io.github.geniusdevam.vpnapp/ was not found. Marking affiliation data as stale...
+12-27 17:07:02.913  1902  3935 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-27 17:07:02.965  1902  1933 I ActivityManager: Start proc 4450:io.github.geniusdevam.vpnapp/u0a146 for activity {io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}
+12-27 17:07:03.073  4450  4474 D VPNAPP  : ready after 19 ms
+12-27 17:07:03.053  4450  4450 W RenderThread: type=1400 audit(0.0:29): avc: denied { write } for name="property_service" dev="tmpfs" ino=7741 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=io.github.geniusdevam.vpnapp
+12-27 17:07:03.483  1902  1931 I ActivityTaskManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +511ms
+12-27 17:07:07.250  1902  3243 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.apps.enterprise.dmagent/.AppUpdateReceiver
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-27 17:07:07.250  1902  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.geniusdevam.vpnapp flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-27 17:07:08.352  4450  5037 D ProfileInstaller: Installing profile for io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:08:27.760  1902  5181 E InputDispatcher: Window handle Window{20071db u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity} has no registered input channel
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:09:20.669  4450  4475 I chatty  : uid=10146(io.github.geniusdevam.vpnapp) identical 1 line
+12-27 17:09:25.160  1902  3243 E InputDispatcher: Window handle Window{b965813 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity} has no registered input channel
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:09:46.277  1902  2142 E InputDispatcher: Window handle Window{e4688cc u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity} has no registered input channel
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:10:11.784  1902  6171 I ActivityManager: Force stopping io.github.geniusdevam.vpnapp appid=10146 user=0: from pid 8570
+12-27 17:10:11.785  1902  6171 I ActivityManager: Killing 4450:io.github.geniusdevam.vpnapp/u0a146 (adj 0): stop io.github.geniusdevam.vpnapp
+12-27 17:10:11.790  1902  6171 W ActivityTaskManager: Force removing ActivityRecord{661c524 u0 io.github.geniusdevam.vpnapp/.MainActivity t6 f}: app died, no saved state
+12-27 17:10:13.839  1902  6171 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.geniusdevam.vpnapp/.MainActivity} from uid 2000
+12-27 17:10:13.860  1902  1933 I ActivityManager: Start proc 8594:io.github.geniusdevam.vpnapp/u0a146 for activity {io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity}
+12-27 17:10:13.903  8594  8594 W RenderThread: type=1400 audit(0.0:467): avc: denied { write } for name="property_service" dev="tmpfs" ino=7741 scontext=u:r:untrusted_app:s0:c146,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=io.github.geniusdevam.vpnapp
+12-27 17:10:13.992  8594  8614 D VPNAPP  : ready after 100 ms
+12-27 17:10:14.350  1902  1931 I ActivityTaskManager: Displayed io.github.geniusdevam.vpnapp/.MainActivity: +507ms
+12-27 17:10:19.612  8594  8658 D ProfileInstaller: Skipping profile installation for io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:10:39.952  1902  2311 W AppOps  : Bad call: specified package io.github.geniusdevam.vpnapp under uid 10059 but it is really 10146
+12-27 17:10:45.434  1902  2311 I Vpn     : Switched from [Legacy VPN] to io.github.geniusdevam.vpnapp
+12-27 17:10:45.439  8594  8594 D VPNAPP  : run QUICK
+12-27 17:10:45.511  8594  8652 D VPNAPP  : phase LOADING_SERVERS 
+12-27 17:10:45.512  8594  8652 D VPNAPP  : phase SCANNING 1
+12-27 17:10:45.618  8594  8942 D VPNAPP  : probed 0/1
+12-27 17:10:46.122  8594  8651 D VPNAPP  : probed 0/1
+12-27 17:10:46.323  8594  8942 D VPNAPP  : probed 1/1
+12-27 17:10:46.325  8594  8942 D VPNAPP  : phase CONNECTING 
+12-27 17:10:46.326  8594  8942 D VPNAPP  : connecting #1
+12-27 17:10:46.450  8594  8942 D VPNAPP  : connect vpn881516329 TCP
+12-27 17:10:46.473  1902  6461 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut b8411a4a-3eca-4011-9570-0541bd083cbc
+12-27 17:10:46.476  8973  8973 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:10:46.507  8594  8972 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:10:46.507  8594  8972 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:10:58.465  8594  8942 D VPNAPP  : connect vpn881516329 -> timeout after 12000ms
+12-27 17:10:58.570  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:10:58.571  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:12:41.494  1902  6171 E InputDispatcher: Window handle Window{aed93f4 u0 io.github.geniusdevam.vpnapp/io.github.geniusdevam.vpnapp.MainActivity} has no registered input channel
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:12:54.703  8594  8594 D VPNAPP  : run QUICK
+12-27 17:12:54.710  8594  8652 D VPNAPP  : phase LOADING_SERVERS 
+12-27 17:12:54.712  8594  8652 D VPNAPP  : phase SCANNING 64
+12-27 17:12:54.818  8594  9955 D VPNAPP  : probed 0/64
+12-27 17:12:55.322  8594  9923 D VPNAPP  : probed 0/64
+12-27 17:12:55.825  8594  9943 D VPNAPP  : probed 40/64
+12-27 17:12:56.228  8594  9892 D VPNAPP  : probed 42/64
+12-27 17:12:56.229  8594  9892 D VPNAPP  : phase CONNECTING 
+12-27 17:12:56.229  8594  9892 D VPNAPP  : connecting #1
+12-27 17:12:56.241  8594  9892 D VPNAPP  : connect vpn881516329 TCP
+12-27 17:12:56.279  1902  2311 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 71488076-bb47-4122-b8d2-271a83aef1c5
+12-27 17:12:56.283  9971  9971 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:12:56.294  8594  9970 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:12:56.294  8594  9970 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:04.188  8594  9970 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:04.188  8594  9970 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:04.188  8594  9970 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:04.189  8594  9970 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:04.189  8594  9970 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:04.189  8594  9970 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:04.189  8594  9970 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:04.273  8594  9970 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:08.278  8594  9949 D VPNAPP  : connect vpn881516329 -> timeout after 12000ms
+12-27 17:13:08.385  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:13:08.691  8594  9949 D VPNAPP  : connecting #2
+12-27 17:13:08.716  8594  9949 D VPNAPP  : connect public-vpn-71 TCP
+12-27 17:13:08.736  1902  2425 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 1a269fac-bd11-4649-933b-019ef4dfe8f4
+12-27 17:13:08.739 10100 10100 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:13:08.756  8594 10099 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:13:08.756  8594 10099 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:13:10.093  8594 10099 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:13:10.095  8594 10099 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:13:10.095  8594 10099 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:13:10.095  8594 10099 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:13:10.095  8594 10099 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:13:10.095  8594 10099 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:13:10.095  8594 10099 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:13:10.195  8594 10099 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:13:08.387  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:13:15.689  1902  4363 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:13:15.690  8594 10099 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:13:15.691  8594 10099 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:13:15.691  8594 10099 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:13:15.700  8594  9896 D VPNAPP  : connect public-vpn-71 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:15:17.305  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:15:17.305  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:16:05.739  8594  8594 D VPNAPP  : run BEST
+12-27 17:16:05.802  8594 11812 D VPNAPP  : phase LOADING_SERVERS 
+12-27 17:16:11.884  8594 11812 D VPNAPP  : phase SCANNING 95
+12-27 17:16:11.987  8594  9896 D VPNAPP  : probed 0/95
+12-27 17:16:12.491  8594 12200 D VPNAPP  : probed 17/95
+12-27 17:16:12.995  8594 12156 D VPNAPP  : probed 42/95
+12-27 17:16:13.497  8594 12225 D VPNAPP  : probed 58/95
+12-27 17:16:14.000  8594 12216 D VPNAPP  : probed 61/95
+12-27 17:16:14.502  8594 12166 D VPNAPP  : probed 61/95
+12-27 17:16:15.004  8594 12212 D VPNAPP  : probed 61/95
+12-27 17:16:15.506  8594 12212 D VPNAPP  : probed 70/95
+12-27 17:16:16.009  8594 12209 D VPNAPP  : probed 87/95
+12-27 17:16:16.418  8594  9896 D VPNAPP  : probed 95/95
+12-27 17:16:16.418  8594  9896 D VPNAPP  : phase SCANNING refine 48
+12-27 17:16:16.521  8594 12166 D VPNAPP  : probed 0/48
+12-27 17:16:17.023  8594 12222 D VPNAPP  : probed 0/48
+12-27 17:16:17.525  8594 12233 D VPNAPP  : probed 48/48
+12-27 17:16:17.526  8594 12233 D VPNAPP  : probed 48/48
+12-27 17:16:17.527  8594 12233 D VPNAPP  : phase SPEED_TESTING 
+12-27 17:16:17.534  8594 12233 D VPNAPP  : connect public-vpn-53 TCP
+12-27 17:16:17.554  1902  3243 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 8811a1e2-ebab-43a7-a7eb-5493b079c605
+12-27 17:16:17.556 12258 12258 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:16:17.577  8594 12257 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:16:17.577  8594 12257 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:16:18.938  8594 12257 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:16:19.047  8594 12257 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:16:24.528  1902  2798 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:16:24.529  8594 12257 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:16:24.529  8594 12257 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:16:24.529  8594 12257 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:16:24.530  8594 12233 D VPNAPP  : connect public-vpn-53 -> up
+12-27 17:16:24.554  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:16:24.555  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:17:09.535  8594 12228 D VPNAPP  : connect public-vpn-185 TCP
+12-27 17:17:09.557  1902  1999 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut ae86b416-88b5-4fdd-8144-47cb7f5ec6cf
+12-27 17:17:09.653  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:17:10.617 12689 12689 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:17:10.627  8594 12688 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:17:10.627  8594 12688 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:17:09.653  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:17:12.006  8594 12688 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:17:12.120  8594 12688 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:17:14.148  1902  6171 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:17:14.151  8594 12688 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:17:14.151  8594 12688 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:17:14.151  8594 12688 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:17:14.151  8594 12233 D VPNAPP  : connect public-vpn-185 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:17:43.280  8594 12228 D VPNAPP  : connect public-vpn-182 TCP
+12-27 17:17:43.302  1902 12959 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut fc004431-e804-49ee-ae02-438d36fc6e5e
+12-27 17:17:43.400  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:17:44.354 13006 13006 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:17:44.369  8594 13005 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:17:44.369  8594 13005 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:17:45.698  8594 13005 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:17:45.798  8594 13005 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:17:48.607  8594  8607 I chatty  : uid=10146(io.github.geniusdevam.vpnapp) FinalizerDaemon identical 2 lines
+12-27 17:17:43.400  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:17:48.616  1902  6171 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:17:48.618  8594 13005 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:17:48.618  8594 13005 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:17:48.618  8594 13005 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:17:48.631  8594 12155 D VPNAPP  : connect public-vpn-182 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:06.170  8594 12155 D VPNAPP  : connect public-vpn-219 TCP
+12-27 17:18:06.201  8594  8607 I chatty  : uid=10146(io.github.geniusdevam.vpnapp) FinalizerDaemon identical 3 lines
+12-27 17:18:06.208  1902  2141 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut f254d51e-672f-4e79-a553-ee33ca966d76
+12-27 17:18:06.303  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:18:06.304  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:18:07.278 13119 13119 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:18:07.292  8594 13118 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:18:07.292  8594 13118 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:18:08.647  8594 13118 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:18:08.649  8594 13118 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:18:08.649  8594 13118 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:18:08.649  8594 13118 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:18:08.649  8594 13118 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:18:08.649  8594 13118 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:18:08.649  8594 13118 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:18:08.751  8594 13118 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:11.155  1902  2142 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:18:11.170  8594 13118 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:18:11.170  8594 13118 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:18:11.170  8594 13118 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:18:11.171  8594 12184 D VPNAPP  : connect public-vpn-219 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:23.435  8594 12155 D VPNAPP  : connect public-vpn-81 TCP
+12-27 17:18:23.464  1902  2141 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 5beaefb0-78de-4ab3-9fda-2d2d2186ffc7
+12-27 17:18:23.556  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:18:24.527 13349 13349 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:18:24.536  8594 13348 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:18:24.537  8594 13348 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:23.556  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:18:25.889  8594 13348 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:18:25.995  8594 13348 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:29.620  8594  8607 I chatty  : uid=10146(io.github.geniusdevam.vpnapp) FinalizerDaemon identical 2 lines
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:33.017  8594 12233 D VPNAPP  : connect public-vpn-81 -> AUTH
+12-27 17:18:33.119  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:18:33.461  8594 12233 D VPNAPP  : connect public-vpn-133 TCP
+12-27 17:18:33.468  1902  6171 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 92e826b5-4c4d-4a68-9fa8-405f61e4a4bc
+12-27 17:18:33.470 13453 13453 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:18:33.478  8594 13452 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:18:33.478  8594 13452 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:18:33.152  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:34.822  8594 13452 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:18:34.823  8594 13452 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:18:34.823  8594 13452 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:18:34.823  8594 13452 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:18:34.823  8594 13452 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:18:34.823  8594 13452 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:18:34.823  8594 13452 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:18:34.920  8594 13452 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:41.804  8594 12233 D VPNAPP  : connect public-vpn-133 -> AUTH
+12-27 17:18:41.906  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:18:42.234  8594 12233 D VPNAPP  : connect vpn203288269 UDP
+12-27 17:18:42.243  1902  5812 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 54e1566a-d758-4ea6-84fc-7ead8eab96ae
+12-27 17:18:42.249 13552 13552 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:18:42.258  8594 13551 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:18:42.258  8594 13551 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:18:43.596  8594 13551 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:18:43.597  8594 13551 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:18:43.597  8594 13551 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:18:43.597  8594 13551 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:18:43.597  8594 13551 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:18:43.597  8594 13551 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:18:43.597  8594 13551 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:18:43.746  8594 13551 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:18:41.916  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:18:45.230  1902  5812 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:18:45.235  8594 13551 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:18:45.235  8594 13551 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:18:45.235  8594 13551 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:18:45.235  8594 12184 D VPNAPP  : connect vpn203288269 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:54.201  8594 12213 D VPNAPP  : leaderboard tested=1/10
+12-27 17:18:54.204  8594 12213 D VPNAPP  : connect public-vpn-257 TCP
+12-27 17:18:54.252  1902  2141 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut f9d2e3aa-d869-4992-9538-609fbfc74c88
+12-27 17:18:54.351  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:18:55.299 13661 13661 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:18:55.309  8594 13660 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:18:55.309  8594 13660 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:18:54.351  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:18:56.629  8594 13660 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:18:56.631  8594 13660 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:18:56.631  8594 13660 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:18:56.631  8594 13660 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:18:56.631  8594 13660 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:18:56.631  8594 13660 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:18:56.631  8594 13660 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:18:56.722  8594 13660 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:03.390  8594 12213 D VPNAPP  : connect public-vpn-257 -> AUTH
+12-27 17:19:03.491  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:19:03.811  8594 12213 D VPNAPP  : connect vpn956734226 UDP
+12-27 17:19:03.824  1902  2555 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 43d529e7-dbab-4008-a2c4-102dc140eaac
+12-27 17:19:03.826 13721 13721 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:19:03.843  8594 13720 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:19:03.843  8594 13720 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:19:05.146  8594 13720 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:19:05.283  8594 13720 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:19:07.347  8594 12213 D VPNAPP  : connect vpn956734226 -> AUTH
+12-27 17:19:07.777  8594 12213 D VPNAPP  : connect vpn556327500 TCP
+12-27 17:19:07.786  1902  5181 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 1b61c3bf-3844-4361-88c0-fe8166410848
+12-27 17:19:07.788 13738 13738 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:19:07.800  8594 13737 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:19:07.800  8594 13737 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:19:09.144  8594 13737 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:19:09.144  8594 13737 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:19:09.146  8594 13737 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:19:09.146  8594 13737 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:19:09.146  8594 13737 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:19:09.146  8594 13737 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:19:09.146  8594 13737 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:19:09.249  8594 13737 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:19:07.467  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:19:10.505  1902  5181 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:19:10.506  8594 13737 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:19:10.506  8594 13737 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:19:10.506  8594 13737 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:19:10.517  8594 12155 D VPNAPP  : connect vpn556327500 -> up
+12-27 17:19:11.043  1902  2425 E NotificationService: Package enqueue rate is 5.491729. Shedding 0|io.github.geniusdevam.vpnapp|1346787898|null|10146. package=io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:17.591  8594 12184 D VPNAPP  : leaderboard tested=2/10
+12-27 17:19:17.591  8594 12184 D VPNAPP  : phase CONFIRMING 
+12-27 17:19:17.598  8594 12184 D VPNAPP  : connect vpn556327500 TCP
+12-27 17:19:17.617  1902  3541 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 19733c4c-28c3-4b25-a240-71d35d445a97
+12-27 17:19:17.715  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:19:18.662 13859 13859 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:19:18.671  8594 13858 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:19:18.671  8594 13858 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:19:20.084  8594 13858 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:19:20.208  8594 13858 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+12-27 17:19:17.716  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:19:21.621  1902 13172 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:19:21.621  8594 13858 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:19:21.622  8594 13858 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:19:21.622  8594 13858 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:19:21.622  8594 12213 D VPNAPP  : connect vpn556327500 -> up
+12-27 17:19:22.204  1902  2798 E NotificationService: Package enqueue rate is 5.1945024. Shedding 0|io.github.geniusdevam.vpnapp|1346787898|null|10146. package=io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:33.755  8594 12184 D VPNAPP  : connect vpn203288269 UDP
+12-27 17:19:33.786  1902  2798 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut cdb4210f-c387-4fb6-8529-d1c0b12ad6d2
+12-27 17:19:33.882  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:19:34.835 14011 14011 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:19:34.847  8594 14010 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:19:34.847  8594 14010 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:33.884  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:19:36.173  8594 14010 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:19:36.173  8594 14010 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:19:36.173  8594 14010 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:19:36.174  8594 14010 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:19:36.174  8594 14010 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:19:36.174  8594 14010 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:19:36.174  8594 14010 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:19:36.319  8594 14010 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:37.843  1902 11000 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:19:37.844  8594 14010 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:19:37.844  8594 14010 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:19:37.844  8594 14010 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:19:37.850  8594 12184 D VPNAPP  : connect vpn203288269 -> up
+12-27 17:19:37.855  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:19:37.855  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1623130911|null|10146
+12-27 17:19:38.015  1902  5808 E NotificationService: Package enqueue rate is 5.0143456. Shedding 0|io.github.geniusdevam.vpnapp|1346787898|null|10146. package=io.github.geniusdevam.vpnapp
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:47.989  8594 11814 D VPNAPP  : leaderboard tested=2/10
+12-27 17:19:47.990  8594 11814 D VPNAPP  : phase CONNECTING 
+12-27 17:19:47.991  8594 11814 D VPNAPP  : connecting #1
+12-27 17:19:47.994  8594 11814 D VPNAPP  : connect vpn556327500 TCP
+12-27 17:19:48.014  1902  2142 W ShortcutService: reportShortcutUsed: package io.github.geniusdevam.vpnapp doesn't have shortcut 5696c276-05ca-4428-8175-a7eefd9a54db
+12-27 17:19:48.112  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:19:48.118  1902  1902 I NotificationService: Cannot find enqueued record for key: 0|io.github.geniusdevam.vpnapp|1346787898|null|10146
+12-27 17:19:49.061 14218 14218 W linker  : Warning: "/data/app/io.github.geniusdevam.[data].so" is not a directory (ignoring)
+12-27 17:19:49.076  8594 14217 D VPNAPP  : engine: OpenVPN 2.7-icsopenvpn [git:c29ee42] x86_64 [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [MH/PKTINFO] [AEAD] built on Dec 27 2026
+12-27 17:19:49.076  8594 14217 D VPNAPP  : engine: library versions: OpenSSL 4.1.0 23 Oct 2026, LZO 2.10
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:50.439  8594 14217 D VPNAPP  : engine: VERIFY OK: depth=3, C=US, O=Internet Security Research Group, CN=ISRG Root X1
+12-27 17:19:50.440  8594 14217 D VPNAPP  : engine: VERIFY OK: depth=2, C=US, O=ISRG, CN=Root YR
+12-27 17:19:50.440  8594 14217 D VPNAPP  : engine: VERIFY OK: depth=1, C=US, O=Let's Encrypt, CN=YR1
+12-27 17:19:50.440  8594 14217 D VPNAPP  : engine: VERIFY KU OK
+12-27 17:19:50.440  8594 14217 D VPNAPP  : engine: VERIFY EKU OK
+12-27 17:19:50.441  8594 14217 D VPNAPP  : engine: VERIFY X509NAME OK: CN=opengw.net
+12-27 17:19:50.441  8594 14217 D VPNAPP  : engine: VERIFY OK: depth=0, CN=opengw.net
+12-27 17:19:50.552  8594 14217 D VPNAPP  : engine: Control Channel: TLSv1.3, cipher TLSv1.3 TLS_AES_256_GCM_SHA384, peer certificate: 2048 bits RSA, signature: RSA-SHA256, peer temporary key: 253 bits X25519, peer signing digest/type: rsa_pss_rsae_sha256 RSASSA-PSS, key agreement: x25519
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+12-27 17:19:51.907  1902  6171 I Vpn     : Established by io.github.geniusdevam.vpnapp on tun0
+12-27 17:19:51.908  8594 14217 D VPNAPP  : engine: Outgoing Data Channel: Cipher 'AES-128-CBC' initialized with 128 bit key
+12-27 17:19:51.908  8594 14217 D VPNAPP  : engine: Initialization Sequence Completed
+12-27 17:19:51.908  8594 14217 D VPNAPP  : engine: Data Channel: cipher 'AES-128-CBC', auth 'SHA1'
+12-27 17:19:51.923  8594 12155 D VPNAPP  : connect vpn556327500 -> up
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
+[line removed: may contain key material or credentials]
