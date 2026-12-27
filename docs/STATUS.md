@@ -3,16 +3,17 @@
 Audit baseline `c1bc238`. This file separates **confirmed fixes**, **tested behaviour**, **open issues** and
 **unverified risks**. "Verified" means demonstrated by a test or CI run that actually executed; evidence is named for each row.
 
-## Current state (26 December 2026), read this first
+## Current state (27 December 2026), read this first
 
 **v1.0.4 released (25 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.4), build 1083, verified as
 described in `docs/RELEASE_SIGNING.md`).** It contains the audit fixes below. In release run
 [#83](https://github.com/GeniusDevam/VPN-App/actions/runs/51824495232) all 8 emulators passed every check, with no crash (14 checks each;
 12 on Android TV, whose image gives no root for the two storage checks). Quick Connect connected in 4-18 s by the app's clock.
 On a local Android 13 emulator running the published v1.0.3, its own Check for updates offered v1.0.4 and started the download, and
-Cancel stopped it without leaving a partial file. The installation that follows was not completed there, so an update to v1.0.4 with
-settings and history kept is still to be confirmed (QA test U7).
-v1.0.4 has not been tested on a real phone yet.
+Cancel stopped it without leaving a partial file; the installation that follows was not completed there. **The maintainer reports that
+the in-app update from v1.0.3 to v1.0.4 worked on their phone, and that the app then says it is the latest version (Android 16, reported
+27 December 2026; QA test U7, parts (b) and (a)).** Whether settings and history were kept was not checked. Nothing else in v1.0.4 has
+been reported from a real phone.
 
 **v1.0.3 released (21 December 2026, [release](https://github.com/GeniusDevam/VPN-App/releases/tag/v1.0.3), build 1072, verified as
 described in `docs/RELEASE_SIGNING.md`).** It contains the review fixes below and the Best Connect speed-test fix (`docs/CI.md`,
@@ -110,8 +111,8 @@ normal flows. Testing on a phone is still to do.
 * releases named after their tag, plus an `update.json` asset.
 
 Every emulator build taps the button. A CI build is newer than the latest release, so the expected answer is "newer than the latest
-release". CI does not exercise the download-and-install path; the maintainer reported it working once, from v1.0.2 to v1.0.3 (QA
-test U7 (b)). v1.0.0 and v1.0.1 have no button; their users install the current release over the top once.
+release". CI does not exercise the download-and-install path; the maintainer reported it working twice, from v1.0.2 to v1.0.3 and
+from v1.0.3 to v1.0.4 (QA test U7 (b)). v1.0.0 and v1.0.1 have no button; their users install the current release over the top once.
 
 Release run [#64](https://github.com/GeniusDevam/VPN-App/actions/runs/48850722201) (tag v1.0.2, commit `7ed6084`): every gating job
 passed, the deployment was approved by the key holder, and the release was published.
@@ -186,8 +187,8 @@ the key holder and uploaded with `tools/upload-release-key.sh`, old leaked-key r
 **Verified (by CI, not on real phones):** unit tests, real-OpenVPN tests, Android 6.0-16 emulator matrix including tablet, foldable,
 small phone at 200% font and Android TV, key tools on Linux, macOS and Windows. See sections 4 and 4b.
 
-**Pending:** physical-device testing, run by the maintainer: [docs/MANUAL_QA.md](MANUAL_QA.md). **The only result from a real phone so
-far is the in-app update from v1.0.2 to v1.0.3 (U7 (b)); nothing else has been tested on one.** Do not describe the app as
+**Pending:** physical-device testing, run by the maintainer: [docs/MANUAL_QA.md](MANUAL_QA.md). **The only results from a real phone
+so far are the in-app updates to v1.0.3 and to v1.0.4 (U7 (b)) and the "latest version" message (U7 (a)).** Do not describe the app as
 production-ready before that is done.
 
 **Open issues (details in [docs/CI.md](CI.md)):**
@@ -213,10 +214,10 @@ Done (25 November 2026): delete the old `latest` release (build #17); GitHub env
 the release key; publish v1.0.0; switch the default branch to `main`. The `emulator-results` and `compat-results` branches are now
 replaced by a single redacted commit on every run, so the old unredacted commits are no longer reachable from them.
 
-Remaining (as of 26 December 2026; latest release v1.0.4; later commits on `main` change only documentation and tests):
-1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results. U7 (in-app update) part (b) is reported
-   done; parts (a), (c), (d), "settings and history kept" and (e), the Cancel button, are still open. All of them can be run now, by
-   updating a phone from v1.0.3 to v1.0.4.
+Remaining (as of 27 December 2026; latest release v1.0.4; later commits on `main` change only documentation and tests):
+1. Run the physical-device tests in [docs/MANUAL_QA.md](MANUAL_QA.md) and report results. U7 (in-app update) parts (a) and (b)
+   are reported done. Still open: (c) and (d), which can be run on v1.0.4 now, and "settings and history kept" and (e), the Cancel
+   button, which need a phone still on v1.0.3 or the next release.
 2. Decide on the proposals in [docs/CI.md](CI.md): release-gate hardening, CI speed-ups. (The Best Connect stall: the 3 December fix
    was incomplete; fixed again on 13 December, see CI.md section 3.)
 3. Decide on the two suggestions from the external review that are not bug fixes: built-in mirrors for the VPN Gate server list (it
@@ -286,7 +287,7 @@ Legend: **Fixed** = changed and tested; **Mitigated** = reduced, not eliminated;
 | D1 tests fail when behaviour fails | **Fixed (new)**: emulator exit 0/1/3 = PASS/FAIL/INCONCLUSIVE; the job is no longer `continue-on-error`; the release needs it and prints the verdict in its notes. INCONCLUSIVE is a warning, never success. All three verdicts have been produced by real runs (FAIL: runs 27 and 30, section 4). |
 | D2 supply chain | **Mitigated and verified in CI**: read-only workflow token; secrets only in the protected `release` environment and only in the `sign` job (checked every build, with 13 mutation tests); tag-only releases gated on default-branch history; actions pinned by commit SHA (one documented exception, `actions/attest-build-provenance@v2`, in the secret-free `publish` job); versioned releases with checksum and attestation; script-injection rule (no `github.*` context in `run:`). The GitHub settings are in place too: required reviewer, no administrator bypass, tag-only deployment rule, tag and branch rulesets (docs/RELEASE_SIGNING.md). |
 | D3 tests | See section 5. |
-| D4 physical device | **NOT TESTED**, except the in-app update from v1.0.2 to v1.0.3, as reported by the maintainer (U7 (b)). |
+| D4 physical device | **NOT TESTED**, except the in-app updates to v1.0.3 and v1.0.4 and the "latest version" message, as reported by the maintainer (U7 (b) and (a)). |
 
 ### E. Backlog (not built)
 Widget, shortcuts, easier Always-on setup, optional Tor, background pre-scan, mirror support. None claimed. (Auto-failover, formerly
@@ -339,11 +340,11 @@ Since run 61 the report also gives the app's own time ("Connected to ... in N s"
 * Live OpenVPN against VPN Gate (workflow `vpngate-check`): see section 3.
 * Emulator UI assertions: section 4.
 * Documentation: README, PLAN.md (status table and dated notes on every superseded passage), SECURITY, DIRECTORY, AUDIT and RELEASE_SIGNING were updated to match; the plan's original text is kept and annotated.
-* Not covered: country picker with zero or stale directory in the UI (engine state logic is unit-tested, the screens are not), worldwide search, Quick Settings tile, notification actions, process recreation with the VPN up and Always-on VPN (tried once on a local emulator, not in CI), network switching, screen-off, Doze, split tunnelling, IPv6/DNS leaks, downloading and installing an update (done once by the maintainer, U7 (b)), TalkBack.
+* Not covered: country picker with zero or stale directory in the UI (engine state logic is unit-tested, the screens are not), worldwide search, Quick Settings tile, notification actions, process recreation with the VPN up and Always-on VPN (tried once on a local emulator, not in CI), network switching, screen-off, Doze, split tunnelling, IPv6/DNS leaks, downloading and installing an update (done twice by the maintainer, U7 (b)), TalkBack.
 
 ## 6. Physical-device testing
 The full plan, with procedures, pass criteria, evidence to collect and a results table, is [docs/MANUAL_QA.md](MANUAL_QA.md).
-**Status: started. Only U7 (b), the in-app update from v1.0.2 to v1.0.3, has been reported; everything else is NOT RUN.**
+**Status: started. Only U7 (a) and (b), the in-app updates to v1.0.3 and v1.0.4, have been reported; everything else is NOT RUN.**
 
 ## 7. Deferred, by priority
 1. Physical-device testing (`docs/MANUAL_QA.md`), then fix what it finds.

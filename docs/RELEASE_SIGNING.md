@@ -53,7 +53,8 @@
     the first release whose attestation signatures were verified on the checking machine as well;
   * the release is `immutable: true`, and GitHub's "latest" download link serves its `update.json`;
   * the app's own update logic, run on the published files (unit test), offers a v1.0.3 install exactly the published arm64 APK;
-  * on a local emulator, the published v1.0.3 found v1.0.4 by itself and started the download; installing it over v1.0.3 was not tested.
+  * on a local emulator, the published v1.0.3 found v1.0.4 by itself and started the download; the installation was not completed there.
+    The maintainer reports that this in-app update worked on their phone (Android 16, reported 27 December).
 * **Release immutability is on** since v1.0.1 (the release API reports `immutable: true`); v1.0.0, published before it was enabled,
   stays mutable.
 

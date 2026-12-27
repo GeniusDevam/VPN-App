@@ -1,7 +1,8 @@
 # Manual QA on physical devices
 
-Test plan for real Android devices, for release **v1.0.4** (commit `f5a614d`, build 1083). **So far only part (b) of U7 has been
-run: the in-app update from v1.0.2 to v1.0.3, reported by the maintainer on 21 December 2026. Every other result is NOT RUN.** Mark a
+Test plan for real Android devices, for release **v1.0.4** (commit `f5a614d`, build 1083). **So far only parts (a) and (b) of
+U7 have been run: the in-app updates from v1.0.2 to v1.0.3 and from v1.0.3 to v1.0.4, reported by the maintainer on 21 and 27 December
+2026, and the "latest version" message on v1.0.4. Every other result is NOT RUN.** Mark a
 test PASS only after you have performed it and kept the evidence. Report results incrementally; one device at a time is fine. If you
 test a later release, write its version in the notes.
 
@@ -462,4 +463,4 @@ emulators cannot: real radios and network switches, Doze and battery, vendor And
 | U4 | Android TV remote | | | | NOT RUN | |
 | U5 | Reinstall and updates | | | | NOT RUN | |
 | U6 | 7-day eviction | | | | NOT RUN | |
-| U7 | Check for updates | maintainer's phone (model and Android version not reported) | not reported | 2026-12-21 | PARTLY RUN: (b) PASSED | (b) as reported by the maintainer: the in-app update from v1.0.2 to v1.0.3 completed ("it updated to 1.0.3 on my phone"). Not reported, so not counted: which prompts appeared, whether settings and history were kept. (a), (c) and (d) not run. (e) could not be run: v1.0.2 has no Cancel button. |
+| U7 | Check for updates | maintainer's phone (model not reported; Android 16 for v1.0.4, version not reported for v1.0.3) | not reported | 2026-12-21 (v1.0.3), 2026-12-27 (v1.0.4); dates of the reports | PARTLY RUN: (a) and (b) PASSED | As reported by the maintainer. (b): the in-app update from v1.0.2 to v1.0.3 completed ("it updated to 1.0.3 on my phone"), and so did the one from v1.0.3 to v1.0.4 ("I tested on my phone & have the latest version"). (a): on v1.0.4, Check for updates says it is the latest version. Not checked: whether settings and history were kept. Not reported: which prompts appeared. (c), (d) and (e) not reported as run. |
